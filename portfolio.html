@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<!--
+  ABOUT / PORTFOLIO PAGE — YS Digital Services (premium redesign, distinct hero)
+  Hero: animated 3D particle globe (canvas). Chatbot: built-in replies (no API key in public code).
+  NOTE: Purane code mein Groq API key khule mein thi — use rotate/revoke kar lena.
+-->
+<html lang="en">
+<head>
+    <link rel="canonical" href="https://ysdigitalservices.com/portfolio.html">
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@graph": [{
+                "@type": "Organization",
+                "@id": "https://ysdigitalservices.com/#organization",
+                "name": "YS Digital Services",
+                "url": "https://ysdigitalservices.com/",
+                "logo": "https://ysdigitalservices.com/logo.png",
+                "contactPoint": {
+                    "@type": "ContactPoint",
+                    "telephone": "+61-469-060-862",
+                    "contactType": "customer service",
+                    "availableLanguage": "English"
+                },
+                "sameAs": [
+                    "https://www.instagram.com/ysdigitalservices",
+                    "https://www.facebook.com/profile.php?id=61588699738613",
+                    "https://www.linkedin.com/company/ys-digital-services/"
+                ]
+            }, {
+                "@type": "ProfessionalService",
+                "@id": "https://ysdigitalservices.com/#service-business",
+                "name": "YS Digital Services",
+                "url": "https://ysdigitalservices.com/",
+                "image": "https://ysdigitalservices.com/logo.png",
+                "priceRange": "$$",
+                "telephone": "+61-469-060-862",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "Melbourne",
+                    "addressRegion": "VIC",
+                    "postalCode": "3000",
+                    "addressCountry": "AU"
+                }
+            }]
+        }
+    </script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "@id": "https://ysdigitalservices.com/#website",
+            "url": "https://ysdigitalservices.com/",
+            "name": "YS Digital Services",
+            "publisher": { "@id": "https://ysdigitalservices.com/#organization" }
+        }
+    </script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "@id": "https://ysdigitalservices.com/#webpage",
+            "url": "https://ysdigitalservices.com/portfolio.html",
+            "name": "YS Digital Services - Your Growth Partners",
+            "description": "YS Digital Services is a full-stack digital growth agency offering web design, content creation, video production, and SEO services.",
+            "isPartOf": { "@id": "https://ysdigitalservices.com/#website" },
+            "about": { "@id": "https://ysdigitalservices.com/#organization" }
+        }
+    </script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Service",
+            "serviceType": "Digital Marketing Services",
+            "provider": {
+                "@type": "LocalBusiness",
+                "name": "YS Digital Services",
+                "url": "https://ysdigitalservices.com/"
+            },
+            "areaServed": { "@type": "Country", "name": "Global" },
+            "hasOfferCatalog": {
+                "@type": "OfferCatalog",
+                "name": "Marketing Services",
+                "itemListElement": [{
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Video Content Creation",
+                        "description": "Professional short-form video shooting, editing, and hook script production."
+                    }
+                }, {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Web Design & WordPress Development",
+                        "description": "Custom, responsive website design and optimization built on WordPress."
+                    }
+                }, {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Search Engine Optimization (SEO)",
+                        "description": "Comprehensive on-page, technical, and off-page link building strategies."
+                    }
+                }]
+            }
+        }
+    </script>
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>YS Digital Services | Full-Stack Digital Growth Agency</title>
+    <meta name="description" content="We Build Growth Systems, Not Just Marketing Campaigns. Digital Marketing, AI Automation, Lead Generation, Website Development, Branding & Business Growth Solutions.">
+    <meta name="keywords" content="Digital Marketing Agency, AI Automation, Lead Generation, Website Development, Branding, Business Growth, YS Digital Services">
+    <meta name="author" content="YS Digital Services">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="business.business">
+    <meta property="og:title" content="YS Digital Services | We Build Growth Systems">
+    <meta property="og:description" content="Full-stack digital growth agency helping businesses scale through Digital Marketing, AI Automation, Lead Generation, Website Development, Branding & Business Growth Solutions.">
+    <meta property="og:url" content="https://ysdigitalservices.com">
+    <meta property="og:image" content="https://ysdigitalservices.com/assets/og-image.jpg">
+    <meta property="business:contact_data:locality" content="Melbourne">
+    <meta property="business:contact_data:postal_code" content="3000">
+    <meta property="business:contact_data:country_name" content="Australia">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="YS Digital Services | Full-Stack Digital Growth Agency">
+    <meta name="twitter:description" content="We Build Growth Systems, Not Just Marketing Campaigns. Digital Marketing, AI Automation, Lead Generation, Website Development, Branding & Business Growth.">
+    <meta name="twitter:image" content="https://ysdigitalservices.com/assets/og-image.jpg">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="shortcut icon" href="logo.png">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YDJ1PLCKHM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-YDJ1PLCKHM');
+    </script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "MarketingAgency",
+            "name": "YS Digital Services",
+            "image": "https://ysdigitalservices.com/assets/logo.png",
+            "telephone": "0469 060 862",
+            "email": "info@ysdigitalservices.com",
+            "url": "https://ysdigitalservices.com",
+            "priceRange": "$$",
+            "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Melbourne",
+                "addressRegion": "VIC",
+                "postalCode": "3000",
+                "addressCountry": "AU"
+            },
+            "geo": { "@type": "GeoCoordinates", "latitude": "-37.8136", "longitude": "144.9631" },
+            "openingHoursSpecification": {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+                "opens": "09:00",
+                "closes": "18:00"
+            },
+            "sameAs": [
+                "https://www.instagram.com/ysdigitalservices",
+                "https://www.facebook.com/profile.php?id=61588699738613",
+                "https://www.linkedin.com/company/ys-digital-services/"
+            ]
+        }
+    </script>
+<style>
+/* ================= TOKENS / RESET (same brand) ================= */
+:root{
+  --bg:#0b0f1a; --bg-dark:#0a0f1c; --bg-card:#141b2b;
+  --cyan:#00f0ff; --purple:#b829e6; --white:#fff;
+  --text-light:#f0f4ff; --muted:#a3b3d9; --muted2:#7787ab;
+  --line:rgba(0,240,255,.16); --line2:rgba(255,255,255,.09);
+  --grad:linear-gradient(92deg,var(--cyan),var(--purple));
+  --grad-accent:linear-gradient(135deg,#00f0ff,#b829e6);
+  --glow:0 0 20px rgba(0,240,255,.5);
+  --font-main:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --card-radius:28px;
+  --ease:cubic-bezier(.22,.9,.28,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg-dark);scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text-light);font-family:var(--font-main);line-height:1.6;overflow-x:hidden;position:relative;-webkit-font-smoothing:antialiased}
+::selection{background:var(--purple);color:#fff}
+::-webkit-scrollbar{width:9px}::-webkit-scrollbar-track{background:#070b13}::-webkit-scrollbar-thumb{background:var(--grad);border-radius:99px}
+img{display:block} a{color:inherit;text-decoration:none} button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+section{scroll-margin-top:110px}
+.wrap{width:min(1320px,92%);margin-inline:auto}
+.ic{display:inline-flex;flex:none;align-items:center;justify-content:center;color:var(--cyan)}
+.ic svg{width:1.15em;height:1.15em}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.grad-text{background:var(--grad-accent);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:1200;box-shadow:0 0 14px rgba(0,240,255,.8)}
+#particle-canvas,#burst-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#particle-canvas{z-index:0}
+#burst-canvas{z-index:9997}
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(0,240,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,.035) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 75%)}
+.ambient-orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(80px);opacity:.3;animation:floatOrb 18s infinite}
+.ambient-orb.orb-1{width:500px;height:500px;background:radial-gradient(circle,#00e5ff 0%,transparent 70%);top:-15%;left:-10%}
+.ambient-orb.orb-2{width:400px;height:400px;background:radial-gradient(circle,#9b51e0 0%,transparent 70%);bottom:-12%;right:-8%;animation-delay:-5s}
+.ambient-orb.orb-3{width:350px;height:350px;background:radial-gradient(circle,#6c3ce0 0%,transparent 70%);top:50%;left:60%;animation-delay:-10s}
+@keyframes floatOrb{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(60px,-80px) scale(1.15)}50%{transform:translate(-30px,50px) scale(.9)}75%{transform:translate(-70px,-40px) scale(1.1)}}
+.cursor-glow{position:fixed;pointer-events:none;z-index:1;width:350px;height:350px;background:radial-gradient(circle,rgba(0,229,255,.06) 0%,rgba(155,81,224,.04) 30%,transparent 70%);border-radius:50%;transform:translate(-50%,-50%);opacity:.7}
+main,footer{position:relative;z-index:2}
+
+/* ================= HEADER (same pill) ================= */
+#main-header{display:flex;justify-content:space-between;align-items:center;padding:.4rem 2rem;max-width:96%;margin:.8rem auto 0;background:rgba(11,15,26,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:80px;border:2px solid rgba(0,240,255,.4);box-shadow:0 4px 30px rgba(0,0,0,.5),0 0 20px rgba(0,240,255,.1);transition:.3s;position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:1000;width:96%;height:76px}
+#main-header.scrolled{background:rgba(11,15,26,.95);border-color:var(--cyan);box-shadow:0 4px 40px rgba(0,240,255,.2)}
+.logo{display:flex;align-items:center;flex-shrink:0;position:relative}
+.logo .logo-mono{width:48px;height:48px;border-radius:13px;background:var(--grad-accent);display:grid;place-items:center;font-weight:900;font-size:1.05rem;color:#071018;box-shadow:0 0 22px rgba(0,240,255,.35)}
+.logo img{height:64px;width:auto;display:block;position:absolute;left:0;top:50%;transform:translateY(-50%)}
+.desktop-nav{display:flex;align-items:center;gap:1.6rem}
+.desktop-nav nav ul{display:flex;gap:1.7rem;list-style:none;align-items:center}
+.desktop-nav nav a{color:var(--text-light);text-decoration:none;font-weight:600;font-size:.93rem;letter-spacing:.3px;transition:.3s;position:relative;padding:.5rem 0;display:inline-block}
+.desktop-nav nav a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2.5px;background:var(--grad-accent);transition:width .35s;border-radius:2px;box-shadow:0 0 6px var(--cyan)}
+.desktop-nav nav a:hover::after,.desktop-nav nav a.active::after{width:100%}
+.desktop-nav nav a:hover,.desktop-nav nav a.active{color:var(--cyan);text-shadow:0 0 8px rgba(0,240,255,.6)}
+.cta-button{padding:.6rem 1.4rem;border-radius:40px;font-weight:700;border:none;font-size:.9rem;background:var(--grad-accent);color:#0b0f1a;box-shadow:0 0 12px rgba(0,240,255,.6);white-space:nowrap;transition:transform .3s,box-shadow .3s;display:inline-flex;align-items:center;gap:.45rem}
+.cta-button:hover{transform:scale(1.05) translateY(-2px);box-shadow:0 0 28px var(--cyan)}
+.mobile-menu-btn{display:none;background:rgba(0,240,255,.1);border:1px solid rgba(0,240,255,.4);border-radius:50%;width:44px;height:44px;font-size:1.35rem;color:var(--cyan);align-items:center;justify-content:center;flex-shrink:0}
+.mobile-nav{position:fixed;top:0;left:0;width:100%;height:100dvh;background:rgba(11,15,26,.98);backdrop-filter:blur(20px);z-index:1500;transform:translateX(100%);transition:transform .4s ease;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2rem;padding:2rem}
+.mobile-nav.open{transform:translateX(0)}
+.mobile-nav ul{list-style:none;text-align:center}
+.mobile-nav li{margin:1.3rem 0}
+.mobile-nav a{color:var(--text-light);font-size:1.5rem;font-weight:600;display:inline-block}
+.mobile-nav a.active{color:var(--cyan)}
+.mobile-nav a:hover{color:var(--cyan)}
+.close-menu{position:absolute;top:20px;right:25px;font-size:2.2rem;background:rgba(0,240,255,.1);border:1px solid rgba(0,240,255,.3);color:var(--cyan);width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.3s}
+.close-menu:hover{transform:rotate(90deg)}
+
+/* buttons */
+.btn{padding:.8rem 2rem;border-radius:40px;font-weight:700;font-size:1rem;display:inline-flex;align-items:center;gap:.5rem;border:none;transition:.3s var(--ease);text-decoration:none}
+.btn-primary{background:var(--grad-accent);color:#0b0f1a;box-shadow:0 0 18px rgba(0,240,255,.45)}
+.btn-primary:hover{transform:scale(1.05);box-shadow:0 0 34px var(--cyan)}
+.btn-outline{background:rgba(255,255,255,.03);border:2px solid var(--cyan);color:var(--cyan)}
+.btn-outline:hover{background:var(--cyan);color:#0b0f1a;box-shadow:0 0 25px var(--cyan)}
+
+/* ================= HERO — GROWTH DASHBOARD (distinct, website-related) ================= */
+.hero{position:relative;padding:9.5rem 5% 5rem;overflow:hidden;text-align:left}
+.hero::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 45% 40% at 85% 30%,rgba(0,240,255,.09),transparent 65%),radial-gradient(ellipse 40% 38% at 12% 78%,rgba(184,41,230,.09),transparent 65%),linear-gradient(180deg,transparent 60%,var(--bg))}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3.2rem;align-items:center;max-width:1280px;margin:0 auto}
+.hero-copy{min-width:0}
+.hero p{text-align:left}
+.hero-buttons{justify-content:flex-start!important;margin-bottom:1.6rem!important}
+.trust-row{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;margin-bottom:2.4rem}
+.trust-row li{display:inline-flex;align-items:center;gap:.45rem;font-size:.84rem;font-weight:600;color:var(--text-light);background:rgba(255,255,255,.045);border:1px solid var(--line2);padding:.48rem .95rem;border-radius:99px}
+.dash-panel{background:linear-gradient(160deg,rgba(20,27,43,.94),rgba(12,18,32,.8));border:1px solid rgba(0,240,255,.28);border-radius:30px;padding:1.6rem;backdrop-filter:blur(12px);box-shadow:0 30px 70px -20px rgba(0,0,0,.7),0 0 44px rgba(0,240,255,.12);position:relative;z-index:2}
+.dash-head{display:flex;justify-content:space-between;align-items:center;gap:.8rem;margin-bottom:1.1rem;flex-wrap:wrap}
+.dash-title{font-weight:800;font-size:1.05rem;display:inline-flex;align-items:center;gap:.5rem}
+.dash-title .ic{color:var(--cyan)}
+.demo-badge{background:var(--grad-accent);color:#0b0f1a;font-size:.6rem;font-weight:800;letter-spacing:.12em;padding:.35rem .85rem;border-radius:99px}
+.dash-live{display:inline-flex;align-items:center;gap:.4rem;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#2ecc71;box-shadow:0 0 10px #2ecc71;animation:livePulse 1.6s ease-in-out infinite;flex:none}
+@keyframes livePulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.6}}
+.dash-tabs{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:1.1rem}
+.dash-tab{background:rgba(255,255,255,.04);border:1.5px solid var(--line2);color:var(--text-light);border-radius:99px;padding:.5rem 1.05rem;font-size:.85rem;font-weight:700;transition:.3s}
+.dash-tab:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.dash-tab.active{background:var(--grad-accent);color:#0b0f1a;border-color:transparent;box-shadow:0 0 20px rgba(0,240,255,.4)}
+.dash-svg{width:100%;height:auto;display:block}
+#dashLine{fill:none;stroke:url(#dashStroke);stroke-width:4;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100}
+#dashArea{fill:url(#dashFill);opacity:0}
+.dash-panel.drawn #dashLine{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s ease}
+.dash-panel.drawn #dashArea{opacity:1;transition:opacity 1s ease .6s}
+.dash-dot{fill:#0b0f1a;stroke-width:3.5;opacity:0;transition:opacity .4s ease}
+.dash-panel.drawn .dash-dot{opacity:1}
+.dash-labels{display:flex;justify-content:space-between;color:var(--muted2);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;margin:.4rem 0 1.1rem}
+.dash-metric{margin-bottom:.85rem}
+.dash-metric-top{display:flex;justify-content:space-between;align-items:baseline;font-size:.9rem;margin-bottom:.35rem;color:var(--muted)}
+.dash-metric-top b{color:var(--cyan);font-size:1.05rem;font-variant-numeric:tabular-nums}
+.dash-metric-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.dash-metric-bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--grad-accent);box-shadow:0 0 12px rgba(0,240,255,.35);transition:width 1.2s var(--ease)}
+.dash-note{color:var(--muted2);font-size:.76rem;margin-top:.2rem}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:2.4rem}.dash-panel{max-width:560px;margin:0 auto;width:100%}}
+.hero .badge{display:inline-block;background:rgba(0,240,255,.1);border:1px solid var(--cyan);color:var(--cyan);padding:.5rem 1.5rem;border-radius:60px;font-size:.85rem;font-weight:700;letter-spacing:.06em;margin-bottom:1.6rem;backdrop-filter:blur(4px);box-shadow:var(--glow);animation:floaty 6s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.hero h1{font-size:clamp(2.3rem,5.2vw,4.1rem);line-height:1.1;font-weight:800;margin-bottom:1.2rem;text-shadow:0 3px 26px rgba(0,0,0,.65)}
+.hero-line-static{display:block;color:#fff}
+.hero h1 .tw-wrap{display:block;min-height:1.15em}
+.hero h1 .tw{background:var(--grad-accent);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.typewriter-cursor{display:inline-block;color:var(--cyan);font-weight:300;animation:blink 1s steps(1) infinite;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+.hero p{font-size:clamp(1.02rem,1.6vw,1.25rem);max-width:680px;margin:0 auto 2.2rem;color:#c3d2f2;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.hero-buttons{display:flex;gap:1.2rem;justify-content:center;margin-bottom:3.2rem;flex-wrap:wrap}
+.dashboard-preview{display:flex;flex-wrap:wrap;justify-content:center;gap:1.4rem}
+.stat-card{background:linear-gradient(165deg,rgba(255,255,255,.065),rgba(255,255,255,.015));backdrop-filter:blur(12px);border:1px solid rgba(42,52,64,.9);border-radius:var(--card-radius);padding:1.4rem 2rem;text-align:center;box-shadow:0 14px 34px -12px rgba(0,0,0,.65);transition:.35s var(--ease);flex:1 1 160px;max-width:220px;transform-style:preserve-3d;will-change:transform}
+.stat-card:hover{border-color:var(--cyan);box-shadow:0 18px 40px -12px rgba(0,240,255,.35)}
+.stat-card h3{font-size:1.9rem;color:var(--cyan);font-variant-numeric:tabular-nums}
+.stat-card p{color:var(--muted);font-size:.88rem;margin:0}
+.hero-chip{position:absolute;z-index:3;display:flex;align-items:center;gap:.55rem;background:rgba(9,16,30,.85);border:1px solid rgba(0,240,255,.4);border-radius:99px;padding:.55rem 1.05rem;font-size:.82rem;font-weight:700;backdrop-filter:blur(8px);box-shadow:0 14px 30px rgba(0,0,0,.5);animation:chipFloat 6s ease-in-out infinite}
+.hero-chip .ic{color:var(--cyan)}
+.hero-chip.chip-left{left:3%;bottom:22%}
+.hero-chip.chip-right{right:3%;top:26%;border-color:rgba(184,41,230,.55);animation-delay:-3s}
+.hero-chip.chip-right .ic{color:#e07bf5}
+@keyframes chipFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media(max-width:900px){.hero-chip{display:none}}
+
+/* scroller */
+.scroller-container{width:min(1400px,94%);margin:1.5rem auto 0;background:rgba(10,20,30,.35);backdrop-filter:blur(4px);border-radius:4rem;padding:1.2rem 0;border:1px solid rgba(80,180,255,.2);position:relative;z-index:2}
+.marquee-wrapper{overflow:hidden;cursor:grab;mask-image:linear-gradient(to right,transparent,black 5%,black 95%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,black 5%,black 95%,transparent)}
+.scroller-track{display:flex;width:max-content;will-change:transform;animation:slideLeft 34s linear infinite}
+.marquee-wrapper:hover .scroller-track{animation-play-state:paused}
+@keyframes slideLeft{to{transform:translateX(-50%)}}
+.service-badge{display:inline-flex;align-items:center;gap:12px;background:rgba(20,30,45,.75);border-radius:100px;padding:.8rem 2rem;margin-right:1.4rem;font-weight:600;font-size:1rem;color:#f0f9ff;white-space:nowrap;border:1px solid rgba(80,180,255,.4);transition:.2s}
+.service-badge .ic{color:#5fc3ff;font-size:1.25rem}
+.service-badge:hover{background:rgba(40,80,120,.85);border-color:#4dc3ff;transform:translateY(-2px)}
+
+/* ================= SECTIONS ================= */
+.section{padding:5rem 5%;max-width:1400px;margin:0 auto;width:100%}
+.section.tint{background:rgba(11,15,26,.3);border-top:1px solid rgba(0,240,255,.06);border-bottom:1px solid rgba(0,240,255,.06)}
+.section-header{text-align:center;margin-bottom:2.8rem}
+.section-header h2{font-size:clamp(1.9rem,3.8vw,2.8rem);background:var(--grad-accent);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;display:inline-block;margin-bottom:.5rem}
+.section-header p{color:#bccdf0;font-size:1.12rem;max-width:760px;margin:0 auto}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.8rem}
+.card{background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.015));backdrop-filter:blur(10px);border:1px solid rgba(42,52,64,.7);border-radius:var(--card-radius);padding:2rem 1.4rem;text-align:center;transition:border-color .35s,box-shadow .35s;display:flex;flex-direction:column;align-items:center;height:100%;transform-style:preserve-3d;will-change:transform}
+.card:hover{border-color:var(--cyan);box-shadow:0 20px 40px -12px rgba(0,240,255,.35)}
+.card .icon-wrap{font-size:3rem;margin-bottom:1rem;filter:drop-shadow(0 0 8px rgba(0,240,255,.65));transform:translateZ(28px);line-height:1}
+.card h3{font-size:1.3rem;margin-bottom:.5rem;transform:translateZ(20px)}
+.card p{color:var(--muted);font-size:.92rem;line-height:1.6}
+.about-note{text-align:center;margin-top:2.2rem;color:#bccdf0;font-size:1.05rem;max-width:820px;margin-inline:auto;line-height:1.7}
+
+/* leadership */
+.leader-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2.4rem;max-width:980px;margin:0 auto}
+.leader-card{--acc:#00f0ff;--acc2:rgba(0,240,255,.35);background:linear-gradient(165deg,rgba(255,255,255,.065),rgba(255,255,255,.015));backdrop-filter:blur(10px);border:1.5px solid var(--acc2);border-radius:34px;padding:3rem 2.2rem 2.4rem;text-align:center;transition:.35s var(--ease);transform-style:preserve-3d;will-change:transform;position:relative;overflow:hidden}
+.leader-card::before{content:'';position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,transparent,var(--acc),transparent)}
+.leader-card::after{content:'';position:absolute;top:-70px;left:50%;transform:translateX(-50%);width:260px;height:180px;border-radius:50%;background:radial-gradient(circle,var(--acc2),transparent 70%);opacity:.5;pointer-events:none}
+.leader-card.karan{--acc:#e879f9;--acc2:rgba(184,41,230,.45)}
+.leader-card:hover{border-color:var(--acc);box-shadow:0 26px 56px -16px var(--acc2),0 0 34px var(--acc2)}
+.leader-avatar{width:158px;height:158px;border-radius:50%;margin:0 auto 1.4rem;position:relative;z-index:1;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.22),#16203a 68%)}
+.leader-avatar::before{content:'';position:absolute;inset:-11px;border-radius:50%;background:conic-gradient(from 0deg,var(--acc),transparent 38%,transparent 62%,var(--acc));animation:ringSpin 7s linear infinite;z-index:-1;opacity:.9}
+.leader-avatar::after{content:'';position:absolute;inset:-22px;border-radius:50%;border:1.5px dashed var(--acc2);animation:ringSpinRev 14s linear infinite;z-index:-2}
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+@keyframes ringSpinRev{to{transform:rotate(-360deg)}}
+.leader-photo{width:158px;height:158px;border-radius:50%;overflow:hidden;border:3px solid var(--acc);box-shadow:0 0 38px var(--acc2),inset 0 0 24px rgba(0,0,0,.4);position:relative;background:#16203a;display:grid;place-items:center}
+.leader-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.leader-avatar .mono{font-size:2.4rem;font-weight:900;background:var(--grad-accent);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.leader-card h3{font-size:1.65rem;margin-bottom:.55rem;position:relative;z-index:1}
+.leader-role{display:inline-block;background:var(--acc);color:#0b0f1a;font-weight:800;font-size:.82rem;letter-spacing:.04em;padding:.4rem 1.2rem;border-radius:99px;margin-bottom:1rem;box-shadow:0 0 22px var(--acc2);position:relative;z-index:1}
+.leader-card>p{color:var(--muted);font-size:.96rem;line-height:1.7;position:relative;z-index:1}
+.leader-chips{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:1.2rem 0 1.4rem;position:relative;z-index:1}
+.leader-chips span{font-size:.78rem;font-weight:700;color:var(--text-light);border:1.5px solid var(--acc2);border-radius:99px;padding:.35rem .9rem;background:rgba(255,255,255,.04)}
+.leader-cta{display:inline-flex;align-items:center;gap:.5rem;border:2px solid var(--acc);color:var(--acc);border-radius:99px;padding:.6rem 1.5rem;font-weight:700;font-size:.9rem;transition:.3s;position:relative;z-index:1}
+.leader-cta:hover{background:var(--acc);color:#0b0f1a;box-shadow:0 0 26px var(--acc2);transform:translateY(-2px)}
+
+/* grouped services */
+.group-title{font-size:clamp(1.35rem,2.6vw,1.7rem);margin:3rem 0 1.6rem;text-align:center}
+.group-title:first-of-type{margin-top:.5rem}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.7rem}
+.svc-card{background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.015));backdrop-filter:blur(10px);border:1px solid rgba(42,52,64,.65);border-radius:var(--card-radius);padding:1.9rem 1.2rem;text-align:center;transition:.35s var(--ease);display:flex;flex-direction:column;align-items:center;height:100%;transform-style:preserve-3d;will-change:transform}
+.svc-card:hover{border-color:var(--cyan);box-shadow:0 20px 40px -12px rgba(0,240,255,.32)}
+.svc-card .icon-wrap{font-size:2.9rem;margin-bottom:.9rem;filter:drop-shadow(0 0 8px rgba(0,240,255,.6));line-height:1}
+.svc-card h3{font-size:1.18rem;margin-bottom:.4rem}
+.svc-card p{color:var(--muted);font-size:.88rem;line-height:1.55}
+
+/* scanner card (his signature animation, kept) */
+.scanner-wrapper{position:relative;display:inline-block;margin:0 auto .9rem;width:74px;height:74px}
+.scanner-wrapper .scan-icon{font-size:2.6rem;display:flex;align-items:center;justify-content:center;width:100%;height:100%;position:relative;z-index:2;background:rgba(0,240,255,.06);border-radius:16px;border:2px solid rgba(0,240,255,.25);transition:.3s;line-height:1}
+.scanner-card:hover .scanner-wrapper .scan-icon{border-color:var(--cyan);box-shadow:0 0 30px rgba(0,240,255,.2);background:rgba(0,240,255,.1)}
+.scanner-wrapper::before,.scanner-wrapper::after{content:'';position:absolute;width:17px;height:17px;border-color:var(--cyan);border-style:solid;border-width:0;z-index:3;opacity:.7;transition:.3s}
+.scanner-wrapper::before{top:-2px;left:-2px;border-top-width:3px;border-left-width:3px;border-radius:5px 0 0 0}
+.scanner-wrapper::after{bottom:-2px;right:-2px;border-bottom-width:3px;border-right-width:3px;border-radius:0 0 5px 0}
+.scanner-wrapper .corner-br{position:absolute;bottom:-2px;left:-2px;width:17px;height:17px;border-bottom:3px solid var(--cyan);border-left:3px solid var(--cyan);border-radius:0 0 0 5px;z-index:3;opacity:.5;transition:.3s}
+.scanner-wrapper .corner-tr{position:absolute;top:-2px;right:-2px;width:17px;height:17px;border-top:3px solid var(--cyan);border-right:3px solid var(--cyan);border-radius:0 5px 0 0;z-index:3;opacity:.5;transition:.3s}
+.scanner-card:hover .scanner-wrapper::before,.scanner-card:hover .scanner-wrapper::after,.scanner-card:hover .corner-br,.scanner-card:hover .corner-tr{opacity:1;filter:drop-shadow(0 0 8px var(--cyan))}
+.scan-line{position:absolute;left:12%;width:76%;height:3px;background:linear-gradient(90deg,transparent,var(--cyan),var(--purple),transparent);border-radius:4px;box-shadow:0 0 20px rgba(0,240,255,.6),0 0 40px rgba(184,41,230,.3);z-index:4;animation:scanMove 2s ease-in-out infinite;top:10%}
+@keyframes scanMove{0%{top:10%;opacity:.3;transform:scaleX(.8)}25%{opacity:1;transform:scaleX(1)}50%{top:82%;opacity:1;transform:scaleX(1)}75%{opacity:.6;transform:scaleX(.9)}100%{top:10%;opacity:.3;transform:scaleX(.8)}}
+.scanner-wrapper .pulse-ring{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:20px;border:1px solid rgba(0,240,255,.18);animation:pulseRing 2.8s ease-out infinite;z-index:1;pointer-events:none}
+@keyframes pulseRing{0%{transform:translate(-50%,-50%) scale(.85);opacity:.8}100%{transform:translate(-50%,-50%) scale(1.3);opacity:0}}
+
+/* process */
+.process-line{position:relative;height:4px;background:rgba(255,255,255,.08);border-radius:99px;max-width:1000px;margin:0 auto 2.4rem;overflow:hidden}
+#processLineFill{display:block;height:100%;width:100%;background:var(--grad);transform:scaleX(0);transform-origin:left;border-radius:99px;box-shadow:0 0 14px rgba(0,240,255,.5)}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8rem}
+.process-step{background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.015));backdrop-filter:blur(8px);border:1px solid rgba(42,52,64,.65);border-radius:var(--card-radius);padding:2rem 1.4rem;text-align:center;transition:.35s var(--ease)}
+.process-step:hover{border-color:var(--cyan);transform:translateY(-7px);box-shadow:0 16px 36px -12px rgba(0,240,255,.3)}
+.process-step .step-number{font-size:2.9rem;font-weight:800;line-height:1.1;margin-bottom:.3rem}
+.process-step .step-icon{font-size:2.4rem;margin-bottom:.9rem;line-height:1}
+.process-step h4{font-size:1.22rem;margin-bottom:.45rem}
+.process-step p{font-size:.9rem;color:var(--muted)}
+
+/* tech tags */
+.tag-cloud{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;background:rgba(20,27,43,.4);backdrop-filter:blur(8px);padding:2.2rem;border-radius:40px;border:1px solid #2a3a50;max-width:1000px;margin:0 auto}
+.tag{background:rgba(0,240,255,.1);border:1px solid var(--cyan);color:var(--cyan);padding:.6rem 1.6rem;border-radius:60px;font-weight:600;font-size:1rem;transition:.25s;display:inline-flex;align-items:center;gap:.5rem}
+.tag:hover{background:var(--cyan);color:#0b0f1a;box-shadow:var(--glow);transform:scale(1.06)}
+.tag .ic{color:inherit}
+
+/* achievements counters */
+.achieve-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.6rem;max-width:1050px;margin:0 auto;text-align:center}
+.achieve-card{background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(42,52,64,.7);border-radius:24px;padding:1.7rem 1rem;transition:.3s var(--ease)}
+.achieve-card:hover{border-color:var(--cyan);transform:translateY(-5px)}
+.achieve-card b{display:block;font-size:clamp(1.8rem,3vw,2.4rem);color:var(--cyan);line-height:1.1;font-variant-numeric:tabular-nums}
+.achieve-card span{color:var(--muted);font-size:.88rem}
+
+/* contact grid */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.8rem;background:linear-gradient(145deg,#141b2b,#1c2538);border-radius:48px;padding:2.8rem 2rem;border:1px solid #334155;max-width:1100px;margin:0 auto}
+.contact-item{text-align:center;display:flex;flex-direction:column;align-items:center}
+.contact-item .ci{font-size:1.8rem;color:var(--cyan);background:#1f2a40;padding:1rem;border-radius:50%;margin-bottom:1rem;width:4rem;height:4rem;display:flex;align-items:center;justify-content:center}
+.contact-item .ci svg{width:1.8rem;height:1.8rem}
+.contact-item .label{color:var(--muted);text-transform:uppercase;font-size:.78rem;letter-spacing:.06em}
+.contact-item .value{font-size:1.03rem;font-weight:600;word-break:break-word}
+.contact-item .value a:hover{color:var(--cyan)}
+.social-links{display:flex;justify-content:center;gap:1.4rem;flex-wrap:wrap;margin-top:2rem}
+.social-links a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--text-light);transition:.3s}
+.social-links a:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,240,255,.25)}
+.social-links svg{width:1.3rem;height:1.3rem}
+
+/* booking split (same pattern as landing) */
+.booking-layout{display:grid;grid-template-columns:.92fr 1.08fr;gap:2.4rem;max-width:1020px;margin:0 auto;align-items:start;text-align:left}
+.booking-side{background:linear-gradient(155deg,rgba(20,27,43,.9),rgba(13,19,34,.6));border:1px solid rgba(0,240,255,.22);border-radius:32px;padding:2.2rem;backdrop-filter:blur(10px)}
+.booking-side h3{font-size:1.45rem;margin-bottom:.6rem}
+.booking-side p{color:var(--muted);font-size:.95rem;margin-bottom:1.1rem}
+.booking-side ul{list-style:none;margin-bottom:1.6rem}
+.booking-side li{display:flex;gap:.6rem;align-items:center;color:var(--muted);margin:.6rem 0;font-size:.95rem}
+.booking-side li .ic{color:var(--cyan);flex:none}
+.booking-panel{background:var(--bg-card);border-radius:32px;padding:2.2rem;border:1px solid #2a3a50;width:100%}
+.booking-panel input,.booking-panel textarea{width:100%;padding:14px 18px;margin-bottom:16px;background:#1c2538;border:1px solid #2a3a50;border-radius:40px;color:#fff;font-family:inherit;font-size:.95rem;transition:.3s;outline:none}
+.booking-panel textarea{border-radius:24px;resize:vertical}
+.booking-panel input:focus,.booking-panel textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,240,255,.14)}
+.booking-panel input[type="date"],.booking-panel input[type="time"]{color-scheme:dark}
+#bookingStatus{text-align:center;margin-top:16px;min-height:1.4em;font-weight:600}
+
+/* footer */
+footer{background:#0a0e17;padding:3.5rem 5% 1.2rem;border-top:1px solid #1f2a40;width:100%}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:3rem;max-width:1300px;margin:0 auto}
+.footer-col h4{margin-bottom:1rem;font-size:1.05rem}
+.footer-col p{color:var(--muted);font-size:.9rem;line-height:1.6;max-width:36ch}
+.footer-col ul{list-style:none}
+.footer-col li{margin:.5rem 0;color:var(--muted);font-size:.9rem;display:flex;gap:.55rem;align-items:flex-start}
+.footer-col li .ic{color:var(--cyan);margin-top:.2rem}
+.footer-col li a{color:var(--muted);transition:.2s}
+.footer-col li a:hover{color:var(--cyan);padding-left:4px}
+.copyright{text-align:center;color:var(--muted2);margin-top:3rem;padding-top:2rem;border-top:1px solid #1f2a40;font-size:.9rem}
+
+/* ================= YS BOT + WHATSAPP (same as other pages) ================= */
+.floating-buttons-container{position:fixed;bottom:28px;right:28px;z-index:1400;display:flex;align-items:center;background:rgba(11,15,26,.7);backdrop-filter:blur(16px);padding:8px 10px;border-radius:60px;border:1px solid rgba(0,240,255,.25);box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.whatsapp-float-btn{width:56px;height:56px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(37,211,102,.5);transition:.3s;animation:pulseWa 2s infinite;color:#fff}
+.whatsapp-float-btn:hover{transform:scale(1.1) rotate(5deg);animation:none}
+.whatsapp-float-btn svg{width:28px;height:28px}
+@keyframes pulseWa{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 15px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.ys-mascot{position:fixed;right:130px;bottom:14px;z-index:1300;display:flex;flex-direction:column;align-items:flex-end;gap:.35rem;pointer-events:none}
+.mascot-body{pointer-events:auto;background:none;border:none;padding:0;cursor:pointer;width:94px;line-height:0;filter:drop-shadow(0 14px 26px rgba(0,0,0,.55)) drop-shadow(0 0 16px rgba(0,240,255,.28));animation:mascotBob 2.2s ease-in-out infinite}
+@keyframes mascotBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.mascot-body svg{width:100%;height:auto;display:block}
+.bot-eye{transform-box:fill-box;transform-origin:center;animation:botBlink 4.6s infinite}
+@keyframes botBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+.antenna-orb{transform-box:fill-box;transform-origin:center;animation:orbPulse 1.8s ease-in-out infinite}
+@keyframes orbPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.3);opacity:.65}}
+.scarf-tail{transform-box:fill-box;transform-origin:0% 20%;animation:scarfWave 1.9s ease-in-out infinite}
+@keyframes scarfWave{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(7deg)}}
+.mascot-bubble{pointer-events:auto;background:rgba(9,16,30,.92);border:1px solid rgba(0,240,255,.45);color:var(--text-light);font-size:.8rem;font-weight:700;padding:.55rem .95rem;border-radius:16px 16px 4px 16px;text-decoration:none;box-shadow:0 12px 30px rgba(0,0,0,.5);max-width:200px;transition:opacity .3s,transform .3s;backdrop-filter:blur(8px)}
+.mascot-bubble.swap{opacity:0;transform:translateY(5px)}
+.mascot-bubble:hover{border-color:var(--purple)}
+
+/* AI chat window */
+.ai-chat-window{position:fixed;bottom:152px;right:28px;width:400px;max-width:calc(100vw - 40px);height:580px;max-height:calc(100dvh - 185px);background:#141b2b;border-radius:28px;border:1px solid rgba(0,240,255,.5);box-shadow:0 20px 40px rgba(0,0,0,.6);display:flex;flex-direction:column;overflow:hidden;z-index:1450;transition:.25s var(--ease);transform:scale(.6) translateY(30px);opacity:0;visibility:hidden;transform-origin:bottom right}
+.ai-chat-window.open{transform:scale(1) translateY(0);opacity:1;visibility:visible}
+.ai-chat-header{padding:16px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #00f0ff;flex-shrink:0}
+.ai-chat-header h3{font-size:1.1rem;display:flex;gap:.5rem;align-items:center}
+.ai-chat-header .ic-close{cursor:pointer;color:var(--muted);font-size:1.3rem;display:inline-flex}
+.ai-chat-header .ic-close:hover{color:#fff}
+.ai-chat-messages{flex:1;padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.message{max-width:85%;padding:10px 14px;border-radius:20px;font-size:.9rem;word-wrap:break-word;animation:fadeSlideUp .25s ease}
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(10px)}}
+.user-msg{background:#00f0ff;color:#0b0f1a;align-self:flex-end;border-bottom-right-radius:6px}
+.ai-msg{background:#2a3440;color:var(--text-light);align-self:flex-start;border-bottom-left-radius:6px}
+.typing{background:#2a3440;padding:12px 16px;border-radius:20px;display:flex;gap:4px;align-self:flex-start}
+.typing span{width:8px;height:8px;border-radius:50%;background:var(--cyan);animation:typingBounce 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes typingBounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.quick-replies{display:flex;flex-wrap:wrap;gap:10px;padding:12px;border-top:1px solid #2a3440;background:#0f172a;flex-shrink:0;justify-content:center}
+.qr-btn{background:rgba(0,240,255,.1);border:1px solid #00f0ff;border-radius:40px;padding:8px 16px;color:#00f0ff;font-size:.8rem;transition:.2s;white-space:nowrap}
+.qr-btn:hover{background:#00f0ff;color:#0b0f1a}
+.ai-chat-input{display:flex;padding:12px;border-top:1px solid #2a3440;background:#0f172a;flex-shrink:0;gap:8px}
+.ai-chat-input input{flex:1;background:#1c2538;border:1px solid #334155;border-radius:30px;padding:12px 18px;color:#fff;font-size:.9rem;outline:none;min-width:0;font-family:inherit}
+.ai-chat-input input:focus{border-color:#00f0ff}
+.ai-chat-input button{background:#00f0ff;border:none;border-radius:50%;width:44px;height:44px;flex-shrink:0;color:#0b0f1a;display:flex;align-items:center;justify-content:center}
+.ai-chat-input button:hover{background:#b829e6;color:#fff}
+.ai-chat-input button svg{width:18px;height:18px}
+.forward-options{display:flex;justify-content:center;padding:10px;font-size:.75rem;background:#0f172a;border-top:1px solid #2a3440;flex-shrink:0;gap:1.5rem;flex-wrap:wrap}
+.forward-options a{color:var(--muted);display:inline-flex;align-items:center;gap:.4rem}
+.forward-options a:hover{color:var(--cyan)}
+.forward-options svg{width:14px;height:14px}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:1100px){.desktop-nav nav ul{gap:1.1rem}.desktop-nav nav a{font-size:.85rem}}
+@media(max-width:1024px){.process-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){
+  .desktop-nav{display:none}
+  .mobile-menu-btn{display:flex}
+  #main-header{height:68px;padding:.3rem 1.2rem}
+  .logo img{height:52px}
+  .cursor-glow{display:none}
+  .hero{padding-top:8rem}
+}
+@media(max-width:600px){
+  .section{padding:3.4rem 5%}
+  .process-grid{grid-template-columns:1fr}
+  .booking-layout{grid-template-columns:1fr}
+  .floating-buttons-container{bottom:16px;right:16px;padding:6px 8px}
+  .whatsapp-float-btn{width:46px;height:46px}
+  .ai-chat-window{right:12px;bottom:128px}
+  .mascot-body{width:70px}
+  .mascot-bubble{font-size:.72rem;max-width:160px}
+  .ys-mascot{right:96px;bottom:10px}
+  .hero h1{font-size:2rem}
+  .contact-grid{padding:2rem 1.2rem;border-radius:36px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+  .mascot-body,.bot-eye,.antenna-orb,.scarf-tail,.scan-line,.hero-chip{animation:none!important}
+  #processLineFill{transform:scaleX(1)}
+}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<div id="progress"></div>
+
+<!-- BACKGROUND -->
+<div class="ambient-orb orb-1"></div><div class="ambient-orb orb-2"></div><div class="ambient-orb orb-3"></div>
+<div class="bg-grid"></div>
+<canvas id="particle-canvas" aria-hidden="true"></canvas>
+<canvas id="burst-canvas" aria-hidden="true"></canvas>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- HEADER -->
+<header id="main-header">
+  <a class="logo" href="index.html" aria-label="YS Digital Services - Home">
+    <span class="logo-mono" id="headerMono">YS</span>
+    <img src="logo.png" alt="YS Digital Services Logo" onload="document.getElementById('headerMono').style.display='none'" onerror="this.remove()">
+  </a>
+  <div class="desktop-nav">
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contactus.html">Contact</a></li>
+        <li><a class="active" href="portfolio.html">About us</a></li>
+        <li><a href="blog.html">Blogs</a></li>
+        <li><a href="inquiry.html">Inquiry Form</a></li>
+        <li><a href="privacy policy.html">Privacy Policy</a></li>
+      </ul>
+    </nav>
+    <a class="cta-button" href="#booking">🚀 Get Free Quote</a>
+  </div>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu"><span class="ic" data-icon="menu"></span></button>
+</header>
+<div class="mobile-nav" id="mobileNav">
+  <button class="close-menu" id="closeMenuBtn" aria-label="Close menu">&times;</button>
+  <ul>
+    <li><a href="index.html" onclick="closeMobileMenu()">Home</a></li>
+    <li><a href="services.html" onclick="closeMobileMenu()">Services</a></li>
+    <li><a href="contactus.html" onclick="closeMobileMenu()">Contact</a></li>
+    <li><a class="active" href="portfolio.html" onclick="closeMobileMenu()">About us</a></li>
+    <li><a href="blog.html" onclick="closeMobileMenu()">Blog</a></li>
+    <li><a href="inquiry.html" onclick="closeMobileMenu()">Inquiry Form</a></li>
+    <li><a href="privacy policy.html" onclick="closeMobileMenu()">Privacy Policy</a></li>
+  </ul>
+  <a class="cta-button" href="#booking" onclick="closeMobileMenu()">🚀 Get Free Quote</a>
+</div>
+
+<main>
+<!-- HERO — GROWTH DASHBOARD -->
+<section class="hero" id="hero">
+  <div class="hero-grid">
+    <div class="hero-copy reveal in">
+      <div class="badge float">✦ Full Stack Digital Growth Agency</div>
+      <h1><span class="hero-line-static">We Build Growth Systems,</span><span class="tw-wrap"><span class="tw" id="typewriter-headline">Not Just Marketing Campaigns</span><span class="typewriter-cursor">|</span></span></h1>
+      <p>Helping businesses generate more leads, automate operations, and scale revenue through Digital Marketing, Websites, AI Automation, and Growth Strategies.</p>
+      <div class="hero-buttons">
+        <a class="btn btn-primary magnetic-btn" href="#booking">Book Free Consultation</a>
+        <a class="btn btn-outline magnetic-btn" href="#about">About Us ↓</a>
+      </div>
+      <ul class="trust-row">
+        <li><span class="ic" data-icon="checkcircle"></span> 100+ Projects Delivered</li>
+        <li><span class="ic" data-icon="checkcircle"></span> 99% Client Satisfaction</li>
+        <li><span class="ic" data-icon="checkcircle"></span> 24/7 Support</li>
+      </ul>
+    </div>
+    <div class="dash-panel" id="dashPanel">
+      <div class="dash-head">
+        <span class="dash-title"><span class="ic" data-icon="chart"></span> Growth Dashboard</span>
+        <span class="demo-badge">DEMO DATA</span>
+        <span class="dash-live"><span class="live-dot"></span> Live</span>
+      </div>
+      <div class="dash-tabs" role="tablist" aria-label="Dashboard views">
+        <button type="button" class="dash-tab active" data-dash="leads">🎯 Leads</button>
+        <button type="button" class="dash-tab" data-dash="traffic">📈 Traffic</button>
+        <button type="button" class="dash-tab" data-dash="engage">💬 Engagement</button>
+      </div>
+      <svg class="dash-svg" viewBox="0 0 520 210" aria-hidden="true">
+        <defs>
+          <linearGradient id="dashStroke" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#00f0ff"/><stop offset="55%" stop-color="#5b6cff"/><stop offset="100%" stop-color="#b829e6"/>
+          </linearGradient>
+          <linearGradient id="dashFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#00f0ff" stop-opacity=".28"/><stop offset="100%" stop-color="#b829e6" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g stroke="rgba(255,255,255,.07)" stroke-width="1">
+          <line x1="10" y1="45" x2="510" y2="45"/><line x1="10" y1="95" x2="510" y2="95"/><line x1="10" y1="145" x2="510" y2="145"/><line x1="10" y1="195" x2="510" y2="195"/>
+        </g>
+        <path id="dashArea" d="M10,185 C80,170 130,155 190,130 C250,105 300,95 360,70 C420,45 470,32 510,18 L510,205 L10,205 Z"/>
+        <path id="dashLine" pathLength="100" d="M10,185 C80,170 130,155 190,130 C250,105 300,95 360,70 C420,45 470,32 510,18"/>
+        <circle class="dash-dot" id="dashDot1" cx="190" cy="130" r="6" stroke="#00f0ff"/>
+        <circle class="dash-dot" id="dashDot2" cx="360" cy="70" r="6" stroke="#7b5cff"/>
+        <circle class="dash-dot" id="dashDot3" cx="508" cy="19" r="6" stroke="#b829e6"/>
+      </svg>
+      <div class="dash-labels"><span>Start</span><span>Growth</span><span>Scale</span></div>
+      <div class="dash-metrics" id="dashMetrics"></div>
+      <p class="dash-note">Illustrative demo dashboard — asal results har business aur campaign par depend karte hain.</p>
+    </div>
+  </div>
+  <div class="dashboard-preview" style="position:relative;z-index:2;margin-top:3.2rem">
+    <div class="stat-card tilt-card"><h3><span data-count="50">0</span>+</h3><p>Happy Clients</p></div>
+    <div class="stat-card tilt-card"><h3><span data-count="100">0</span>+</h3><p>Projects Delivered</p></div>
+    <div class="stat-card tilt-card"><h3><span data-count="99">0</span>%</h3><p>Client Satisfaction</p></div>
+    <div class="stat-card tilt-card"><h3>24/7</h3><p>Support</p></div>
+  </div>
+</section>
+
+<!-- INFINITE SCROLLER -->
+<div class="scroller-container" aria-hidden="true">
+  <div class="marquee-wrapper"><div class="scroller-track" id="dynamicTrack"></div></div>
+</div>
+
+<!-- ABOUT US -->
+<section class="section reveal" id="about">
+  <div class="section-header"><h2>Who We Are</h2><p>YS Digital Services is a full-stack digital growth agency focused on helping businesses grow online through marketing, design, automation, and technology.</p></div>
+  <div class="cards-grid">
+    <div class="card tilt-card"><div class="icon-wrap">🚀</div><h3>Our Mission</h3><p>To help businesses grow faster using modern digital marketing, automation, and technology without wasting time or money on outdated methods.</p></div>
+    <div class="card tilt-card"><div class="icon-wrap">👁️</div><h3>Our Vision</h3><p>To become a trusted growth partner for businesses worldwide by providing affordable, innovative, and results-driven digital solutions.</p></div>
+    <div class="card tilt-card"><div class="icon-wrap">👥</div><h3>Who We Serve</h3><p>Whether you're a local business, startup, personal brand, or established company, we help you build a stronger digital presence and sustainable growth.</p></div>
+  </div>
+  <p class="about-note">We combine creativity, strategy, and automation to create systems that attract customers, increase conversions, and improve business efficiency.</p>
+</section>
+
+<!-- LEADERSHIP -->
+<section class="section tint reveal" id="leadership">
+  <div class="section-header"><h2>Leadership</h2><p>Driven by vision, built on trust.</p></div>
+  <div class="leader-grid">
+    <div class="leader-card yaksh tilt-card">
+      <div class="leader-avatar"><div class="leader-photo"><span class="mono">YS</span><img src="yakshsachdeva.png" alt="Yaksh Sachdeva — Founder & Growth Strategist" loading="lazy" onerror="this.remove()"></div></div>
+      <h3>Yaksh Sachdeva</h3>
+      <span class="leader-role">Founder &amp; Growth Strategist</span>
+      <p>Yaksh leads business strategy, branding, digital marketing, and innovation initiatives. His focus is helping businesses scale through smart marketing systems and growth-focused solutions.</p>
+      <div class="leader-chips"><span>Business Strategy</span><span>Branding</span><span>Digital Marketing</span><span>Innovation</span></div>
+      <a class="leader-cta" href="https://www.linkedin.com/company/ys-digital-services/" target="_blank" rel="noopener"><span class="ic" data-icon="linkedin"></span> Connect on LinkedIn</a>
+    </div>
+    <div class="leader-card karan tilt-card">
+      <div class="leader-avatar"><div class="leader-photo"><span class="mono">KS</span><img src="karandeep.png" alt="Karandeep Singh — General Manager" loading="lazy" onerror="this.remove()"></div></div>
+      <h3>Karandeep Singh</h3>
+      <span class="leader-role">General Manager</span>
+      <p>Karandeep oversees operations, client success, project execution, and quality control, ensuring every project is delivered efficiently and professionally.</p>
+      <div class="leader-chips"><span>Operations</span><span>Client Success</span><span>Project Execution</span><span>Quality Control</span></div>
+      <a class="leader-cta" href="https://www.linkedin.com/company/ys-digital-services/" target="_blank" rel="noopener"><span class="ic" data-icon="linkedin"></span> Connect on LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="section reveal">
+  <div class="section-header"><h2>Why Choose Us</h2><p>Built for growth, driven by results.</p></div>
+  <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));max-width:1150px;margin:0 auto">
+    <div class="card tilt-card"><div class="icon-wrap">🎯</div><h3>Results Driven Approach</h3></div>
+    <div class="card tilt-card"><div class="icon-wrap">💬</div><h3>Transparent Communication</h3></div>
+    <div class="card tilt-card"><div class="icon-wrap">🏷️</div><h3>Affordable Pricing</h3></div>
+    <div class="card tilt-card"><div class="icon-wrap">⚡</div><h3>Fast Project Delivery</h3></div>
+    <div class="card tilt-card"><div class="icon-wrap">🎧</div><h3>Dedicated Support</h3></div>
+  </div>
+</section>
+
+<!-- CORE STRENGTHS -->
+<section class="section tint reveal" style="padding-top:3.5rem;padding-bottom:3.5rem">
+  <div class="section-header"><h2 style="font-size:clamp(1.7rem,3vw,2.2rem)">Our Core Strengths</h2><p>What makes you our ideal growth partner</p></div>
+  <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));max-width:1150px;margin:0 auto">
+    <div class="card tilt-card"><div class="icon-wrap">🏷️</div><h3>Affordable Pricing</h3><p>Quality services without breaking your budget.</p></div>
+    <div class="card tilt-card"><div class="icon-wrap">⚡</div><h3>Fast Project Delivery</h3><p>We work efficiently to launch your projects on time.</p></div>
+    <div class="card tilt-card"><div class="icon-wrap">🎧</div><h3>Dedicated Support</h3><p>We're here for you every step of the way.</p></div>
+    <div class="card tilt-card"><div class="icon-wrap">✍️</div><h3>Custom Strategies For Every Business</h3><p>Tailored solutions that align with your unique goals.</p></div>
+  </div>
+</section>
+
+<!-- SERVICES (grouped) -->
+<section class="section reveal tint" id="services">
+  <div class="section-header"><h2>Our Services</h2><p>Full-stack digital solutions for every business need.</p></div>
+
+  <h3 class="group-title grad-text">Digital Marketing</h3>
+  <div class="services-grid">
+    <div class="svc-card tilt-card reveal"><div class="icon-wrap">📱</div><h3>Social Media Management</h3><p>Daily engagement &amp; content strategy</p></div>
+    <div class="svc-card tilt-card reveal"><div class="icon-wrap">📘</div><h3>Facebook Ads</h3><p>Targeted campaigns for conversions</p></div>
+    <div class="svc-card tilt-card reveal"><div class="icon-wrap">📸</div><h3>Instagram Ads</h3><p>Reach &amp; engagement at scale</p></div>
+    <div class="svc-card tilt-card reveal"><div class="icon-wrap">🔍</div><h3>Google Ads</h3><p>High-intent search &amp; display ads</p></div>
+    <div class="svc-card tilt-card reveal"><div class="icon-wrap">👥</div><h3>Lead Generation</h3><p>Automated lead capture systems</p></div>
+  </div>
+
+  <h3 class="group-title grad-text">Website Solutions</h3>
+  <div class="services-grid">
+    <div class="svc-card tilt-card reveal"><div class="icon-wrap">🌐</div><h3>Business Websites</h3><p>Professional online presence</p></div>
+    <div class="svc-card tilt-card reveal"><div class="icon-wrap">🟦</div><h3>WordPress Development</h3><p>Custom CMS solutions</p></div>
+    <div class="svc-card tilt-card reveal"><div class="icon-wrap">📄</div><h3>Landing Pages</h3><p>High-converting sales pages</p></div>
+    <div class="svc-card tilt-card reveal"><div class="icon-wrap">✏️</div><h3>Website Redesign</h3><p>Modern, user-focused design</p></div>
+    <div class="svc-card tilt-card reveal"><div class="icon-wrap">⚡</div><h3>Website Speed Optimization</h3><p>Lightning fast performance</p></div>
+  </div>
+
+  <h3 class="group-title grad-text">Creative Services</h3>
+  <div class="services-grid">
+    <div class="svc-card tilt-card reveal"><div class="icon-wrap">🎨</div><h3>Graphic Design</h3><p>Stunning visuals &amp; branding</p></div>
+    <div class="svc-card tilt-card reveal"><div class="icon-wrap">🎬</div><h3>Video Editing</h3><p>Professional reels &amp; edits</p></div>
+    <div class="svc-card tilt-card reveal"><div class="icon-wrap">🖼️</div><h3>Social Media Creatives</h3><p>Engaging visual content</p></div>
+    <div class="svc-card tilt-card reveal"><div class="icon-wrap">™️</div><h3>Brand Identity Design</h3><p>Logo, color palette &amp; style</p></div>
+    <div class="svc-card tilt-card reveal"><div class="icon-wrap">✒️</div><h3>Logo Design</h3><p>Memorable brand marks</p></div>
+  </div>
+
+  <h3 class="group-title grad-text">🔍 SEO Services</h3>
+  <div class="services-grid">
+    <div class="svc-card tilt-card reveal"><div class="icon-wrap">💻</div><h3>Technical SEO</h3><p>Site structure &amp; performance</p></div>
+    <div class="svc-card tilt-card reveal"><div class="icon-wrap">📍</div><h3>Local SEO</h3><p>Rank locally, attract customers</p></div>
+    <div class="svc-card tilt-card reveal"><div class="icon-wrap">📝</div><h3>On-Page SEO</h3><p>Content &amp; keyword optimization</p></div>
+    <div class="svc-card tilt-card reveal"><div class="icon-wrap">🗺️</div><h3>Google Business Profile Optimization</h3><p>Get found on Google Maps</p></div>
+    <div class="svc-card tilt-card scanner-card reveal">
+      <div class="scanner-wrapper"><span class="scan-icon">🔍</span><div class="scan-line"></div><div class="pulse-ring"></div><span class="corner-br"></span><span class="corner-tr"></span></div>
+      <h3>Competitor Analysis</h3><p>Scan, track &amp; outperform your competition</p>
+    </div>
+  </div>
+
+  <h3 class="group-title grad-text">Automation Services</h3>
+  <div class="services-grid">
+    <div class="svc-card tilt-card reveal"><div class="icon-wrap">⚙️</div><h3>CRM Automation</h3><p>Streamline customer management</p></div>
+    <div class="svc-card tilt-card reveal"><div class="icon-wrap">🧲</div><h3>Lead Capture Automation</h3><p>Never miss a lead</p></div>
+    <div class="svc-card tilt-card reveal"><div class="icon-wrap">💬</div><h3>WhatsApp Automation</h3><p>Automated follow-ups &amp; support</p></div>
+    <div class="svc-card tilt-card reveal"><div class="icon-wrap">📅</div><h3>Appointment Booking Automation</h3><p>Schedule meetings effortlessly</p></div>
+    <div class="svc-card tilt-card reveal"><div class="icon-wrap">🤖</div><h3>AI Agents</h3><p>Intelligent assistants for your business</p></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section reveal" id="process">
+  <div class="section-header"><h2>Our Process</h2><p>From discovery to growth — we've got you covered.</p></div>
+  <div class="process-line" aria-hidden="true"><i id="processLineFill"></i></div>
+  <div class="process-grid">
+    <div class="process-step reveal"><div class="step-number grad-text">01</div><div class="step-icon">🔍</div><h4>Discovery &amp; Consultation</h4><p>Understand your goals &amp; challenges</p></div>
+    <div class="process-step reveal"><div class="step-number grad-text">02</div><div class="step-icon">🚀</div><h4>Launch &amp; Deployment</h4><p>Go live with confidence</p></div>
+    <div class="process-step reveal"><div class="step-number grad-text">03</div><div class="step-icon">✏️</div><h4>Design &amp; Planning</h4><p>Creative &amp; technical blueprint</p></div>
+    <div class="process-step reveal"><div class="step-number grad-text">04</div><div class="step-icon">💻</div><h4>Development &amp; Setup</h4><p>Build &amp; integrate solutions</p></div>
+  </div>
+</section>
+
+<!-- TECHNOLOGY STACK -->
+<section class="section tint reveal">
+  <div class="section-header"><h2>Technology Stack</h2><p>Tools &amp; platforms we trust.</p></div>
+  <div class="tag-cloud">
+    <span class="tag">Meta Ads</span>
+    <span class="tag">Google Ads</span>
+    <span class="tag">WordPress</span>
+    <span class="tag">Elementor</span>
+    <span class="tag">Google Analytics</span>
+    <span class="tag">Google Search Console</span>
+    <span class="tag">ChatGPT</span>
+    <span class="tag">Claude</span>
+    <span class="tag">Canva Pro</span>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="section reveal" id="portfolio">
+  <div class="section-header"><h2>Real Projects. Real Results.</h2><p>Explore how we've helped businesses improve visibility, generate leads, increase engagement, and create scalable growth systems.</p></div>
+  <div class="cards-grid" style="max-width:1100px;margin:0 auto">
+    <div class="card tilt-card"><div class="icon-wrap">🎯</div><h3>Lead Generation Campaign</h3><p>Generated high-quality leads through targeted advertising and automation workflows.</p></div>
+    <div class="card tilt-card"><div class="icon-wrap">✏️</div><h3>Website Redesign</h3><p>Improved user experience, website speed, and conversion rates.</p></div>
+    <div class="card tilt-card"><div class="icon-wrap">📈</div><h3>SEO Growth Strategy</h3><p>Increased organic visibility and search rankings through data-driven optimization.</p></div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="section reveal" style="padding-top:2rem">
+  <div class="section-header"><h2>Achievements</h2><p>Numbers that speak for themselves.</p></div>
+  <div class="achieve-grid">
+    <div class="achieve-card tilt-card"><b><span data-count="100">0</span>+</b><span>Projects Completed</span></div>
+    <div class="achieve-card tilt-card"><b><span data-count="50">0</span>+</b><span>Happy Clients</span></div>
+    <div class="achieve-card tilt-card"><b><span data-count="1000">0</span>+</b><span>Leads Generated</span></div>
+    <div class="achieve-card tilt-card"><b><span data-count="99">0</span>%</b><span>Client Satisfaction</span></div>
+    <div class="achieve-card tilt-card"><b>24/7</b><span>Support</span></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section reveal" id="contact">
+  <div class="section-header"><h2>Let's Connect</h2><p>Reach out to us – we're ready to help</p></div>
+  <div class="contact-grid">
+    <div class="contact-item"><span class="ci" data-icon="phone"></span><div class="label">PHONE</div><div class="value"><a href="tel:+61469060862">+61 469 060 862</a></div></div>
+    <div class="contact-item"><span class="ci" data-icon="mail"></span><div class="label">EMAIL</div><div class="value"><a href="mailto:info@ysdigitalservices.com">info@ysdigitalservices.com</a></div></div>
+    <div class="contact-item"><span class="ci" data-icon="globe"></span><div class="label">WEBSITE</div><div class="value"><a href="https://ysdigitalservices.com" target="_blank" rel="noopener">www.ysdigitalservices.com</a></div></div>
+    <div class="contact-item"><span class="ci" data-icon="pin"></span><div class="label">ADDRESS</div><div class="value">Melbourne, Australia</div></div>
+  </div>
+  <div class="social-links">
+    <a href="https://www.instagram.com/ysdigitalservices" target="_blank" rel="noopener" aria-label="Instagram"><span class="ic" data-icon="instagram"></span></a>
+    <a href="https://www.facebook.com/profile.php?id=61588699738613" target="_blank" rel="noopener" aria-label="Facebook"><span class="ic" data-icon="facebook"></span></a>
+    <a href="https://www.linkedin.com/company/ys-digital-services/" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="ic" data-icon="linkedin"></span></a>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="section reveal" id="booking">
+  <div class="section-header"><h2>📅 Book a Meeting</h2><p>Fill the form – we'll get back to you within 24 hours</p></div>
+  <div class="booking-layout">
+    <div class="booking-side">
+      <h3>Let's plan your growth</h3>
+      <p>Free consultation book karo — hum 24 hours ke andar reply karenge with next steps aur ek transparent quote.</p>
+      <ul>
+        <li><span class="ic" data-icon="checkcircle"></span> Free, no-obligation consultation</li>
+        <li><span class="ic" data-icon="checkcircle"></span> No hidden fees — ad budget 100% aapka</li>
+        <li><span class="ic" data-icon="checkcircle"></span> Melbourne based • Serving clients worldwide</li>
+        <li><span class="ic" data-icon="phone"></span> +61 469 060 862</li>
+        <li><span class="ic" data-icon="mail"></span> info@ysdigitalservices.com</li>
+      </ul>
+      <a href="https://wa.me/61469060862" target="_blank" rel="noopener" class="btn magnetic-btn" style="background:#25D366;color:#fff;box-shadow:0 0 18px rgba(37,211,102,.45)">📱 Chat on WhatsApp</a>
+    </div>
+    <div class="booking-panel">
+      <form id="bookingForm" action="https://formspree.io/f/xvzyabqd" method="POST">
+        <input type="text" name="name" id="bookingName" placeholder="Your Name" required>
+        <input type="email" name="email" id="bookingEmail" placeholder="Your Email" required>
+        <input type="date" name="date" id="bookingDate" required>
+        <input type="time" name="time" id="bookingTime" required>
+        <textarea name="message" id="bookingMessage" rows="3" placeholder="Tell us about your project..."></textarea>
+        <button type="submit" class="cta-button" style="width:100%;justify-content:center">📩 Send Booking Request</button>
+      </form>
+      <div id="bookingStatus" aria-live="polite"></div>
+      <div style="text-align:center;margin-top:20px;font-size:.85rem;border-top:1px solid #2a3a50;padding-top:15px;color:var(--muted)">
+        <p>📧 Or contact us directly:</p>
+        <div style="display:flex;gap:12px;justify-content:center;margin-top:8px">
+          <a href="https://wa.me/61469060862" target="_blank" rel="noopener" style="background:#25D366;color:#fff;padding:8px 18px;border-radius:40px;text-decoration:none;font-size:.85rem;font-weight:600">📱 WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col"><h4>YS Digital Services</h4><p>Full-stack digital growth agency helping businesses scale through marketing, automation, and technology.</p></div>
+    <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="#about">About Us</a></li><li><a href="#services">Services</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Services</h4><ul><li>Digital Marketing</li><li>Website Solutions</li><li>SEO Services</li><li>Automation</li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul>
+      <li><span class="ic" data-icon="mail"></span> info@ysdigitalservices.com</li>
+      <li><span class="ic" data-icon="phone"></span> +61 469 060 862</li>
+      <li><span class="ic" data-icon="instagram"></span> @ysdigitalservices</li>
+      <li><span class="ic" data-icon="globe"></span> ysdigitalservices.com</li>
+    </ul></div>
+  </div>
+  <div class="copyright">&copy; 2026 YS Digital Services. All rights reserved.</div>
+</footer>
+
+<!-- YS BOT MASCOT (fixed beside WhatsApp — click opens chat) -->
+<div class="ys-mascot" id="ysMascot">
+  <a class="mascot-bubble" id="mascotBubble" href="#aiChatWindow"><span id="mascotBubbleText">👋 Hi! I'm YS Bot</span></a>
+  <div class="mascot-runner" id="mascotRunner">
+    <button class="mascot-body" id="aiChatBtn" aria-label="Chat with YS Bot" title="Chat with YS Bot">
+      <svg viewBox="0 0 120 132" aria-hidden="true">
+        <defs>
+          <linearGradient id="ysBotGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#00e5ff"/><stop offset="55%" stop-color="#6a4bff"/><stop offset="100%" stop-color="#b829e6"/>
+          </linearGradient>
+          <linearGradient id="ysScarfGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#b829e6"/><stop offset="100%" stop-color="#00cfff"/>
+          </linearGradient>
+        </defs>
+        <line x1="60" y1="10" x2="60" y2="24" stroke="#00e5ff" stroke-width="4" stroke-linecap="round"/>
+        <circle class="antenna-orb" cx="60" cy="8" r="5.5" fill="#00f5ff"/>
+        <rect x="9" y="46" width="9" height="24" rx="4.5" fill="#8b3fd9"/>
+        <rect x="102" y="46" width="9" height="24" rx="4.5" fill="#8b3fd9"/>
+        <rect x="17" y="22" width="86" height="64" rx="21" fill="url(#ysBotGrad)"/>
+        <rect x="27" y="33" width="66" height="42" rx="14" fill="#07101f"/>
+        <circle class="bot-eye" cx="47" cy="52" r="5" fill="#00f5ff"/>
+        <circle class="bot-eye" cx="73" cy="52" r="5" fill="#00f5ff"/>
+        <path d="M52 63 Q60 70 68 63" fill="none" stroke="#00f5ff" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="36" cy="62" r="3.4" fill="#e879f9" opacity=".75"/>
+        <circle cx="84" cy="62" r="3.4" fill="#e879f9" opacity=".75"/>
+        <text x="60" y="95" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff" font-family="Arial,sans-serif" letter-spacing="1">YS</text>
+        <path d="M36 84 Q60 95 84 84 L81 97 Q60 105 39 97 Z" fill="url(#ysScarfGrad)"/>
+        <path class="scarf-tail" d="M82 88 Q106 94 102 112 Q93 105 83 102 Z" fill="#00cfff"/>
+        <rect x="43" y="100" width="34" height="16" rx="8" fill="#101a30" stroke="rgba(0,240,255,.5)" stroke-width="1.5"/>
+        <circle cx="60" cy="108" r="3" fill="#00f5ff"/>
+        <g class="bot-leg leg-l"><rect x="48" y="114" width="7" height="11" rx="3.5" fill="#2b3f66"/><ellipse cx="51" cy="127" rx="6" ry="3" fill="#00e5ff"/></g>
+        <g class="bot-leg leg-r"><rect x="65" y="114" width="7" height="11" rx="3.5" fill="#2b3f66"/><ellipse cx="68" cy="127" rx="6" ry="3" fill="#b829e6"/></g>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- WHATSAPP FLOAT -->
+<div class="floating-buttons-container">
+  <a href="https://wa.me/61469060862" target="_blank" rel="noopener" class="whatsapp-float-btn" aria-label="Chat on WhatsApp"><span class="ic" data-icon="whatsapp"></span></a>
+</div>
+
+<!-- AI CHAT WINDOW -->
+<div class="ai-chat-window" id="aiChatWindow" role="dialog" aria-label="YS AI Assistant">
+  <div class="ai-chat-header">
+    <h3><span class="ic" data-icon="robot"></span> YS AI Assistant</h3>
+    <span class="ic-close" id="closeChat" aria-label="Close chat"><span class="ic" data-icon="x"></span></span>
+  </div>
+  <div class="ai-chat-messages" id="chatMessages">
+    <div class="message ai-msg">👋 Hello! I'm YS Digital's AI assistant.<br>How can I help you today?</div>
+    <div class="message ai-msg">↪ Digital Marketing<br>↪ Website Development<br>↪ AI Automation<br>↪ Lead Generation<br>↪ Branding &amp; Growth</div>
+  </div>
+  <div class="quick-replies" id="quickReplies">
+    <button class="qr-btn" data-msg="Digital Marketing plans">📱 Marketing</button>
+    <button class="qr-btn" data-msg="Website development">🌐 Web Dev</button>
+    <button class="qr-btn" data-msg="AI Automation">🤖 Automation</button>
+    <button class="qr-btn" data-msg="Lead Generation">🎯 Lead Gen</button>
+    <button class="qr-btn" data-msg="Branding services">🎨 Branding</button>
+  </div>
+  <div class="ai-chat-input">
+    <input type="text" id="userInput" placeholder="Ask me anything...">
+    <button id="sendMsg" aria-label="Send message"><span class="ic" data-icon="send"></span></button>
+  </div>
+  <div class="forward-options">
+    <a href="https://wa.me/61469060862" target="_blank" rel="noopener" id="forwardWhatsApp"><span class="ic" data-icon="whatsapp"></span> Send to WhatsApp</a>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var finePointer = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+/* ================= ICONS (inline SVG) ================= */
+var ICONS = {
+  phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1-2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  mail:'<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/>',
+  globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+  pin:'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+  checkcircle:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+  instagram:'<rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>',
+  facebook:'<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+  linkedin:'<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
+  whatsapp:'<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+  robot:'<rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><circle cx="9.5" cy="13" r=".6" fill="currentColor"/><circle cx="14.5" cy="13" r=".6" fill="currentColor"/><path d="M9.5 17h5"/>',
+  send:'<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',
+  x:'<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+  menu:'<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>',
+  chart:'<polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/>'
+};
+function svgIcon(name){
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name]||'') + '</svg>';
+}
+document.querySelectorAll('[data-icon]').forEach(function(el){ el.innerHTML = svgIcon(el.getAttribute('data-icon')); });
+
+/* ================= HEADER / PROGRESS / MOBILE MENU ================= */
+var header=document.getElementById('main-header'), progressEl=document.getElementById('progress');
+var ticking=false;
+function onScroll(){
+  if(ticking) return; ticking=true;
+  requestAnimationFrame(function(){
+    ticking=false;
+    var y=window.scrollY, max=document.documentElement.scrollHeight-window.innerHeight;
+    progressEl.style.width=(max>0?(y/max*100):0)+'%';
+    header.classList.toggle('scrolled', y>10);
+  });
+}
+window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+var mobileNav=document.getElementById('mobileNav');
+function openMobileMenu(){ mobileNav.classList.add('open'); document.body.style.overflow='hidden'; }
+function closeMobileMenu(){ mobileNav.classList.remove('open'); document.body.style.overflow=''; }
+window.closeMobileMenu = closeMobileMenu;
+var mbBtn=document.getElementById('mobileMenuBtn'), mcBtn=document.getElementById('closeMenuBtn');
+if(mbBtn) mbBtn.addEventListener('click',openMobileMenu);
+if(mcBtn) mcBtn.addEventListener('click',closeMobileMenu);
+
+/* ================= REVEALS + COUNTERS ================= */
+if('IntersectionObserver' in window){
+  var revealIO=new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); revealIO.unobserve(en.target); } });
+  },{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(function(el){ revealIO.observe(el); });
+  var proc=document.getElementById('process');
+  if(proc){ var fill=document.getElementById('processLineFill');
+    var procIO=new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting){ fill.style.transition='transform 1.8s ease'; fill.style.transform='scaleX(1)'; procIO.disconnect(); } });
+    },{threshold:.3});
+    procIO.observe(proc);
+  }
+  var countIO=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(!en.isIntersecting) return;
+      countIO.unobserve(en.target);
+      var el=en.target, target=parseFloat(el.getAttribute('data-count'))||0;
+      if(reduced){ el.textContent=target; return; }
+      var start=null;
+      function step(ts){
+        if(!start) start=ts;
+        var p=Math.min((ts-start)/1600,1), e=1-Math.pow(1-p,3);
+        el.textContent=Math.round(target*e);
+        if(p<1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  },{threshold:.35});
+  document.querySelectorAll('[data-count]').forEach(function(el){ countIO.observe(el); });
+}else{
+  document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  document.querySelectorAll('[data-count]').forEach(function(el){ el.textContent=el.getAttribute('data-count'); });
+  var f2=document.getElementById('processLineFill'); if(f2) f2.style.transform='scaleX(1)';
+}
+
+/* ================= TYPEWRITER ================= */
+(function(){
+  var headlines=['Not Just Marketing Campaigns','Growth Systems That Scale','Leads, Automation & Revenue'];
+  var tel=document.getElementById('typewriter-headline'); if(!tel) return;
+  if(reduced || headlines.length<2){ tel.textContent=headlines[0]; return; }
+  var hi=0, ci=0, del=false, paused=false;
+  function step(){
+    var cur=headlines[hi];
+    if(!del && !paused){
+      ci++; tel.textContent=cur.substring(0,ci);
+      if(ci>=cur.length){ paused=true; setTimeout(function(){ paused=false; del=true; step(); },2000); return; }
+    }else if(del && !paused){
+      ci--; tel.textContent=cur.substring(0,Math.max(0,ci));
+      if(ci<=0){ del=false; hi=(hi+1)%headlines.length; }
+    }
+    if(!paused) setTimeout(step, del?(30+Math.random()*20):(55+Math.random()*45));
+  }
+  tel.textContent=''; setTimeout(step,400);
+})();
+
+/* ================= GROWTH DASHBOARD TABS ================= */
+(function(){
+  var panel=document.getElementById('dashPanel'); if(!panel) return;
+  var line=document.getElementById('dashLine'), area=document.getElementById('dashArea'),
+      metricsBox=document.getElementById('dashMetrics'), tabs=document.querySelectorAll('.dash-tab');
+  var DOTS=[document.getElementById('dashDot1'),document.getElementById('dashDot2'),document.getElementById('dashDot3')];
+  var DATA={
+    leads:{
+      line:'M10,185 C80,170 130,155 190,130 C250,105 300,95 360,70 C420,45 470,32 510,18',
+      dots:[[190,130,'#00f0ff'],[360,70,'#7b5cff'],[508,19,'#b829e6']],
+      metrics:[[1000,'+','','Leads Generated',86],[50,'+','','Happy Clients',64],[24,'h','','Response Time',72]]
+    },
+    traffic:{
+      line:'M10,175 C70,182 120,150 180,145 C240,140 290,115 350,95 C410,75 460,58 510,38',
+      dots:[[180,145,'#00f0ff'],[350,95,'#7b5cff'],[508,39,'#b829e6']],
+      metrics:[[38,'%','+','Demo Traffic Growth',74],[100,'+','','Projects Completed',82],[99,'%','','Client Satisfaction',92]]
+    },
+    engage:{
+      line:'M10,190 C60,150 110,165 160,120 C210,75 260,112 310,82 C360,52 420,68 510,30',
+      dots:[[160,120,'#00f0ff'],[310,82,'#7b5cff'],[508,31,'#b829e6']],
+      metrics:[[99,'%','','Client Satisfaction',92],[100,'+','','Projects Delivered',82],[24,'/7','','Support Always On',66]]
+    }
+  };
+  function countUp(el,target,prefix,suffix){
+    if(reduced){ el.textContent=prefix+target+suffix; return; }
+    var start=null;
+    function step(ts){
+      if(!start) start=ts;
+      var p=Math.min((ts-start)/1300,1), e=1-Math.pow(1-p,3);
+      el.textContent=prefix+Math.round(target*e)+suffix;
+      if(p<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function render(key){
+    var d=DATA[key]; if(!d) return;
+    line.setAttribute('d',d.line);
+    area.setAttribute('d',d.line+' L510,205 L10,205 Z');
+    d.dots.forEach(function(pt,i){
+      if(DOTS[i]){ DOTS[i].setAttribute('cx',pt[0]); DOTS[i].setAttribute('cy',pt[1]); DOTS[i].setAttribute('stroke',pt[2]); }
+    });
+    panel.classList.remove('drawn'); void panel.offsetWidth;
+    requestAnimationFrame(function(){ panel.classList.add('drawn'); });
+    metricsBox.innerHTML='';
+    d.metrics.forEach(function(m){
+      var row=document.createElement('div'); row.className='dash-metric';
+      row.innerHTML='<div class="dash-metric-top"><span>'+m[3]+'</span><b></b></div><div class="dash-metric-bar"><i></i></div>';
+      metricsBox.appendChild(row);
+      countUp(row.querySelector('b'), m[0], m[2]||'', m[1]||'');
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){
+        row.querySelector('.dash-metric-bar i').style.width=m[4]+'%';
+      }); });
+    });
+  }
+  tabs.forEach(function(tab){
+    tab.addEventListener('click',function(){
+      tabs.forEach(function(t){ t.classList.remove('active'); });
+      tab.classList.add('active');
+      render(tab.getAttribute('data-dash'));
+    });
+  });
+  render('leads');
+})();
+
+/* ================= PARTICLE NETWORK + BURST + CURSOR GLOW ================= */
+(function(){
+  var canvas=document.getElementById('particle-canvas'); if(!canvas||!canvas.getContext) return;
+  var ctx=canvas.getContext('2d'), W=0,H=0, parts=[], mouse={x:-500,y:-500};
+  function size(){
+    W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight;
+    var count=Math.min(90, Math.floor(W*H/18000));
+    parts=[];
+    for(var i=0;i<count;i++) parts.push({
+      x:Math.random()*W, y:Math.random()*H,
+      vx:(Math.random()-.5)*.7, vy:(Math.random()-.5)*.7,
+      r:Math.random()*1.8+.7, purple:Math.random()<.45, ph:Math.random()*7
+    });
+  }
+  size(); window.addEventListener('resize',size);
+  document.addEventListener('mousemove',function(e){ mouse.x=e.clientX; mouse.y=e.clientY;
+    var g=document.getElementById('cursorGlow'); if(g){ g.style.left=e.clientX+'px'; g.style.top=e.clientY+'px'; }
+  },{passive:true});
+  document.addEventListener('mouseleave',function(){ mouse.x=-500; mouse.y=-500; });
+  var t=0;
+  (function loop(){
+    t+=.016; ctx.clearRect(0,0,W,H);
+    var maxD=130;
+    for(var i=0;i<parts.length;i++){
+      var p=parts[i];
+      var dx=mouse.x-p.x, dy=mouse.y-p.y, d=Math.hypot(dx,dy);
+      if(d<170 && d>0){ var f=(1-d/170)*.03; p.vx+=(dx/d)*f; p.vy+=(dy/d)*f; }
+      var sp=Math.hypot(p.vx,p.vy);
+      if(sp>1.4){ p.vx*=1.4/sp; p.vy*=1.4/sp; } else if(sp<.12 && sp>0){ p.vx*=.12/sp; p.vy*=.12/sp; }
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<-20)p.x=W+20; if(p.x>W+20)p.x=-20; if(p.y<-20)p.y=H+20; if(p.y>H+20)p.y=-20;
+      var a=.45+.35*Math.sin(t*2+p.ph);
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7);
+      ctx.fillStyle=p.purple?('rgba(184,41,230,'+a+')'):('rgba(0,240,255,'+a+')');
+      ctx.fill();
+      for(var j=i+1;j<parts.length;j++){
+        var q=parts[j], ddx=p.x-q.x, ddy=p.y-q.y, dd=ddx*ddx+ddy*ddy;
+        if(dd<maxD*maxD){
+          ctx.strokeStyle='rgba(0,229,255,'+((1-dd/(maxD*maxD))*.35)+')';
+          ctx.lineWidth=.6; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke();
+        }
+      }
+    }
+    if(!reduced) requestAnimationFrame(loop);
+  })();
+  var bc=document.getElementById('burst-canvas'), bctx=bc&&bc.getContext('2d'), bursts=[];
+  if(bc&&bctx){
+    function bsize(){ bc.width=window.innerWidth; bc.height=window.innerHeight; }
+    bsize(); window.addEventListener('resize',bsize);
+    document.addEventListener('click',function(e){
+      if(reduced) return;
+      var cols=['#00e5ff','#9b51e0','#00f0ff','#ffffff'];
+      for(var i=0;i<22;i++){
+        var a=Math.random()*Math.PI*2, s=Math.random()*5+2;
+        bursts.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,r:Math.random()*2.5+1,c:cols[i%4]});
+      }
+    });
+    (function bloop(){
+      bctx.clearRect(0,0,bc.width,bc.height);
+      bursts=bursts.filter(function(b){
+        b.x+=b.vx; b.y+=b.vy; b.vy+=.06; b.vx*=.99; b.life-=.03;
+        if(b.life<=0) return false;
+        bctx.globalAlpha=Math.max(b.life,0); bctx.beginPath(); bctx.arc(b.x,b.y,b.r,0,7);
+        bctx.fillStyle=b.c; bctx.fill(); bctx.globalAlpha=1; return true;
+      });
+      if(!reduced) requestAnimationFrame(bloop);
+    })();
+  }
+})();
+
+/* ================= SERVICES SCROLLER ================= */
+(function(){
+  var list=[
+    {name:'Lead Generation',icon:'chart'},
+    {name:'Branding & Strategy',icon:'pen'},
+    {name:'Graphic Design',icon:'pen'},
+    {name:'Video Editing',icon:'video'},
+    {name:'SEO & Local SEO',icon:'search'},
+    {name:'Google Ads',icon:'globe'},
+    {name:'Social Media Management',icon:'chart'},
+    {name:'Email Marketing',icon:'mail'}
+  ];
+  var track=document.getElementById('dynamicTrack'); if(!track) return;
+  function badge(s){
+    var d=document.createElement('div'); d.className='service-badge';
+    d.innerHTML='<span class="ic">'+svgIcon(s.icon)+'</span><span></span>';
+    d.querySelector('span:last-child').textContent=s.name;
+    return d;
+  }
+  list.concat(list).forEach(function(s){ track.appendChild(badge(s)); });
+})();
+
+/* ================= 3D TILT + MAGNETIC ================= */
+if(finePointer && !reduced){
+  document.querySelectorAll('.tilt-card').forEach(function(card){
+    card.addEventListener('mousemove',function(e){
+      var r=card.getBoundingClientRect();
+      var px=(e.clientX-r.left)/r.width, py=(e.clientY-r.top)/r.height;
+      card.style.transform='perspective(900px) rotateY('+((px-.5)*11)+'deg) rotateX('+((.5-py)*9)+'deg) translateY(-4px)';
+    });
+    card.addEventListener('mouseleave',function(){ card.style.transform=''; });
+  });
+  document.querySelectorAll('.magnetic-btn').forEach(function(btn){
+    btn.addEventListener('mousemove',function(e){
+      var r=btn.getBoundingClientRect();
+      var x=e.clientX-r.left-r.width/2, y=e.clientY-r.top-r.height/2;
+      btn.style.transform='translate('+(x*.22)+'px,'+(y*.28)+'px)';
+    });
+    btn.addEventListener('mouseleave',function(){ btn.style.transform=''; });
+  });
+}
+
+/* ================= BOOKING FORM (Formspree) ================= */
+(function(){
+  var form=document.getElementById('bookingForm'); if(!form) return;
+  var statusDiv=document.getElementById('bookingStatus');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    statusDiv.innerHTML='<span style="color:#00f0ff;">⏳ Sending...</span>';
+    fetch(form.action,{method:form.method,body:new FormData(form),headers:{'Accept':'application/json'}})
+      .then(function(response){
+        if(response.ok){ statusDiv.innerHTML='<span style="color:#2ecc71;">✅ Sent! We\'ll reply within 24h.</span>'; form.reset(); }
+        else{ response.json().then(function(err){
+          statusDiv.innerHTML='<span style="color:#e74c3c;">❌ '+(err.error||'Try again')+'</span>';
+        }).catch(function(){ statusDiv.innerHTML='<span style="color:#e74c3c;">❌ Try again</span>'; }); }
+      })
+      .catch(function(){ statusDiv.innerHTML='<span style="color:#e74c3c;">❌ Network error.</span>'; });
+  });
+})();
+
+/* ================= YS BOT (fixed beside WhatsApp — click opens chat) ================= */
+(function(){
+  var mascot=document.getElementById('ysMascot'); if(!mascot) return;
+  var btn=document.getElementById('aiChatBtn'),
+      bubble=document.getElementById('mascotBubble'), bubbleText=document.getElementById('mascotBubbleText');
+  if(bubble && btn) bubble.addEventListener('click',function(e){ e.preventDefault(); btn.click(); });
+  var msgs=["👋 Hi! I'm YS Bot","🚀 We Build Growth Systems","💡 No hidden fees, ever","📈 100+ Projects Delivered"];
+  var mi=0;
+  setInterval(function(){
+    if(!bubble || !bubbleText || document.hidden || reduced) return;
+    bubble.classList.add('swap');
+    setTimeout(function(){ mi=(mi+1)%msgs.length; bubbleText.textContent=msgs[mi]; bubble.classList.remove('swap'); },320);
+  },4600);
+})();
+
+/* ================= AI CHAT (built-in replies — no API key in public code) ================= */
+(function(){
+  var chatBtn=document.getElementById('aiChatBtn'), chatWindow=document.getElementById('aiChatWindow'),
+      closeChat=document.getElementById('closeChat'), chatMessages=document.getElementById('chatMessages'),
+      userInput=document.getElementById('userInput'), sendBtn=document.getElementById('sendMsg'),
+      forwardWA=document.getElementById('forwardWhatsApp');
+  if(!chatBtn||!chatWindow) return;
+
+  var INFO = {
+    about:'YS Digital Services ek full-stack digital growth agency hai — Melbourne based, worldwide clients.\nHum sirf campaigns nahi chalate, growth systems banate hain: marketing + websites + AI automation + lead generation ek saath.\n\nStats: 50+ happy clients, 100+ projects, 1000+ leads generated, 99% satisfaction.',
+    team:'Humari leadership:\n👤 Yaksh Sachdeva — Founder & Growth Strategist. Business strategy, branding, digital marketing aur innovation lead karte hain.\n👤 Karandeep Singh — General Manager. Operations, client success, project execution aur quality control dekhte hain.\n\nDono ke cards page par "Leadership" section mein hain.',
+    mission:'Humara mission: businesses ko modern digital marketing, automation aur technology se faster grow karwana — purane, time waste karne wale tareeqon par paisa zaya kiye baghair.\n\nVision: worldwide trusted growth partner banna — affordable, innovative, results-driven solutions ke saath.',
+    services:'Humari services 5 groups mein hain:\n📣 Digital Marketing — Social Media, Facebook/Instagram Ads, Google Ads, Lead Generation\n🌐 Website Solutions — Business Websites, WordPress, Landing Pages, Redesign, Speed Optimization\n🎨 Creative — Graphic Design, Video Editing, Brand Identity, Logo Design\n🔍 SEO — Technical, Local, On-Page, Google Business Profile, Competitor Analysis\n🤖 Automation — CRM, Lead Capture, WhatsApp Automation, Appointment Booking, AI Agents\n\nPrices ke liye Services page dekho ya poochho "pricing".',
+    process:'Humara process (page par "Our Process"):\n01 Discovery & Consultation — goals aur challenges samajhna\n02 Launch & Deployment — confidence ke saath go live\n03 Design & Planning — creative & technical blueprint\n04 Development & Setup — solutions build aur integrate karna\n\nShuru karne ke liye neeche wala Book a Meeting form bhar do.',
+    portfolio:'Recent work highlights (page par "Real Projects. Real Results."):\n• Lead Generation Campaign — targeted ads + automation se high-quality leads\n• Website Redesign — better UX, speed aur conversions\n• SEO Growth Strategy — organic visibility aur rankings mein izafa\n\nDetail discuss karne ke liye meeting book karo ya WhatsApp karo.',
+    tech:'Hum jin tools/platforms par kaam karte hain:\nMeta Ads, Google Ads, WordPress, Elementor, Google Analytics, Google Search Console, ChatGPT, Claude, Canva Pro.',
+    pricing:'Services page par saari prices di hain. Highlights:\n• Social Media Marketing $299/mo\n• SEO $499/mo • Google Ads $149/mo\n• AI Automation services $199–$499/mo\n• One-time: GMB $99, Website from $499, Landing Page $349\n📦 Bundle: ALL 22 services sirf $2,499/month (alag alag $4,984/mo banta hai).',
+    contact:'Sampark karo:\n📞 +61 469 060 862\n📧 info@ysdigitalservices.com\n🌐 www.ysdigitalservices.com\n📍 Melbourne, Australia\n🕘 Mon–Sat 9:00 AM – 6:00 PM',
+    booking:'Free consultation book karne ke liye page par neeche "Book a Meeting" form bhar do (name, email, date, time, message) — hum 24 hours mein reply karenge.\nDirect: WhatsApp +61 469 060 862'
+  };
+
+  function localReply(msg){
+    var m=msg.toLowerCase();
+    if(/yaksh|karandeep|founder|manager|team|leader|who.*run/.test(m)) return INFO.team;
+    if(/mission|vision|purpose|goal/.test(m)) return INFO.mission;
+    if(/process|how.*work|steps|working/.test(m)) return INFO.process;
+    if(/portfolio|project|result|work.*done|case/.test(m)) return INFO.portfolio;
+    if(/tech|tool|platform|stack|wordpress|elementor|analytics|canva/.test(m)) return INFO.tech;
+    if(/book|meeting|appointment|consult|call.*back/.test(m)) return INFO.booking;
+    if(/price|pricing|cost|charge|fee|bundle|2499/.test(m)) return INFO.pricing;
+    if(/seo|ranking|google.*profile|local seo/.test(m)) return 'SEO services ($499/mo):\n• Technical SEO — site structure & performance\n• Local SEO — rank locally, attract customers\n• On-Page SEO — content & keyword optimization\n• Google Business Profile Optimization — Google Maps par found hona\n• Competitor Analysis bhi hai 🔍 (page par scanner animation wala card dekho)';
+    if(/automation|crm|ai agent|lead capture|whatsapp automation|booking automation/.test(m)) return 'Automation services:\n• CRM Automation — $449/mo\n• Lead Capture Automation — $299/mo\n• WhatsApp Automation — $199/mo\n• Appointment Booking Automation — $199/mo\n• AI Agents — $499/mo\n• AI Workflow Automation — $499/mo';
+    if(/website|wordpress|landing|redesign|speed/.test(m)) return 'Website Solutions:\n• Business Websites — professional online presence\n• WordPress Development — $499 one-time\n• Landing Pages — $349 one-time, high-converting\n• Website Redesign — modern, user-focused\n• Speed Optimization — $199 one-time, lightning fast';
+    if(/social|facebook|instagram|google ads|marketing|lead gen/.test(m)) return 'Digital Marketing:\n• Social Media Management — $299/mo, daily posts & engagement\n• Facebook Ads / Instagram Ads — $299/mo\n• Google Ads — $149/mo, high-intent traffic\n• Lead Generation — automated capture systems\nAd budget 100% aapka — koi markup nahi.';
+    if(/graphic|video|logo|brand|creative|design/.test(m)) return 'Creative Services:\n• Graphic Design — $199/mo\n• Video Editing — $299/mo, professional reels & edits\n• Social Media Creatives\n• Brand Identity & Logo Design — memorable brand marks\n• Video Animations — $299/mo';
+    if(/contact|phone|number|call|email|whatsapp|location|address|hours/.test(m)) return INFO.contact;
+    if(/about|who are|company|agency|ys digital/.test(m)) return INFO.about;
+    return '👋 Main YS Bot hoon. Team, mission, services, process, portfolio ya pricing — kuch bhi poochho.\nJaise: "Team", "Process", "SEO" ya "Bundle" likho.';
+  }
+
+  function addMessage(text,isUser){
+    var m=document.createElement('div');
+    m.className='message '+(isUser?'user-msg':'ai-msg');
+    m.innerHTML=text.replace(/\n/g,'<br>');
+    chatMessages.appendChild(m);
+    chatMessages.scrollTop=chatMessages.scrollHeight;
+  }
+  var typingDiv=null;
+  function showTyping(){
+    if(typingDiv) typingDiv.remove();
+    typingDiv=document.createElement('div'); typingDiv.className='typing';
+    typingDiv.innerHTML='<span></span><span></span><span></span>';
+    chatMessages.appendChild(typingDiv);
+    chatMessages.scrollTop=chatMessages.scrollHeight;
+  }
+  function removeTyping(){ if(typingDiv) typingDiv.remove(); typingDiv=null; }
+
+  function sendMessage(text){
+    if(!text||!text.trim()) return;
+    addMessage(text,true);
+    userInput.value='';
+    showTyping();
+    setTimeout(function(){ removeTyping(); addMessage(localReply(text)); }, reduced?50:750);
+  }
+
+  function forwardToWhatsApp(){
+    var msgs=Array.prototype.map.call(chatMessages.querySelectorAll('.message'),function(mm){ return mm.innerText; }).slice(-8).join('\n\n');
+    window.open('https://wa.me/61469060862?text='+encodeURIComponent('*YS Digital Chat*\n\n'+msgs+'\n\n— Sent from website'),'_blank');
+  }
+
+  chatBtn.addEventListener('click',function(){ chatWindow.classList.toggle('open'); var b=document.getElementById('mascotBubble'); if(b) b.style.visibility=chatWindow.classList.contains('open')?'hidden':'visible'; });
+  if(closeChat) closeChat.addEventListener('click',function(){ chatWindow.classList.remove('open'); var b=document.getElementById('mascotBubble'); if(b) b.style.visibility='visible'; });
+  if(sendBtn) sendBtn.addEventListener('click',function(){ sendMessage(userInput.value); });
+  if(userInput) userInput.addEventListener('keypress',function(e){ if(e.key==='Enter') sendMessage(userInput.value); });
+  document.querySelectorAll('.qr-btn').forEach(function(b){
+    b.addEventListener('click',function(){ sendMessage(b.getAttribute('data-msg')); });
+  });
+  if(forwardWA) forwardWA.addEventListener('click',function(e){ e.preventDefault(); forwardToWhatsApp(); });
+})();
+})();
+</script>
+</body>
+</html>
