@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<!--
+  CONTACT PAGE — YS Digital Services (premium redesign, distinct from landing page)
+  Chatbot: built-in replies (no API key in public code).
+  NOTE: Tumhare purane contact code mein Groq API key khule mein thi — use rotate/revoke kar lena.
+-->
+<html lang="en">
+<head>
+    <link rel="canonical" href="https://ysdigitalservices.com/contactus.html">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Contact Us | YS Digital Services</title>
+    <meta name="description" content="Get in touch with YS Digital Services. We're here to help you grow your business with digital marketing, AI automation, and more.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="YS Digital Services">
+    <meta property="og:type" content="business.business">
+    <meta property="og:title" content="Contact Us | YS Digital Services">
+    <meta property="og:description" content="Get in touch with YS Digital Services. We're here to help you grow your business with digital marketing, AI automation, and more.">
+    <meta property="og:url" content="https://ysdigitalservices.com/contactus.html">
+    <meta property="og:image" content="https://ysdigitalservices.com/assets/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Contact Us | YS Digital Services">
+    <meta name="twitter:description" content="Get in touch with YS Digital Services. We're here to help you grow your business with digital marketing, AI automation, and more.">
+    <meta name="twitter:image" content="https://ysdigitalservices.com/assets/og-image.jpg">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="shortcut icon" href="logo.png">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YDJ1PLCKHM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-YDJ1PLCKHM');
+    </script>
+<style>
+/* ================= TOKENS / RESET (same brand as landing) ================= */
+:root{
+  --bg:#0b0f1a; --bg-dark:#0a0f1c; --bg-card:#141b2b;
+  --cyan:#00f0ff; --purple:#b829e6; --white:#fff;
+  --text-light:#f0f4ff; --muted:#a3b3d9; --muted2:#7787ab;
+  --line:rgba(0,240,255,.16); --line2:rgba(255,255,255,.09);
+  --grad:linear-gradient(92deg,var(--cyan),var(--purple));
+  --grad-accent:linear-gradient(135deg,#00f0ff,#b829e6);
+  --glow:0 0 20px rgba(0,240,255,.5);
+  --font-main:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --card-radius:26px;
+  --ease:cubic-bezier(.22,.9,.28,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg-dark);scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text-light);font-family:var(--font-main);line-height:1.6;overflow-x:hidden;position:relative;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden}
+::selection{background:var(--purple);color:#fff}
+::-webkit-scrollbar{width:9px}::-webkit-scrollbar-track{background:#070b13}::-webkit-scrollbar-thumb{background:var(--grad);border-radius:99px}
+img{display:block} a{color:inherit;text-decoration:none} button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+section{scroll-margin-top:110px}
+.wrap{width:min(1280px,92%);margin-inline:auto}
+.ic{display:inline-flex;flex:none;align-items:center;justify-content:center}
+.ic svg{width:1.15em;height:1.15em}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+.reveal.in{opacity:1;transform:none}
+.grad-text{background:var(--grad-accent);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:1200;box-shadow:0 0 14px rgba(0,240,255,.8)}
+
+/* background layers */
+#particle-canvas,#burst-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#particle-canvas{z-index:0}
+#burst-canvas{z-index:9997}
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(0,240,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,.035) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 75%)}
+.ambient-orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(80px);opacity:.32;animation:floatOrb 18s infinite}
+.ambient-orb.orb-1{width:500px;height:500px;background:radial-gradient(circle,#00e5ff 0%,transparent 70%);top:-15%;left:-10%}
+.ambient-orb.orb-2{width:400px;height:400px;background:radial-gradient(circle,#9b51e0 0%,transparent 70%);bottom:-12%;right:-8%;animation-delay:-5s}
+.ambient-orb.orb-3{width:350px;height:350px;background:radial-gradient(circle,#6c3ce0 0%,transparent 70%);top:50%;left:60%;animation-delay:-10s}
+@keyframes floatOrb{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(60px,-80px) scale(1.15)}50%{transform:translate(-30px,50px) scale(.9)}75%{transform:translate(-70px,-40px) scale(1.1)}}
+.cursor-glow{position:fixed;pointer-events:none;z-index:1;width:350px;height:350px;background:radial-gradient(circle,rgba(0,229,255,.06) 0%,rgba(155,81,224,.04) 30%,transparent 70%);border-radius:50%;transform:translate(-50%,-50%);opacity:.7}
+main,footer{position:relative;z-index:2}
+
+/* ================= HEADER (same pill as landing) ================= */
+#main-header{display:flex;justify-content:space-between;align-items:center;padding:.4rem 2rem;max-width:96%;margin:.8rem auto 0;background:rgba(11,15,26,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:80px;border:2px solid rgba(0,240,255,.4);box-shadow:0 4px 30px rgba(0,0,0,.5),0 0 20px rgba(0,240,255,.1);transition:.3s;position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:1000;width:96%;height:76px}
+#main-header.scrolled{background:rgba(11,15,26,.95);border-color:var(--cyan);box-shadow:0 4px 40px rgba(0,240,255,.2)}
+.logo{display:flex;align-items:center;flex-shrink:0;position:relative}
+.logo .logo-mono{width:48px;height:48px;border-radius:13px;background:var(--grad-accent);display:grid;place-items:center;font-weight:900;font-size:1.05rem;color:#071018;box-shadow:0 0 22px rgba(0,240,255,.35)}
+.logo img{height:64px;width:auto;display:block;position:absolute;left:0;top:50%;transform:translateY(-50%)}
+.desktop-nav{display:flex;align-items:center;gap:1.6rem}
+.desktop-nav nav ul{display:flex;gap:1.7rem;list-style:none;align-items:center}
+.desktop-nav nav a{color:var(--text-light);text-decoration:none;font-weight:600;font-size:.93rem;letter-spacing:.3px;transition:.3s;position:relative;padding:.5rem 0;display:inline-block}
+.desktop-nav nav a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2.5px;background:var(--grad-accent);transition:width .35s;border-radius:2px;box-shadow:0 0 6px var(--cyan)}
+.desktop-nav nav a:hover::after,.desktop-nav nav a.active::after{width:100%}
+.desktop-nav nav a:hover,.desktop-nav nav a.active{color:var(--cyan);text-shadow:0 0 8px rgba(0,240,255,.6)}
+.cta-button{padding:.6rem 1.4rem;border-radius:40px;font-weight:700;border:none;font-size:.9rem;background:var(--grad-accent);color:#0b0f1a;box-shadow:0 0 12px rgba(0,240,255,.6);white-space:nowrap;transition:transform .3s,box-shadow .3s;display:inline-flex;align-items:center;gap:.45rem}
+.cta-button:hover{transform:scale(1.05) translateY(-2px);box-shadow:0 0 28px var(--cyan)}
+.mobile-menu-btn{display:none;background:rgba(0,240,255,.1);border:1px solid rgba(0,240,255,.4);border-radius:50%;width:44px;height:44px;font-size:1.35rem;color:var(--cyan);align-items:center;justify-content:center;flex-shrink:0}
+.mobile-nav{position:fixed;top:0;left:0;width:100%;height:100dvh;background:rgba(11,15,26,.98);backdrop-filter:blur(20px);z-index:1500;transform:translateX(100%);transition:transform .4s ease;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2rem;padding:2rem}
+.mobile-nav.open{transform:translateX(0)}
+.mobile-nav ul{list-style:none;text-align:center}
+.mobile-nav li{margin:1.3rem 0}
+.mobile-nav a{color:var(--text-light);font-size:1.5rem;font-weight:600;display:inline-block}
+.mobile-nav a:hover{color:var(--cyan)}
+.close-menu{position:absolute;top:20px;right:25px;font-size:2.2rem;background:rgba(0,240,255,.1);border:1px solid rgba(0,240,255,.3);color:var(--cyan);width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.3s}
+.close-menu:hover{transform:rotate(90deg)}
+
+/* buttons */
+.btn{padding:.75rem 1.9rem;border-radius:40px;font-weight:700;font-size:1rem;display:inline-flex;align-items:center;gap:.5rem;border:none;transition:.3s var(--ease)}
+.btn-primary{background:var(--grad-accent);color:#0b0f1a;box-shadow:0 0 18px rgba(0,240,255,.45)}
+.btn-primary:hover{transform:scale(1.05);box-shadow:0 0 34px var(--cyan)}
+.btn-wa{background:#25D366;color:#fff;box-shadow:0 0 18px rgba(37,211,102,.45)}
+.btn-wa:hover{transform:scale(1.05);box-shadow:0 0 34px rgba(37,211,102,.8)}
+
+/* ================= CONTACT HERO — ORBIT VISUAL (distinct from landing) ================= */
+.contact-hero{position:relative;padding:9.5rem 5% 3.5rem;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3.5rem;align-items:center;width:min(1280px,100%);margin:0 auto}
+.hero-copy{text-align:left;position:relative;z-index:3;min-width:0}
+.hero-copy .badge{display:inline-block;background:rgba(0,240,255,.1);border:1px solid var(--cyan);color:var(--cyan);padding:.5rem 1.5rem;border-radius:60px;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.4rem;backdrop-filter:blur(4px);box-shadow:var(--glow)}
+.hero-copy h1{font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:1.1;font-weight:800;margin-bottom:1rem}
+.rotating-wrapper{position:relative;height:34px;max-width:560px;overflow:hidden;margin-bottom:1.1rem}
+.rotating-line{position:absolute;inset:0 auto auto 0;width:100%;font-size:1.08rem;font-weight:600;color:#fff;text-shadow:0 0 10px rgba(0,240,255,.8),0 0 22px rgba(184,41,230,.55);opacity:0;transform:translateY(16px);transition:opacity .35s ease,transform .35s ease;pointer-events:none}
+.rotating-line.active{opacity:1;transform:translateY(0)}
+.rotating-line.exit{opacity:0;transform:translateY(-16px)}
+.hero-sub{font-size:clamp(1rem,1.4vw,1.15rem);max-width:540px;color:#bccdf0;margin-bottom:1.8rem}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.trust-row{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none}
+.trust-row li{display:inline-flex;align-items:center;gap:.45rem;font-size:.84rem;font-weight:600;color:var(--text-light);background:rgba(255,255,255,.045);border:1px solid var(--line2);padding:.48rem .95rem;border-radius:99px}
+.trust-row .ic{color:var(--cyan)}
+
+/* orbit stage */
+.orbit-stage{position:relative;width:min(520px,100%);aspect-ratio:1/1;margin:0 auto;border-radius:38px;border:1px solid rgba(0,240,255,.25);background:radial-gradient(circle at 30% 18%,rgba(0,240,255,.13),transparent 45%),radial-gradient(circle at 82% 86%,rgba(184,41,230,.18),transparent 52%),linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.012));box-shadow:0 30px 80px -20px rgba(0,0,0,.65),0 0 40px rgba(0,240,255,.1),inset 0 0 60px rgba(0,240,255,.04);overflow:hidden}
+.orbit-ring{position:absolute;inset:11%;border:1.5px dashed rgba(0,240,255,.35);border-radius:50%;animation:orbitSpin 26s linear infinite}
+.orbit-ring.reverse{inset:23%;border:1px solid rgba(184,41,230,.3);animation:orbitSpinRev 40s linear infinite}
+.orbit-ring.reverse::after{content:'';position:absolute;top:8%;left:50%;width:9px;height:9px;border-radius:50%;background:var(--purple);box-shadow:0 0 12px var(--purple);transform:translateX(-50%)}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+@keyframes orbitSpinRev{to{transform:rotate(-360deg)}}
+.orbit-chip{position:absolute;transform:translate(-50%,-50%);z-index:6}
+.orbit-chip .chip-face{display:flex;align-items:center;gap:.45rem;background:rgba(9,16,30,.88);border:1px solid rgba(0,240,255,.4);border-radius:99px;padding:.5rem .95rem;font-size:.8rem;font-weight:700;white-space:nowrap;box-shadow:0 12px 28px rgba(0,0,0,.5);animation:counterSpin 26s linear infinite}
+.orbit-chip .ic{color:var(--cyan)}
+.orbit-chip.purple .chip-face{border-color:rgba(184,41,230,.55)}
+.orbit-chip.purple .ic{color:#e07bf5}
+@keyframes counterSpin{from{transform:rotate(0)}to{transform:rotate(-360deg)}}
+.orbit-stage:hover .orbit-ring,.orbit-stage:hover .orbit-chip .chip-face{animation-play-state:paused}
+.orbit-core{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:158px;height:158px;border-radius:50%;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;background:radial-gradient(circle at 32% 28%,rgba(0,240,255,.35),rgba(20,27,43,.92) 60%),linear-gradient(145deg,#16203a,#0d1424);border:1.5px solid rgba(0,240,255,.45);box-shadow:0 0 44px rgba(0,240,255,.3),inset 0 0 30px rgba(0,240,255,.12);text-align:center}
+.orbit-core b{font-size:2rem;font-weight:900;background:var(--grad-accent);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;line-height:1}
+.orbit-core span{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.pulse-ring{position:absolute;top:50%;left:50%;width:158px;height:158px;border-radius:50%;border:1.5px solid rgba(0,240,255,.5);transform:translate(-50%,-50%);animation:pulseOut 3.2s ease-out infinite;pointer-events:none}
+.pulse-ring.r2{animation-delay:1.6s;border-color:rgba(184,41,230,.5)}
+@keyframes pulseOut{0%{transform:translate(-50%,-50%) scale(1);opacity:.85}100%{transform:translate(-50%,-50%) scale(1.85);opacity:0}}
+.orbit-note{position:absolute;left:14px;right:14px;bottom:14px;z-index:4;display:flex;justify-content:space-between;align-items:center;background:rgba(8,13,24,.85);border:1px solid var(--line2);border-radius:18px;padding:.7rem 1rem;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;backdrop-filter:blur(8px)}
+.orbit-note span:last-child{color:var(--cyan);display:inline-flex;align-items:center;gap:.4rem}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#2ecc71;box-shadow:0 0 10px #2ecc71;animation:livePulse 1.6s ease-in-out infinite;flex:none}
+@keyframes livePulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.6}}
+
+/* ================= STATS STRIP ================= */
+.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;width:min(1280px,92%);margin:1rem auto 0;background:linear-gradient(150deg,rgba(20,27,43,.85),rgba(13,19,34,.6));border:1px solid rgba(0,240,255,.2);border-radius:32px;padding:1.8rem;backdrop-filter:blur(10px)}
+.stat{text-align:center}
+.stat b{display:block;font-size:clamp(1.7rem,3vw,2.4rem);font-weight:800;color:var(--cyan);line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:.82rem;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+
+/* ================= SECTIONS ================= */
+.section{padding:4.5rem 5%;max-width:1300px;margin:0 auto;width:100%}
+.section-header{text-align:center;margin-bottom:2.6rem}
+.section-header h2{font-size:clamp(1.8rem,3.4vw,2.6rem);background:var(--grad-accent);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;display:inline-block;margin-bottom:.5rem}
+.section-header p{color:var(--muted);font-size:1.08rem;max-width:620px;margin:0 auto}
+
+/* info cards */
+.info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.info-box{background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.015));backdrop-filter:blur(10px);border:1px solid rgba(42,52,64,.7);border-radius:var(--card-radius);padding:1.7rem 1.5rem;transition:border-color .35s,box-shadow .35s;display:flex;flex-direction:column;align-items:flex-start;transform-style:preserve-3d;will-change:transform}
+.info-box:hover{border-color:var(--cyan);box-shadow:0 18px 40px -12px rgba(0,240,255,.35)}
+.info-box .icon-circle{width:52px;height:52px;border-radius:50%;background:rgba(0,240,255,.09);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:1.35rem;color:var(--cyan);margin-bottom:1rem;transform:translateZ(28px)}
+.info-box h3{font-size:1.05rem;margin-bottom:.35rem;transform:translateZ(22px)}
+.info-box p,.info-box .value{color:var(--muted);font-size:.92rem;line-height:1.55}
+.info-box a:hover{color:var(--cyan)}
+.small-note{font-size:.78rem!important;opacity:.75;margin-top:.25rem}
+.info-box.highlight-box{border-color:rgba(0,240,255,.3);background:linear-gradient(155deg,rgba(0,240,255,.09),rgba(184,41,230,.06))}
+.social-row{display:flex;gap:.7rem;margin-top:1rem;flex-wrap:wrap}
+.social-row a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--text-light);font-size:1.1rem;transition:.3s}
+.social-row a:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,240,255,.25)}
+.social-row svg{width:1.15rem;height:1.15rem}
+
+/* goal picker — distinct interactive addition */
+.goal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.goal-card{background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1.5px solid rgba(42,52,64,.7);border-radius:24px;padding:1.5rem 1.3rem;text-align:left;color:var(--text-light);transition:.3s var(--ease);display:flex;flex-direction:column;gap:.4rem;position:relative}
+.goal-card:hover{border-color:var(--cyan);transform:translateY(-5px);box-shadow:0 18px 38px -12px rgba(0,240,255,.3)}
+.goal-card .g-ico{font-size:1.9rem;filter:drop-shadow(0 0 8px rgba(0,240,255,.6))}
+.goal-card b{font-size:1.02rem}
+.goal-card p{color:var(--muted);font-size:.86rem;line-height:1.5}
+.goal-card .g-check{position:absolute;top:14px;right:14px;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;color:transparent;font-size:.8rem;transition:.25s}
+.goal-card.selected{border-color:var(--cyan);background:linear-gradient(155deg,rgba(0,240,255,.12),rgba(184,41,230,.08));box-shadow:0 0 0 1px var(--cyan),0 18px 38px -12px rgba(0,240,255,.4)}
+.goal-card.selected .g-check{background:var(--grad-accent);color:#0b0f1a;border-color:transparent}
+
+/* form section */
+.form-section{display:grid;grid-template-columns:1.25fr .95fr;gap:2rem;align-items:start}
+.form-box{background:linear-gradient(155deg,rgba(20,27,43,.92),rgba(13,19,34,.65));backdrop-filter:blur(10px);border:1px solid rgba(0,240,255,.22);border-radius:32px;padding:2.3rem;transition:.3s}
+.form-box:hover{border-color:var(--cyan);box-shadow:0 24px 60px -18px rgba(0,240,255,.25)}
+.form-box h2{font-size:1.6rem;margin-bottom:.3rem}
+.form-box .form-sub{color:var(--muted);font-size:.92rem;margin-bottom:1.4rem}
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;font-size:.8rem;font-weight:700;color:var(--text-light);margin-bottom:.35rem;letter-spacing:.03em}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:.85rem 1.1rem;background:#101828;border:1px solid #2a3a50;border-radius:16px;color:#fff;font-family:inherit;font-size:.95rem;transition:.3s;outline:none}
+.form-group textarea{border-radius:20px;resize:vertical;min-height:96px}
+.form-group select{color-scheme:dark}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,240,255,.14)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.btn-submit{width:100%;justify-content:center;padding:.95rem;border-radius:60px;font-weight:700;font-size:1rem;background:var(--grad-accent);color:#0b0f1a;border:none;transition:.3s var(--ease);box-shadow:0 0 25px rgba(0,240,255,.35)}
+.btn-submit:hover{transform:scale(1.02) translateY(-3px);box-shadow:0 0 45px rgba(0,240,255,.6)}
+#formStatus{text-align:center;margin-top:1rem;min-height:1.3em;font-weight:600;font-size:.92rem}
+.form-side-info{display:flex;flex-direction:column;gap:1.2rem}
+.ring-card{background:linear-gradient(155deg,rgba(20,27,43,.92),rgba(13,19,34,.65));border:1px solid rgba(0,240,255,.22);border-radius:28px;padding:1.8rem;text-align:center;position:relative}
+.ring-wrap{position:relative;width:168px;height:168px;margin:0 auto 1rem}
+.ring-wrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:rgba(255,255,255,.09);stroke-width:10}
+.ring-fg{fill:none;stroke:url(#ringGrad);stroke-width:10;stroke-linecap:round;stroke-dasharray:339.3;stroke-dashoffset:339.3;transition:stroke-dashoffset 2s ease .3s}
+.reveal.in .ring-fg{stroke-dashoffset:16}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-center b{font-size:2.2rem;font-weight:800;color:var(--cyan);line-height:1;font-variant-numeric:tabular-nums}
+.ring-center span{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.ring-card h3{font-size:1.15rem;margin-bottom:.35rem}
+.ring-card p{color:var(--muted);font-size:.9rem}
+.mini-card{background:rgba(20,27,43,.55);backdrop-filter:blur(8px);border:1px solid rgba(42,52,64,.5);border-radius:20px;padding:1.1rem 1.3rem;display:flex;align-items:center;gap:1rem;transition:.3s}
+.mini-card:hover{border-color:var(--cyan);transform:translateX(5px)}
+.mini-card .mc-icon{width:46px;height:46px;border-radius:50%;background:rgba(0,240,255,.09);border:1px solid var(--line);display:grid;place-items:center;font-size:1.2rem;color:var(--cyan);flex:none}
+.mini-card .mc-text h4{font-size:.92rem}
+.mini-card .mc-text p{font-size:.86rem;color:var(--muted)}
+.mini-card a:hover{color:var(--cyan)}
+
+/* map */
+.map-frame{position:relative;border-radius:32px;overflow:hidden;border:1px solid rgba(0,240,255,.22);height:340px;box-shadow:0 24px 60px -18px rgba(0,0,0,.6)}
+.map-frame iframe{width:100%;height:100%;border:none;filter:invert(.9) hue-rotate(180deg) saturate(.8)}
+.map-overlay{position:absolute;left:18px;bottom:18px;pointer-events:none;background:rgba(9,16,30,.88);border:1px solid rgba(0,240,255,.4);border-radius:18px;padding:.9rem 1.2rem;backdrop-filter:blur(8px)}
+.map-overlay b{display:flex;align-items:center;gap:.5rem;font-size:.95rem}
+.map-overlay b .ic{color:var(--cyan)}
+.map-overlay span{font-size:.8rem;color:var(--muted)}
+
+/* footer */
+footer{background:#0a0e17;padding:3.5rem 5% 1.2rem;border-top:1px solid #1f2a40;width:100%}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:3rem;max-width:1300px;margin:0 auto}
+.footer-col h4{margin-bottom:1rem;font-size:1.05rem}
+.footer-col p{color:var(--muted);font-size:.9rem;line-height:1.6;max-width:36ch}
+.footer-col ul{list-style:none}
+.footer-col li{margin:.5rem 0;color:var(--muted);font-size:.9rem;display:flex;gap:.55rem;align-items:flex-start}
+.footer-col li .ic{color:var(--cyan);margin-top:.2rem}
+.footer-col li a{color:var(--muted);transition:.2s}
+.footer-col li a:hover{color:var(--cyan);padding-left:4px}
+.copyright{text-align:center;color:var(--muted2);margin-top:3rem;padding-top:2rem;border-top:1px solid #1f2a40;font-size:.9rem}
+
+/* ================= YS BOT + WHATSAPP (same as landing) ================= */
+.floating-buttons-container{position:fixed;bottom:28px;right:28px;z-index:1400;display:flex;align-items:center;background:rgba(11,15,26,.7);backdrop-filter:blur(16px);padding:8px 10px;border-radius:60px;border:1px solid rgba(0,240,255,.25);box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.whatsapp-float-btn{width:56px;height:56px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(37,211,102,.5);transition:.3s;animation:pulseWa 2s infinite;color:#fff}
+.whatsapp-float-btn:hover{transform:scale(1.1) rotate(5deg);animation:none}
+.whatsapp-float-btn svg{width:28px;height:28px}
+@keyframes pulseWa{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 15px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.ys-mascot{position:fixed;right:130px;bottom:14px;z-index:1300;display:flex;flex-direction:column;align-items:flex-end;gap:.35rem;pointer-events:none}
+.mascot-runner{transition:transform .35s ease}
+.mascot-body{pointer-events:auto;background:none;border:none;padding:0;cursor:pointer;width:94px;line-height:0;filter:drop-shadow(0 14px 26px rgba(0,0,0,.55)) drop-shadow(0 0 16px rgba(0,240,255,.28));animation:mascotBob 2.2s ease-in-out infinite}
+@keyframes mascotBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.mascot-body svg{width:100%;height:auto;display:block}
+.bot-eye{transform-box:fill-box;transform-origin:center;animation:botBlink 4.6s infinite}
+@keyframes botBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+.antenna-orb{transform-box:fill-box;transform-origin:center;animation:orbPulse 1.8s ease-in-out infinite}
+@keyframes orbPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.3);opacity:.65}}
+.scarf-tail{transform-box:fill-box;transform-origin:0% 20%;animation:scarfWave 1.9s ease-in-out infinite}
+@keyframes scarfWave{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(7deg)}}
+.mascot-bubble{pointer-events:auto;background:rgba(9,16,30,.92);border:1px solid rgba(0,240,255,.45);color:var(--text-light);font-size:.8rem;font-weight:700;padding:.55rem .95rem;border-radius:16px 16px 4px 16px;text-decoration:none;box-shadow:0 12px 30px rgba(0,0,0,.5);max-width:200px;transition:opacity .3s,transform .3s;backdrop-filter:blur(8px)}
+.mascot-bubble.swap{opacity:0;transform:translateY(5px)}
+.mascot-bubble:hover{border-color:var(--purple)}
+
+/* AI chat window */
+.ai-chat-window{position:fixed;bottom:152px;right:28px;width:400px;max-width:calc(100vw - 40px);height:580px;max-height:calc(100dvh - 185px);background:#141b2b;border-radius:28px;border:1px solid rgba(0,240,255,.5);box-shadow:0 20px 40px rgba(0,0,0,.6);display:flex;flex-direction:column;overflow:hidden;z-index:1450;transition:.25s var(--ease);transform:scale(.6) translateY(30px);opacity:0;visibility:hidden;transform-origin:bottom right}
+.ai-chat-window.open{transform:scale(1) translateY(0);opacity:1;visibility:visible}
+.ai-chat-header{padding:16px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #00f0ff;flex-shrink:0}
+.ai-chat-header h3{font-size:1.1rem;display:flex;gap:.5rem;align-items:center}
+.ai-chat-header .ic-close{cursor:pointer;color:var(--muted);font-size:1.3rem;display:inline-flex}
+.ai-chat-header .ic-close:hover{color:#fff}
+.ai-chat-messages{flex:1;padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.message{max-width:85%;padding:10px 14px;border-radius:20px;font-size:.9rem;word-wrap:break-word;animation:fadeSlideUp .25s ease}
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(10px)}}
+.user-msg{background:#00f0ff;color:#0b0f1a;align-self:flex-end;border-bottom-right-radius:6px}
+.ai-msg{background:#2a3440;color:var(--text-light);align-self:flex-start;border-bottom-left-radius:6px}
+.typing{background:#2a3440;padding:12px 16px;border-radius:20px;display:flex;gap:4px;align-self:flex-start}
+.typing span{width:8px;height:8px;border-radius:50%;background:var(--cyan);animation:typingBounce 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes typingBounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.quick-replies{display:flex;flex-wrap:wrap;gap:10px;padding:12px;border-top:1px solid #2a3440;background:#0f172a;flex-shrink:0;justify-content:center}
+.qr-btn{background:rgba(0,240,255,.1);border:1px solid #00f0ff;border-radius:40px;padding:8px 16px;color:#00f0ff;font-size:.8rem;transition:.2s;white-space:nowrap}
+.qr-btn:hover{background:#00f0ff;color:#0b0f1a}
+.ai-chat-input{display:flex;padding:12px;border-top:1px solid #2a3440;background:#0f172a;flex-shrink:0;gap:8px}
+.ai-chat-input input{flex:1;background:#1c2538;border:1px solid #334155;border-radius:30px;padding:12px 18px;color:#fff;font-size:.9rem;outline:none;min-width:0;font-family:inherit}
+.ai-chat-input input:focus{border-color:#00f0ff}
+.ai-chat-input button{background:#00f0ff;border:none;border-radius:50%;width:44px;height:44px;flex-shrink:0;color:#0b0f1a;display:flex;align-items:center;justify-content:center}
+.ai-chat-input button:hover{background:#b829e6;color:#fff}
+.ai-chat-input button svg{width:18px;height:18px}
+.forward-options{display:flex;justify-content:center;padding:10px;font-size:.75rem;background:#0f172a;border-top:1px solid #2a3440;flex-shrink:0;gap:1.5rem;flex-wrap:wrap}
+.forward-options a{color:var(--muted);display:inline-flex;align-items:center;gap:.4rem}
+.forward-options a:hover{color:var(--cyan)}
+.forward-options svg{width:14px;height:14px}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:1100px){.desktop-nav nav ul{gap:1.1rem}.desktop-nav nav a{font-size:.85rem}}
+@media(max-width:1024px){
+  .info-grid{grid-template-columns:repeat(2,1fr)}
+  .goal-grid{grid-template-columns:repeat(2,1fr)}
+  .form-section{grid-template-columns:1fr}
+  .orbit-stage{width:min(460px,100%)}
+}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:2.4rem}
+  .orbit-stage{width:min(440px,100%)}
+}
+@media(max-width:860px){
+  .desktop-nav{display:none}
+  .mobile-menu-btn{display:flex}
+  #main-header{height:68px;padding:.3rem 1.2rem}
+  .logo img{height:52px}
+  .cursor-glow{display:none}
+  .stats-strip{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  .contact-hero{padding-top:7.5rem}
+  .goal-grid{grid-template-columns:1fr}
+  .info-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .form-box{padding:1.6rem 1.2rem}
+  .section{padding:3.2rem 5%}
+  .floating-buttons-container{bottom:16px;right:16px;padding:6px 8px}
+  .whatsapp-float-btn{width:46px;height:46px}
+  .ai-chat-window{right:12px;bottom:128px}
+  .mascot-body{width:70px}
+  .mascot-bubble{font-size:.72rem;max-width:160px}
+  .ys-mascot{right:96px;bottom:10px}
+  .orbit-core{width:126px;height:126px}
+  .orbit-chip .chip-face{font-size:.68rem;padding:.4rem .7rem}
+  .map-frame{height:260px}
+  .map-overlay{left:10px;right:10px;bottom:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-duration:.01ms;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+  .mascot-body,.bot-eye,.antenna-orb,.scarf-tail{animation:none!important}
+  .orbit-ring,.orbit-chip .chip-face{animation:none!important}
+  .ring-fg{stroke-dashoffset:16}
+}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<div id="progress"></div>
+
+<!-- BACKGROUND -->
+<div class="ambient-orb orb-1"></div><div class="ambient-orb orb-2"></div><div class="ambient-orb orb-3"></div>
+<div class="bg-grid"></div>
+<canvas id="particle-canvas" aria-hidden="true"></canvas>
+<canvas id="burst-canvas" aria-hidden="true"></canvas>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- HEADER -->
+<header id="main-header">
+  <a class="logo" href="index.html" aria-label="YS Digital Services - Home">
+    <span class="logo-mono" id="headerMono">YS</span>
+    <img src="logo.png" alt="YS Digital Services Logo" onload="document.getElementById('headerMono').style.display='none'" onerror="this.remove()">
+  </a>
+  <div class="desktop-nav">
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a class="active" href="contactus.html">Contact</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="portfolio.html">About us</a></li>
+        <li><a href="blog.html">Blogs</a></li>
+        <li><a href="inquiry.html">Inquiry Form</a></li>
+        <li><a href="privacy policy.html">Privacy Policy</a></li>
+      </ul>
+    </nav>
+    <a class="cta-button" href="inquiry.html">🚀 Get Free Quote</a>
+  </div>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu"><span class="ic" data-icon="menu"></span></button>
+</header>
+<div class="mobile-nav" id="mobileNav">
+  <button class="close-menu" id="closeMenuBtn" aria-label="Close menu">&times;</button>
+  <ul>
+    <li><a href="index.html" onclick="closeMobileMenu()">Home</a></li>
+    <li><a href="services.html" onclick="closeMobileMenu()">Services</a></li>
+    <li><a href="portfolio.html" onclick="closeMobileMenu()">About us</a></li>
+    <li><a href="blog.html" onclick="closeMobileMenu()">Blogs</a></li>
+    <li><a href="inquiry.html" onclick="closeMobileMenu()">Inquiry Form</a></li>
+    <li><a href="privacy policy.html" onclick="closeMobileMenu()">Privacy Policy</a></li>
+  </ul>
+  <a class="cta-button" href="inquiry.html" onclick="closeMobileMenu()">🚀 Get Free Quote</a>
+</div>
+
+<main>
+<!-- CONTACT HERO -->
+<section class="contact-hero" id="top">
+  <div class="hero-grid">
+    <div class="hero-copy reveal">
+      <span class="badge">✨ Get In Touch</span>
+      <h1>Contact Us — <span class="grad-text">Let's Grow Together</span></h1>
+      <div class="rotating-wrapper" id="rotatingWrapper" aria-live="polite">
+        <div class="rotating-line active">📞 We're here to help you grow</div>
+        <div class="rotating-line">🚀 Let's build your growth system</div>
+        <div class="rotating-line">💡 Get a free consultation today</div>
+        <div class="rotating-line">🌟 Your success starts here</div>
+      </div>
+      <p class="hero-sub">Get in touch with YS Digital Services. We're here to help you grow your business with digital marketing, AI automation, and more — reply within 24 hours, no hidden fees.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="tel:+61469060862"><span class="ic" data-icon="phone"></span> Call +61 469 060 862</a>
+        <a class="btn btn-wa" href="https://wa.me/61469060862" target="_blank" rel="noopener"><span class="ic" data-icon="whatsapp"></span> WhatsApp Us</a>
+      </div>
+      <ul class="trust-row">
+        <li><span class="ic" data-icon="checkcircle"></span> Reply within 24 hours</li>
+        <li><span class="ic" data-icon="checkcircle"></span> No Hidden Fees</li>
+        <li><span class="ic" data-icon="pin"></span> Melbourne, Tarneit • Worldwide</li>
+      </ul>
+    </div>
+    <div class="hero-visual reveal d1">
+      <div class="orbit-stage" id="orbitStage" aria-hidden="true">
+        <div class="orbit-ring reverse"></div>
+        <div class="orbit-ring">
+          <div class="orbit-chip" style="left:50%;top:0%"><span class="chip-face"><span class="ic" data-icon="search"></span> SEO</span></div>
+          <div class="orbit-chip purple" style="left:93.3%;top:25%"><span class="chip-face"><span class="ic" data-icon="chart"></span> Meta Ads</span></div>
+          <div class="orbit-chip" style="left:93.3%;top:75%"><span class="chip-face"><span class="ic" data-icon="globe"></span> Websites</span></div>
+          <div class="orbit-chip purple" style="left:50%;top:100%"><span class="chip-face"><span class="ic" data-icon="video"></span> Video</span></div>
+          <div class="orbit-chip" style="left:6.7%;top:75%"><span class="chip-face"><span class="ic" data-icon="robot"></span> AI Automation</span></div>
+          <div class="orbit-chip purple" style="left:6.7%;top:25%"><span class="chip-face"><span class="ic" data-icon="pen"></span> Design</span></div>
+        </div>
+        <div class="pulse-ring"></div><div class="pulse-ring r2"></div>
+        <div class="orbit-core"><b>YS</b><span>Digital Growth</span></div>
+        <div class="orbit-note"><span>All Services • One Team</span><span><span class="live-dot"></span> Online</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-strip reveal" aria-label="YS Digital Services in numbers">
+  <div class="stat"><b><span data-count="50">0</span>+</b><span>Happy Clients</span></div>
+  <div class="stat"><b><span data-count="100">0</span>+</b><span>Projects Delivered</span></div>
+  <div class="stat"><b><span data-count="99">0</span>%</b><span>Client Satisfaction</span></div>
+  <div class="stat"><b><span data-count="100">0</span>%</b><span>Transparent Pricing</span></div>
+</section>
+
+<!-- INFO CARDS -->
+<section class="section reveal" id="info">
+  <div class="info-grid">
+    <div class="info-box tilt-card">
+      <div class="icon-circle"><span class="ic" data-icon="phone"></span></div>
+      <h3>Phone</h3>
+      <p><a href="tel:+61469060862">+61 469 060 862</a></p>
+      <p class="small-note">Mon–Sat, 9:00 AM – 6:00 PM</p>
+    </div>
+    <div class="info-box tilt-card">
+      <div class="icon-circle"><span class="ic" data-icon="mail"></span></div>
+      <h3>Email</h3>
+      <p><a href="mailto:info@ysdigitalservices.com">info@ysdigitalservices.com</a></p>
+      <p class="small-note">Send via Email — reply within 24h</p>
+    </div>
+    <div class="info-box tilt-card">
+      <div class="icon-circle"><span class="ic" data-icon="pin"></span></div>
+      <h3>Location</h3>
+      <p>Melbourne, Tarneit, Australia</p>
+      <p class="small-note">Serving businesses worldwide</p>
+    </div>
+    <div class="info-box highlight-box tilt-card">
+      <div class="icon-circle"><span class="ic" data-icon="bolt"></span></div>
+      <h3>⚡ Quick Response</h3>
+      <p>We reply within <strong style="color:var(--cyan)">24 hours</strong>. Call or WhatsApp for faster response.</p>
+      <div class="social-row">
+        <a href="https://www.instagram.com/ysdigitalservices" target="_blank" rel="noopener" aria-label="Instagram"><span class="ic" data-icon="instagram"></span></a>
+        <a href="https://www.facebook.com/profile.php?id=61588699738613" target="_blank" rel="noopener" aria-label="Facebook"><span class="ic" data-icon="facebook"></span></a>
+        <a href="https://www.linkedin.com/company/ys-digital-services/" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="ic" data-icon="linkedin"></span></a>
+        <a href="https://wa.me/61469060862" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="ic" data-icon="whatsapp"></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GOAL PICKER -->
+<section class="section reveal" id="goals" style="padding-top:1rem">
+  <div class="section-header"><h2>What Can We Help You With?</h2><p>Ek goal choose karo — form mein service aur message pehle se set ho jayega.</p></div>
+  <div class="goal-grid">
+    <button type="button" class="goal-card" data-service="Social Media Marketing" data-template="Hi! I'm interested in Social Media Marketing for my business. "><span class="g-ico">📱</span><b>Social Media Marketing</b><p>Daily posts, stories, reels aur engagement — Launch $9.99/day se shuru.</p><span class="g-check">✓</span></button>
+    <button type="button" class="goal-card" data-service="Facebook & Instagram Ads" data-template="Hi! I want Facebook & Instagram Ads setup for my business. "><span class="g-ico">💰</span><b>Facebook &amp; Instagram Ads</b><p>Meta Ads campaign setup aur optimization — ad budget 100% aapka, no markup.</p><span class="g-check">✓</span></button>
+    <button type="button" class="goal-card" data-service="Website Design & Development" data-template="Hi! I need a website for my business. "><span class="g-ico">🌐</span><b>Website Design &amp; Development</b><p>Modern, fast, responsive websites jo visitors ko customers mein badlein.</p><span class="g-check">✓</span></button>
+    <button type="button" class="goal-card" data-service="SEO Services" data-template="Hi! I want SEO help so my business ranks on Google. "><span class="g-ico">🔍</span><b>SEO Services</b><p>Local SEO, Google Business Profile aur long-term organic growth.</p><span class="g-check">✓</span></button>
+    <button type="button" class="goal-card" data-service="Graphic Design" data-template="Hi! I need graphic design / video editing for my brand. "><span class="g-ico">🎬</span><b>Video &amp; Graphic Design</b><p>Reels, video editing aur brand visuals jo pop karein.</p><span class="g-check">✓</span></button>
+    <button type="button" class="goal-card" data-service="AI Automation" data-template="Hi! I'm interested in AI automation for my business. "><span class="g-ico">🤖</span><b>AI Automation</b><p>AI agents, lead capture, CRM aur WhatsApp automation — autopilot par.</p><span class="g-check">✓</span></button>
+  </div>
+</section>
+
+<!-- FORM + RESPONSE RING -->
+<section class="section reveal" id="message" style="padding-top:1rem">
+  <div class="form-section">
+    <div class="form-box" id="formBox">
+      <h2>Send a Message</h2>
+      <p class="form-sub">Fill in the details and we'll get back to you within 24 hours.</p>
+      <form id="contactForm" action="https://formspree.io/f/xvzyabqd" method="POST">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" name="name" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="+61 469 060 862">
+          </div>
+          <div class="form-group">
+            <label for="service">Service Interested In</label>
+            <select id="service" name="service">
+              <option value="">Select a service...</option>
+              <option value="Social Media Marketing">Social Media Marketing</option>
+              <option value="Facebook & Instagram Ads">Facebook &amp; Instagram Ads</option>
+              <option value="SEO Services">SEO Services</option>
+              <option value="Google Ads Management">Google Ads Management</option>
+              <option value="Website Design & Development">Website Design &amp; Development</option>
+              <option value="Graphic Design">Graphic Design</option>
+              <option value="Video Editing">Video Editing</option>
+              <option value="AI Automation">AI Automation</option>
+              <option value="WhatsApp Automation">WhatsApp Automation</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="preferred">How should we contact you?</label>
+          <select id="preferred" name="preferred_contact">
+            <option value="Email">Email</option>
+            <option value="WhatsApp">WhatsApp</option>
+            <option value="Phone Call">Phone Call</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="messageText">Your Message</label>
+          <textarea id="messageText" name="message" placeholder="Tell us about your project..." required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">📩 Send Message</button>
+        <div id="formStatus" aria-live="polite"></div>
+      </form>
+    </div>
+
+    <div class="form-side-info">
+      <div class="ring-card" id="ringCard">
+        <div class="ring-wrap" aria-hidden="true">
+          <svg viewBox="0 0 140 140">
+            <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#b829e6"/></linearGradient></defs>
+            <circle class="ring-bg" cx="70" cy="70" r="54"/>
+            <circle class="ring-fg" cx="70" cy="70" r="54"/>
+          </svg>
+          <div class="ring-center"><b><span data-count="24">0</span>h</b><span>Response</span></div>
+        </div>
+        <h3>We Reply Within 24 Hours</h3>
+        <p>Har message ka jawab 24 hours ke andar — transparent pricing, koi hidden fees nahi, koi lock-in contract nahi.</p>
+      </div>
+      <div class="mini-card"><span class="mc-icon"><span class="ic" data-icon="phone"></span></span><div class="mc-text"><h4>Call Us</h4><p><a href="tel:+61469060862">+61 469 060 862</a></p></div></div>
+      <div class="mini-card"><span class="mc-icon"><span class="ic" data-icon="mail"></span></span><div class="mc-text"><h4>Email Us</h4><p><a href="mailto:info@ysdigitalservices.com">info@ysdigitalservices.com</a></p></div></div>
+      <div class="mini-card"><span class="mc-icon"><span class="ic" data-icon="whatsapp"></span></span><div class="mc-text"><h4>WhatsApp</h4><p><a href="https://wa.me/61469060862" target="_blank" rel="noopener">Chat with us instantly</a></p></div></div>
+      <div class="mini-card"><span class="mc-icon"><span class="ic" data-icon="clock"></span></span><div class="mc-text"><h4>Office Hours</h4><p>Mon–Sat • 9:00 AM – 6:00 PM</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="section reveal" id="location" style="padding-top:1rem">
+  <div class="section-header"><h2>Find Us</h2><p>Melbourne, Tarneit — serving clients worldwide, online.</p></div>
+  <div class="map-frame">
+    <iframe title="YS Digital Services location — Tarneit, Melbourne" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d100795.01412903998!2d144.59190621580993!3d-37.846132701282095!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad65dab28db1c3d%3A0x89e9b1d1e2d21d40!2sTarneit%20VIC%203029%2C%20Australia!5e0!3m2!1sen!2sus!4v1710000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <div class="map-overlay"><b><span class="ic" data-icon="pin"></span> Melbourne, Tarneit, Australia</b><span>Mon–Sat • 9:00 AM – 6:00 PM • Serving Worldwide</span></div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col"><h4>YS Digital Services</h4><p>We handle everything so you can focus on your business. Affordable, creative, and performance-focused digital marketing.</p></div>
+    <div class="footer-col"><h4>Our Services</h4><ul><li>Social Media Marketing</li><li>Video Editing</li><li>Graphic Design</li><li>Website Development</li></ul></div>
+    <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="blog.html">Blog</a></li><li><a href="inquiry.html">Inquiry Form</a></li></ul></div>
+    <div class="footer-col"><h4>Contact Us</h4><ul>
+      <li><span class="ic" data-icon="mail"></span> info@ysdigitalservices.com</li>
+      <li><span class="ic" data-icon="phone"></span> +61 469 060 862</li>
+      <li><span class="ic" data-icon="instagram"></span> @ysdigitalservices</li>
+      <li><span class="ic" data-icon="globe"></span> ysdigitalservices.com</li>
+    </ul></div>
+  </div>
+  <div class="copyright">&copy; 2026 YS Digital Services. All rights reserved.</div>
+</footer>
+
+<!-- YS BOT MASCOT (fixed beside WhatsApp — click opens chat) -->
+<div class="ys-mascot" id="ysMascot">
+  <a class="mascot-bubble" id="mascotBubble" href="#aiChatWindow"><span id="mascotBubbleText">👋 Hi! I'm YS Bot</span></a>
+  <div class="mascot-runner" id="mascotRunner">
+    <button class="mascot-body" id="aiChatBtn" aria-label="Chat with YS Bot" title="Chat with YS Bot">
+      <svg viewBox="0 0 120 132" aria-hidden="true">
+        <defs>
+          <linearGradient id="ysBotGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#00e5ff"/><stop offset="55%" stop-color="#6a4bff"/><stop offset="100%" stop-color="#b829e6"/>
+          </linearGradient>
+          <linearGradient id="ysScarfGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#b829e6"/><stop offset="100%" stop-color="#00cfff"/>
+          </linearGradient>
+        </defs>
+        <line x1="60" y1="10" x2="60" y2="24" stroke="#00e5ff" stroke-width="4" stroke-linecap="round"/>
+        <circle class="antenna-orb" cx="60" cy="8" r="5.5" fill="#00f5ff"/>
+        <rect x="9" y="46" width="9" height="24" rx="4.5" fill="#8b3fd9"/>
+        <rect x="102" y="46" width="9" height="24" rx="4.5" fill="#8b3fd9"/>
+        <rect x="17" y="22" width="86" height="64" rx="21" fill="url(#ysBotGrad)"/>
+        <rect x="27" y="33" width="66" height="42" rx="14" fill="#07101f"/>
+        <circle class="bot-eye" cx="47" cy="52" r="5" fill="#00f5ff"/>
+        <circle class="bot-eye" cx="73" cy="52" r="5" fill="#00f5ff"/>
+        <path d="M52 63 Q60 70 68 63" fill="none" stroke="#00f5ff" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="36" cy="62" r="3.4" fill="#e879f9" opacity=".75"/>
+        <circle cx="84" cy="62" r="3.4" fill="#e879f9" opacity=".75"/>
+        <text x="60" y="95" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff" font-family="Arial,sans-serif" letter-spacing="1">YS</text>
+        <path d="M36 84 Q60 95 84 84 L81 97 Q60 105 39 97 Z" fill="url(#ysScarfGrad)"/>
+        <path class="scarf-tail" d="M82 88 Q106 94 102 112 Q93 105 83 102 Z" fill="#00cfff"/>
+        <rect x="43" y="100" width="34" height="16" rx="8" fill="#101a30" stroke="rgba(0,240,255,.5)" stroke-width="1.5"/>
+        <circle cx="60" cy="108" r="3" fill="#00f5ff"/>
+        <g class="bot-leg leg-l"><rect x="48" y="114" width="7" height="11" rx="3.5" fill="#2b3f66"/><ellipse cx="51" cy="127" rx="6" ry="3" fill="#00e5ff"/></g>
+        <g class="bot-leg leg-r"><rect x="65" y="114" width="7" height="11" rx="3.5" fill="#2b3f66"/><ellipse cx="68" cy="127" rx="6" ry="3" fill="#b829e6"/></g>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- WHATSAPP FLOAT -->
+<div class="floating-buttons-container">
+  <a href="https://wa.me/61469060862" target="_blank" rel="noopener" class="whatsapp-float-btn" aria-label="Chat on WhatsApp"><span class="ic" data-icon="whatsapp"></span></a>
+</div>
+
+<!-- AI CHAT WINDOW -->
+<div class="ai-chat-window" id="aiChatWindow" role="dialog" aria-label="YS AI Assistant">
+  <div class="ai-chat-header">
+    <h3><span class="ic" data-icon="robot"></span> YS AI Assistant</h3>
+    <span class="ic-close" id="closeChat" aria-label="Close chat"><span class="ic" data-icon="x"></span></span>
+  </div>
+  <div class="ai-chat-messages" id="chatMessages">
+    <div class="message ai-msg">👋 Hello! I'm YS Digital's AI assistant.<br>How can I help you today?</div>
+    <div class="message ai-msg">↪ Social Media plans<br>↪ Website development<br>↪ Google / Meta Ads<br>↪ SEO packages<br>↪ Video production</div>
+  </div>
+  <div class="quick-replies" id="quickReplies">
+    <button class="qr-btn" data-msg="Social Media plans">📱 Social Media</button>
+    <button class="qr-btn" data-msg="Website development">🌐 Web Dev</button>
+    <button class="qr-btn" data-msg="Google / Meta Ads">💰 Paid Ads</button>
+    <button class="qr-btn" data-msg="SEO packages">🔍 SEO</button>
+    <button class="qr-btn" data-msg="Book a meeting">📅 Book a Meeting</button>
+  </div>
+  <div class="ai-chat-input">
+    <input type="text" id="userInput" placeholder="Ask me anything...">
+    <button id="sendMsg" aria-label="Send message"><span class="ic" data-icon="send"></span></button>
+  </div>
+  <div class="forward-options">
+    <a href="https://wa.me/61469060862" target="_blank" rel="noopener" id="forwardWhatsApp"><span class="ic" data-icon="whatsapp"></span> Send to WhatsApp</a>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var finePointer = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+/* ================= ICONS (inline SVG) ================= */
+var ICONS = {
+  phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1-2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  mail:'<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/>',
+  globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+  pin:'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+  clock:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+  checkcircle:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+  instagram:'<rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>',
+  facebook:'<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+  linkedin:'<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
+  whatsapp:'<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+  robot:'<rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><circle cx="9.5" cy="13" r=".6" fill="currentColor"/><circle cx="14.5" cy="13" r=".6" fill="currentColor"/><path d="M9.5 17h5"/>',
+  send:'<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',
+  x:'<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+  menu:'<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>',
+  chart:'<polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/>',
+  pen:'<path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.59 7.59"/><circle cx="11" cy="11" r="2"/>',
+  video:'<rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 15 12 10 15"/>',
+  search:'<circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/>',
+  bolt:'<polygon points="13 2 4 14 11 14 10 22 20 10 13 10"/>'
+};
+function svgIcon(name){
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name]||'') + '</svg>';
+}
+document.querySelectorAll('[data-icon]').forEach(function(el){ el.innerHTML = svgIcon(el.getAttribute('data-icon')); });
+
+/* ================= HEADER / PROGRESS / MOBILE MENU ================= */
+var header=document.getElementById('main-header'), progressEl=document.getElementById('progress');
+var ticking=false;
+function onScroll(){
+  if(ticking) return; ticking=true;
+  requestAnimationFrame(function(){
+    ticking=false;
+    var y=window.scrollY, max=document.documentElement.scrollHeight-window.innerHeight;
+    progressEl.style.width=(max>0?(y/max*100):0)+'%';
+    header.classList.toggle('scrolled', y>10);
+  });
+}
+window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+var mobileNav=document.getElementById('mobileNav');
+function openMobileMenu(){ mobileNav.classList.add('open'); document.body.style.overflow='hidden'; }
+function closeMobileMenu(){ mobileNav.classList.remove('open'); document.body.style.overflow=''; }
+window.closeMobileMenu = closeMobileMenu;
+var mbBtn=document.getElementById('mobileMenuBtn'), mcBtn=document.getElementById('closeMenuBtn');
+if(mbBtn) mbBtn.addEventListener('click',openMobileMenu);
+if(mcBtn) mcBtn.addEventListener('click',closeMobileMenu);
+
+/* ================= REVEALS + COUNTERS ================= */
+if('IntersectionObserver' in window){
+  var revealIO=new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); revealIO.unobserve(en.target); } });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ revealIO.observe(el); });
+  var ringCard=document.getElementById('ringCard');
+  if(ringCard) revealIO.observe(ringCard.parentElement);
+  var countIO=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(!en.isIntersecting) return;
+      countIO.unobserve(en.target);
+      var el=en.target, target=parseFloat(el.getAttribute('data-count'))||0;
+      if(reduced){ el.textContent=target; return; }
+      var obj={v:0}, start=null;
+      function step(ts){
+        if(!start) start=ts;
+        var p=Math.min((ts-start)/1600,1), e=1-Math.pow(1-p,3);
+        el.textContent=Math.round(target*e);
+        if(p<1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  },{threshold:.35});
+  document.querySelectorAll('[data-count]').forEach(function(el){ countIO.observe(el); });
+}else{
+  document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  document.querySelectorAll('[data-count]').forEach(function(el){ el.textContent=el.getAttribute('data-count'); });
+}
+
+/* ================= ROTATING LINES ================= */
+(function(){
+  var lines=document.querySelectorAll('.rotating-line'); if(lines.length<2) return;
+  if(reduced) return;
+  var idx=0;
+  setInterval(function(){
+    if(document.hidden) return;
+    var cur=lines[idx]; idx=(idx+1)%lines.length;
+    cur.classList.remove('active'); cur.classList.add('exit');
+    setTimeout(function(){
+      cur.classList.remove('exit');
+      lines[idx].classList.add('active');
+    },350);
+  },2800);
+})();
+
+/* ================= PARTICLE NETWORK + BURST + CURSOR GLOW ================= */
+(function(){
+  var canvas=document.getElementById('particle-canvas'); if(!canvas||!canvas.getContext) return;
+  var ctx=canvas.getContext('2d'), W=0,H=0, parts=[], mouse={x:-500,y:-500};
+  function size(){
+    W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight;
+    var count=Math.min(100, Math.floor(W*H/17000));
+    parts=[];
+    for(var i=0;i<count;i++) parts.push({
+      x:Math.random()*W, y:Math.random()*H,
+      vx:(Math.random()-.5)*.7, vy:(Math.random()-.5)*.7,
+      r:Math.random()*1.8+.7, purple:Math.random()<.45, ph:Math.random()*7
+    });
+  }
+  size(); window.addEventListener('resize',size);
+  document.addEventListener('mousemove',function(e){ mouse.x=e.clientX; mouse.y=e.clientY;
+    var g=document.getElementById('cursorGlow'); if(g){ g.style.left=e.clientX+'px'; g.style.top=e.clientY+'px'; }
+  },{passive:true});
+  document.addEventListener('mouseleave',function(){ mouse.x=-500; mouse.y=-500; });
+  var t=0;
+  (function loop(){
+    t+=.016; ctx.clearRect(0,0,W,H);
+    var maxD=130;
+    for(var i=0;i<parts.length;i++){
+      var p=parts[i];
+      var dx=mouse.x-p.x, dy=mouse.y-p.y, d=Math.hypot(dx,dy);
+      if(d<170 && d>0){ var f=(1-d/170)*.03; p.vx+=(dx/d)*f; p.vy+=(dy/d)*f; }
+      var sp=Math.hypot(p.vx,p.vy);
+      if(sp>1.4){ p.vx*=1.4/sp; p.vy*=1.4/sp; } else if(sp<.12 && sp>0){ p.vx*=.12/sp; p.vy*=.12/sp; }
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<-20)p.x=W+20; if(p.x>W+20)p.x=-20; if(p.y<-20)p.y=H+20; if(p.y>H+20)p.y=-20;
+      var a=.45+.35*Math.sin(t*2+p.ph);
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7);
+      ctx.fillStyle=p.purple?('rgba(184,41,230,'+a+')'):('rgba(0,240,255,'+a+')');
+      ctx.fill();
+      for(var j=i+1;j<parts.length;j++){
+        var q=parts[j], ddx=p.x-q.x, ddy=p.y-q.y, dd=ddx*ddx+ddy*ddy;
+        if(dd<maxD*maxD){
+          ctx.strokeStyle='rgba(0,229,255,'+((1-dd/(maxD*maxD))*.35)+')';
+          ctx.lineWidth=.6; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke();
+        }
+      }
+    }
+    if(!reduced) requestAnimationFrame(loop);
+  })();
+  var bc=document.getElementById('burst-canvas'), bctx=bc&&bc.getContext('2d'), bursts=[];
+  if(bc&&bctx){
+    function bsize(){ bc.width=window.innerWidth; bc.height=window.innerHeight; }
+    bsize(); window.addEventListener('resize',bsize);
+    document.addEventListener('click',function(e){
+      if(reduced) return;
+      var cols=['#00e5ff','#9b51e0','#00f0ff','#ffffff'];
+      for(var i=0;i<22;i++){
+        var a=Math.random()*Math.PI*2, s=Math.random()*5+2;
+        bursts.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,r:Math.random()*2.5+1,c:cols[i%4]});
+      }
+    });
+    (function bloop(){
+      bctx.clearRect(0,0,bc.width,bc.height);
+      bursts=bursts.filter(function(b){
+        b.x+=b.vx; b.y+=b.vy; b.vy+=.06; b.vx*=.99; b.life-=.03;
+        if(b.life<=0) return false;
+        bctx.globalAlpha=Math.max(b.life,0); bctx.beginPath(); bctx.arc(b.x,b.y,b.r,0,7);
+        bctx.fillStyle=b.c; bctx.fill(); bctx.globalAlpha=1; return true;
+      });
+      if(!reduced) requestAnimationFrame(bloop);
+    })();
+  }
+})();
+
+/* ================= 3D TILT CARDS ================= */
+if(finePointer && !reduced){
+  document.querySelectorAll('.tilt-card').forEach(function(card){
+    card.addEventListener('mousemove',function(e){
+      var r=card.getBoundingClientRect();
+      var px=(e.clientX-r.left)/r.width, py=(e.clientY-r.top)/r.height;
+      card.style.transform='perspective(850px) rotateY('+((px-.5)*11)+'deg) rotateX('+((.5-py)*9)+'deg) translateY(-4px)';
+    });
+    card.addEventListener('mouseleave',function(){ card.style.transform=''; });
+  });
+}
+
+/* ================= GOAL PICKER ================= */
+(function(){
+  var cards=document.querySelectorAll('.goal-card'); if(!cards.length) return;
+  var serviceSel=document.getElementById('service'), msgEl=document.getElementById('messageText'), formBox=document.getElementById('formBox');
+  cards.forEach(function(card){
+    card.addEventListener('click',function(){
+      cards.forEach(function(c){ c.classList.remove('selected'); });
+      card.classList.add('selected');
+      if(serviceSel) serviceSel.value=card.getAttribute('data-service')||'';
+      if(msgEl){
+        var tpl=card.getAttribute('data-template')||'';
+        if(!msgEl.value || msgEl.value.indexOf('Hi!')!==0) msgEl.value=tpl;
+      }
+      if(formBox) setTimeout(function(){ formBox.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'}); },220);
+    });
+  });
+})();
+
+/* ================= CONTACT FORM (Formspree) ================= */
+(function(){
+  var form=document.getElementById('contactForm'); if(!form) return;
+  var statusDiv=document.getElementById('formStatus');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    statusDiv.innerHTML='<span style="color:#00f0ff;">⏳ Sending...</span>';
+    fetch(form.action,{method:form.method,body:new FormData(form),headers:{'Accept':'application/json'}})
+      .then(function(response){
+        if(response.ok){ statusDiv.innerHTML='<span style="color:#2ecc71;">✅ Message sent! We\'ll reply within 24 hours.</span>'; form.reset(); }
+        else{ response.json().then(function(err){
+          statusDiv.innerHTML='<span style="color:#e74c3c;">❌ '+(err.error||'Something went wrong. Please try again.')+'</span>';
+        }).catch(function(){ statusDiv.innerHTML='<span style="color:#e74c3c;">❌ Something went wrong. Please try again.</span>'; }); }
+      })
+      .catch(function(){ statusDiv.innerHTML='<span style="color:#e74c3c;">❌ Network error. Please check your connection.</span>'; });
+  });
+})();
+
+/* ================= YS BOT (fixed beside WhatsApp — click opens chat) ================= */
+(function(){
+  var mascot=document.getElementById('ysMascot'); if(!mascot) return;
+  var btn=document.getElementById('aiChatBtn'),
+      bubble=document.getElementById('mascotBubble'), bubbleText=document.getElementById('mascotBubbleText');
+  if(bubble && btn) bubble.addEventListener('click',function(e){ e.preventDefault(); btn.click(); });
+  var msgs=["👋 Hi! I'm YS Bot","📞 Call +61 469 060 862","💬 Reply within 24 hours","🚀 Free quote — Book a Meeting","💡 No hidden fees, ever"];
+  var mi=0;
+  setInterval(function(){
+    if(!bubble || !bubbleText || document.hidden || reduced) return;
+    bubble.classList.add('swap');
+    setTimeout(function(){
+      mi=(mi+1)%msgs.length; bubbleText.textContent=msgs[mi]; bubble.classList.remove('swap');
+    },320);
+  },4600);
+})();
+
+/* ================= AI CHAT (built-in replies — no API key in public code) ================= */
+(function(){
+  var chatBtn=document.getElementById('aiChatBtn'), chatWindow=document.getElementById('aiChatWindow'),
+      closeChat=document.getElementById('closeChat'), chatMessages=document.getElementById('chatMessages'),
+      userInput=document.getElementById('userInput'), sendBtn=document.getElementById('sendMsg'),
+      forwardWA=document.getElementById('forwardWhatsApp');
+  if(!chatBtn||!chatWindow) return;
+
+  var INFO = {
+    contact:'Humse yahan sampark karo:\n📞 Phone: +61 469 060 862\n📧 Email: info@ysdigitalservices.com\n📍 Location: Melbourne, Tarneit, Australia • Serving Worldwide\n🕘 Office hours: Monday – Saturday, 9:00 AM – 6:00 PM\n\nFastest reply WhatsApp par milta hai: wa.me/61469060862',
+    services:'Humari services:\n↪ Social Media Management — daily posts, reels, engagement\n↪ Website Design & Development\n↪ Video Editing & Graphic Design\n↪ Facebook / Instagram Ads & Google Ads\n↪ SEO (Search Engine Optimization)\n↪ AI Agents & Marketing Automation (CRM, lead capture, WhatsApp automation)\n\nDetail ke liye page par "What Can We Help You With?" section mein goal pick karo, ya seedha form bhar do.',
+    social:'Social Media Management plans:\n• Launch — $9.99/day\n• Accelerate — $14.99/day (Most Popular)\n• Dominate — $19.99/day\nZero hidden fees, no ad markup. Daily posts & stories, graphic designs, captions, hashtag research, weekly reels (higher plans par).',
+    ads:'Advertising:\n• Facebook & Instagram Ads setup + optimization\n• Google Ads Management\n• 100% ad budget aapka rehta hai — hum koi markup nahi lagate\n• Budget optimization for better performance',
+    website:'Website Services:\n• Custom design tailored to your brand\n• Clean, fast, responsive development\n• Landing pages, WordPress, speed optimization\n• Domain setup bhi hum karte hain\n\nExact price custom quote par milta hai — form bhar do, 24h mein reply milega.',
+    seo:'SEO:\n• Local SEO aur Google Business Profile optimization\n• Long-term SEO strategy\n• Website speed optimization — fast load speeds conversions badhate hain\n• High-intent traffic bina per-click pay kiye',
+    automation:'AI & Automation:\n• AI Agents — queries handle kartay hain jab aap so rahe hon\n• AI workflow, lead capture, CRM aur appointment booking automation\n• WhatsApp automation',
+    pricing:'Social Media Marketing plans (daily pricing, monthly billing on daily rate):\n• Launch — $9.99/day\n• Accelerate — $14.99/day (Most Popular)\n• Dominate — $19.99/day\nZero hidden fees, no setup costs, ad budget par koi markup nahi, plan anytime change (24h switch, prorated), koi long-term contract nahi.\nWebsite packages custom-quoted hain.',
+    booking:'Meeting book karne ke liye page par neeche wala "Send a Message" form bhar do (name, email, phone, service, message) — hum 24 hours ke andar reply karenge.\nDirect baat: WhatsApp +61 469 060 862',
+    location:'Hum Melbourne, Tarneit, Australia mein located hain aur worldwide clients serve karte hain.\n🕘 Mon–Sat, 9:00 AM – 6:00 PM\n📍 Map page par "Find Us" section mein hai.',
+    hours:'Office hours: Monday – Saturday, 9:00 AM – 6:00 PM (Melbourne time).\nIs waqt ke bahar bhi message bhej do — reply 24 hours ke andar milega.'
+  };
+
+  function localReply(msg){
+    var m=msg.toLowerCase();
+    if(/book|meeting|appointment|consult/.test(m)) return INFO.booking;
+    if(/price|pricing|cost|quote|charge|fee|plan.*\$|\$\d/.test(m)) return INFO.pricing;
+    if(/seo|ranking|rank|google.*profile|local search/.test(m)) return INFO.seo;
+    if(/facebook ads|instagram ads|google ads|meta ads|advertis|paid ads|campaign/.test(m)) return INFO.ads;
+    if(/website|web dev|development|landing page|wordpress|domain/.test(m)) return INFO.website;
+    if(/automation|crm|chatbot|ai agent|lead capture|whatsapp automation/.test(m)) return INFO.automation;
+    if(/video|reel|edit|graphic|design/.test(m)) return INFO.services;
+    if(/social|instagram|facebook|content|post/.test(m)) return INFO.social;
+    if(/hour|time|open|close|timing/.test(m)) return INFO.hours;
+    if(/location|address|where|tarneit|melbourne/.test(m)) return INFO.location;
+    if(/contact|phone|number|call|email|whatsapp|reach/.test(m)) return INFO.contact;
+    if(/service|offer|kya karte|what do you/.test(m)) return INFO.services;
+    return '👋 Main YS Bot hoon. Main in sab mein help kar sakta hoon:\n• Services & Pricing\n• Social Media plans ($9.99/day se)\n• Website, SEO, Ads, Video\n• AI Automation\n• Contact info & timings\n\nBas topic likho — jaise "SEO", "Pricing" ya "Contact".';
+  }
+
+  function addMessage(text,isUser){
+    var m=document.createElement('div');
+    m.className='message '+(isUser?'user-msg':'ai-msg');
+    m.innerHTML=text.replace(/\n/g,'<br>');
+    chatMessages.appendChild(m);
+    chatMessages.scrollTop=chatMessages.scrollHeight;
+  }
+  var typingDiv=null;
+  function showTyping(){
+    if(typingDiv) typingDiv.remove();
+    typingDiv=document.createElement('div'); typingDiv.className='typing';
+    typingDiv.innerHTML='<span></span><span></span><span></span>';
+    chatMessages.appendChild(typingDiv);
+    chatMessages.scrollTop=chatMessages.scrollHeight;
+  }
+  function removeTyping(){ if(typingDiv) typingDiv.remove(); typingDiv=null; }
+
+  function sendMessage(text){
+    if(!text||!text.trim()) return;
+    addMessage(text,true);
+    userInput.value='';
+    showTyping();
+    setTimeout(function(){ removeTyping(); addMessage(localReply(text)); }, reduced?50:750);
+  }
+
+  function forwardToWhatsApp(){
+    var msgs=Array.prototype.map.call(chatMessages.querySelectorAll('.message'),function(mm){ return mm.innerText; }).slice(-8).join('\n\n');
+    window.open('https://wa.me/61469060862?text='+encodeURIComponent('*YS Digital Chat*\n\n'+msgs+'\n\n— Sent from website'),'_blank');
+  }
+
+  chatBtn.addEventListener('click',function(){ chatWindow.classList.toggle('open'); var b=document.getElementById('mascotBubble'); if(b) b.style.visibility=chatWindow.classList.contains('open')?'hidden':'visible'; });
+  if(closeChat) closeChat.addEventListener('click',function(){ chatWindow.classList.remove('open'); var b=document.getElementById('mascotBubble'); if(b) b.style.visibility='visible'; });
+  if(sendBtn) sendBtn.addEventListener('click',function(){ sendMessage(userInput.value); });
+  if(userInput) userInput.addEventListener('keypress',function(e){ if(e.key==='Enter') sendMessage(userInput.value); });
+  document.querySelectorAll('.qr-btn').forEach(function(b){
+    b.addEventListener('click',function(){ sendMessage(b.getAttribute('data-msg')); });
+  });
+  if(forwardWA) forwardWA.addEventListener('click',function(e){ e.preventDefault(); forwardToWhatsApp(); });
+})();
+})();
+</script>
+</body>
+</html>
