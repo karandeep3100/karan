@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<!--
+  BLOG PAGE — YS Digital Services (premium editorial redesign, distinct from other pages)
+  Chatbot: built-in replies (no API key in public code).
+  NOTE: Purane code mein Groq API key khule mein thi — use rotate/revoke kar lena.
+-->
+<html lang="en">
+<head>
+    <link rel="canonical" href="https://ysdigitalservices.com/blog.html">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Blog | YS Digital Services</title>
+    <meta name="description" content="Latest insights on digital marketing, social media, video editing, web design, and more from YS Digital Services.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="YS Digital Services">
+    <meta property="og:type" content="business.business">
+    <meta property="og:title" content="Blog | YS Digital Services">
+    <meta property="og:description" content="Latest insights on digital marketing, social media, video editing, web design, and more from YS Digital Services.">
+    <meta property="og:url" content="https://ysdigitalservices.com/blog.html">
+    <meta property="og:image" content="https://ysdigitalservices.com/assets/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Blog | YS Digital Services">
+    <meta name="twitter:description" content="Latest insights on digital marketing, social media, video editing, web design, and more from YS Digital Services.">
+    <meta name="twitter:image" content="https://ysdigitalservices.com/assets/og-image.jpg">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="shortcut icon" href="logo.png">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YDJ1PLCKHM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-YDJ1PLCKHM');
+    </script>
+<style>
+/* ================= TOKENS / RESET (same brand) ================= */
+:root{
+  --bg:#0b0f1a; --bg-dark:#0a0f1c; --bg-card:#141b2b;
+  --cyan:#00f0ff; --purple:#b829e6; --white:#fff;
+  --text-light:#f0f4ff; --muted:#a3b3d9; --muted2:#7787ab;
+  --line:rgba(0,240,255,.16); --line2:rgba(255,255,255,.09);
+  --grad:linear-gradient(92deg,var(--cyan),var(--purple));
+  --grad-accent:linear-gradient(135deg,#00f0ff,#b829e6);
+  --glow:0 0 20px rgba(0,240,255,.5);
+  --font-main:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --card-radius:26px;
+  --ease:cubic-bezier(.22,.9,.28,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg-dark);scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text-light);font-family:var(--font-main);line-height:1.6;overflow-x:hidden;position:relative;-webkit-font-smoothing:antialiased}
+::selection{background:var(--purple);color:#fff}
+::-webkit-scrollbar{width:9px}::-webkit-scrollbar-track{background:#070b13}::-webkit-scrollbar-thumb{background:var(--grad);border-radius:99px}
+img{display:block} a{color:inherit;text-decoration:none} button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+section{scroll-margin-top:110px}
+.ic{display:inline-flex;flex:none;align-items:center;justify-content:center;color:var(--cyan)}
+.ic svg{width:1.15em;height:1.15em}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.grad-text{background:var(--grad-accent);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:1200;box-shadow:0 0 14px rgba(0,240,255,.8)}
+#particle-canvas,#burst-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#particle-canvas{z-index:0}
+#burst-canvas{z-index:9997}
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(0,240,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,.035) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 75%)}
+.ambient-orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(80px);opacity:.3;animation:floatOrb 18s infinite}
+.ambient-orb.orb-1{width:500px;height:500px;background:radial-gradient(circle,#00e5ff 0%,transparent 70%);top:-15%;left:-10%}
+.ambient-orb.orb-2{width:400px;height:400px;background:radial-gradient(circle,#9b51e0 0%,transparent 70%);bottom:-12%;right:-8%;animation-delay:-5s}
+.ambient-orb.orb-3{width:350px;height:350px;background:radial-gradient(circle,#6c3ce0 0%,transparent 70%);top:50%;left:60%;animation-delay:-10s}
+@keyframes floatOrb{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(60px,-80px) scale(1.15)}50%{transform:translate(-30px,50px) scale(.9)}75%{transform:translate(-70px,-40px) scale(1.1)}}
+.cursor-glow{position:fixed;pointer-events:none;z-index:1;width:350px;height:350px;background:radial-gradient(circle,rgba(0,229,255,.06) 0%,rgba(155,81,224,.04) 30%,transparent 70%);border-radius:50%;transform:translate(-50%,-50%);opacity:.7}
+main,footer{position:relative;z-index:2}
+
+/* ================= HEADER (same pill) ================= */
+#main-header{display:flex;justify-content:space-between;align-items:center;padding:.4rem 2rem;max-width:96%;margin:.8rem auto 0;background:rgba(11,15,26,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:80px;border:2px solid rgba(0,240,255,.4);box-shadow:0 4px 30px rgba(0,0,0,.5),0 0 20px rgba(0,240,255,.1);transition:.3s;position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:1000;width:96%;height:76px}
+#main-header.scrolled{background:rgba(11,15,26,.95);border-color:var(--cyan);box-shadow:0 4px 40px rgba(0,240,255,.2)}
+.logo{display:flex;align-items:center;flex-shrink:0;position:relative}
+.logo .logo-mono{width:48px;height:48px;border-radius:13px;background:var(--grad-accent);display:grid;place-items:center;font-weight:900;font-size:1.05rem;color:#071018;box-shadow:0 0 22px rgba(0,240,255,.35)}
+.logo img{height:64px;width:auto;display:block;position:absolute;left:0;top:50%;transform:translateY(-50%)}
+.desktop-nav{display:flex;align-items:center;gap:1.6rem}
+.desktop-nav nav ul{display:flex;gap:1.7rem;list-style:none;align-items:center}
+.desktop-nav nav a{color:var(--text-light);text-decoration:none;font-weight:600;font-size:.93rem;letter-spacing:.3px;transition:.3s;position:relative;padding:.5rem 0;display:inline-block}
+.desktop-nav nav a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2.5px;background:var(--grad-accent);transition:width .35s;border-radius:2px;box-shadow:0 0 6px var(--cyan)}
+.desktop-nav nav a:hover::after,.desktop-nav nav a.active::after{width:100%}
+.desktop-nav nav a:hover,.desktop-nav nav a.active{color:var(--cyan);text-shadow:0 0 8px rgba(0,240,255,.6)}
+.cta-button{padding:.6rem 1.4rem;border-radius:40px;font-weight:700;border:none;font-size:.9rem;background:var(--grad-accent);color:#0b0f1a;box-shadow:0 0 12px rgba(0,240,255,.6);white-space:nowrap;transition:transform .3s,box-shadow .3s;display:inline-flex;align-items:center;gap:.45rem}
+.cta-button:hover{transform:scale(1.05) translateY(-2px);box-shadow:0 0 28px var(--cyan)}
+.mobile-menu-btn{display:none;background:rgba(0,240,255,.1);border:1px solid rgba(0,240,255,.4);border-radius:50%;width:44px;height:44px;font-size:1.35rem;color:var(--cyan);align-items:center;justify-content:center;flex-shrink:0}
+.mobile-nav{position:fixed;top:0;left:0;width:100%;height:100dvh;background:rgba(11,15,26,.98);backdrop-filter:blur(20px);z-index:1500;transform:translateX(100%);transition:transform .4s ease;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2rem;padding:2rem}
+.mobile-nav.open{transform:translateX(0)}
+.mobile-nav ul{list-style:none;text-align:center}
+.mobile-nav li{margin:1.3rem 0}
+.mobile-nav a{color:var(--text-light);font-size:1.5rem;font-weight:600;display:inline-block}
+.mobile-nav a.active{color:var(--cyan)}
+.mobile-nav a:hover{color:var(--cyan)}
+.close-menu{position:absolute;top:20px;right:25px;font-size:2.2rem;background:rgba(0,240,255,.1);border:1px solid rgba(0,240,255,.3);color:var(--cyan);width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.3s}
+.close-menu:hover{transform:rotate(90deg)}
+
+/* ================= BLOG HERO — EDITORIAL (distinct) ================= */
+.blog-hero{position:relative;padding:9.5rem 5% 3rem;overflow:hidden}
+.hero-watermark{position:absolute;top:6%;right:-2%;font-size:clamp(7rem,18vw,15rem);font-weight:900;letter-spacing:.02em;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(0,240,255,.14);pointer-events:none;z-index:0;animation:wmDrift 14s ease-in-out infinite;user-select:none}
+@keyframes wmDrift{0%,100%{transform:translate(0,0)}50%{transform:translate(-18px,12px)}}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:3.2rem;align-items:center;width:min(1280px,100%);margin:0 auto;position:relative;z-index:2}
+.hero-copy{min-width:0}
+.hero-copy .badge{display:inline-block;background:rgba(0,240,255,.1);border:1px solid var(--cyan);color:var(--cyan);padding:.5rem 1.5rem;border-radius:60px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:1.4rem;box-shadow:var(--glow)}
+.hero-copy h1{font-size:clamp(2.4rem,5vw,4rem);line-height:1.08;font-weight:800;margin-bottom:1rem}
+.hero-copy h1 .static-line{display:block;color:#fff}
+.hero-sub{font-size:clamp(1rem,1.5vw,1.18rem);max-width:560px;color:#bccdf0;margin-bottom:1.8rem}
+.blog-search{display:flex;align-items:center;gap:.7rem;background:rgba(16,24,40,.85);border:1.5px solid rgba(0,240,255,.35);border-radius:99px;padding:.55rem .7rem .55rem 1.3rem;max-width:540px;transition:.3s;backdrop-filter:blur(8px)}
+.blog-search:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,240,255,.15),0 0 26px rgba(0,240,255,.2)}
+.blog-search .ic{color:var(--cyan);font-size:1.2rem;flex:none}
+.blog-search input{flex:1;background:none;border:none;outline:none;color:#fff;font-family:inherit;font-size:1rem;min-width:0}
+.blog-search input::placeholder{color:var(--muted2)}
+.search-count{flex:none;background:var(--grad-accent);color:#0b0f1a;font-size:.72rem;font-weight:800;border-radius:99px;padding:.35rem .8rem}
+.hero-note{color:var(--muted2);font-size:.85rem;margin-top:.8rem}
+.trending-panel{background:linear-gradient(160deg,rgba(20,27,43,.92),rgba(12,18,32,.75));border:1px solid rgba(0,240,255,.25);border-radius:28px;padding:1.7rem;backdrop-filter:blur(12px);box-shadow:0 26px 60px -18px rgba(0,0,0,.65)}
+.trending-panel h3{display:flex;align-items:center;gap:.55rem;font-size:1.02rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.2rem}
+.trending-panel h3 .ic{color:#3dffa2}
+.trend-item{display:flex;gap:1rem;align-items:flex-start;padding:.95rem .4rem;border-top:1px solid rgba(255,255,255,.07);transition:.25s;border-radius:14px}
+.trend-item:first-of-type{border-top:none}
+.trend-item:hover{background:rgba(0,240,255,.05);transform:translateX(4px)}
+.trend-num{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:1rem;background:var(--grad-accent);color:#0b0f1a}
+.trend-item:nth-child(3) .trend-num{background:linear-gradient(135deg,#00f0ff,#5b6cff)}
+.trend-item:nth-child(4) .trend-num{background:linear-gradient(135deg,#5b6cff,#b829e6)}
+.trend-item b{display:block;font-size:.98rem;line-height:1.4;margin-bottom:.2rem}
+.trend-item b a:hover{color:var(--cyan)}
+.trend-item span{font-size:.78rem;color:var(--muted2)}
+
+/* ================= FILTER BAR ================= */
+.blog-section{padding:2rem 5% 3.5rem;max-width:1420px;margin:0 auto;width:100%}
+.filter-bar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:.6rem}
+.filter-btn{background:rgba(255,255,255,.04);border:1.5px solid var(--line2);color:var(--text-light);border-radius:99px;padding:.6rem 1.35rem;font-size:.92rem;font-weight:700;transition:.3s;display:inline-flex;align-items:center;gap:.5rem}
+.filter-btn .cnt{background:rgba(0,240,255,.14);color:var(--cyan);font-size:.72rem;font-weight:800;border-radius:99px;padding:.12rem .55rem}
+.filter-btn:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.filter-btn.active{background:var(--grad-accent);color:#0b0f1a;border-color:transparent;box-shadow:0 0 22px rgba(0,240,255,.4)}
+.filter-btn.active .cnt{background:rgba(11,15,26,.25);color:#0b0f1a}
+.filter-note{color:var(--muted2);font-size:.88rem;margin-bottom:1.8rem}
+.filter-note b{color:var(--cyan)}
+
+/* ================= POST CARDS ================= */
+.posts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem}
+.blog-post{background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.015));backdrop-filter:blur(10px);border:1px solid rgba(42,52,64,.65);border-radius:26px;overflow:hidden;transition:border-color .35s,box-shadow .35s;display:flex;flex-direction:column;height:100%;cursor:pointer;transform-style:preserve-3d;will-change:transform;position:relative}
+.blog-post:hover{border-color:var(--cyan);box-shadow:0 22px 48px -14px rgba(0,240,255,.35)}
+.blog-post.hide{display:none}
+.blog-post.pop{animation:cardPop .5s var(--ease)}
+@keyframes cardPop{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.post-image{position:relative;width:100%;height:195px;overflow:hidden;flex-shrink:0;background:radial-gradient(circle at 30% 30%,rgba(0,240,255,.22),transparent 60%),radial-gradient(circle at 75% 75%,rgba(184,41,230,.28),transparent 60%),#1c2538;display:grid;place-items:center}
+.post-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.blog-post:hover .post-image img{transform:scale(1.07)}
+.img-fallback{font-size:3.2rem;filter:drop-shadow(0 0 10px rgba(0,240,255,.5))}
+.post-cat{position:absolute;top:12px;left:12px;z-index:2;background:rgba(9,16,30,.88);border:1px solid rgba(0,240,255,.5);color:var(--cyan);font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:.32rem .8rem;border-radius:99px;backdrop-filter:blur(6px)}
+.post-content{padding:1.35rem 1.4rem 1.25rem;display:flex;flex-direction:column;flex:1}
+.blog-post h2{font-size:1.18rem;font-weight:700;line-height:1.38;margin-bottom:.55rem}
+.blog-post h2 a{color:var(--text-light);transition:.25s}
+.blog-post h2 a:hover{color:var(--cyan);text-shadow:0 0 18px rgba(0,240,255,.35)}
+.post-excerpt{color:var(--muted);font-size:.88rem;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:1;margin-bottom:.9rem}
+.post-footer{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:.75rem;border-top:1px solid rgba(255,255,255,.06);flex-wrap:wrap;gap:.4rem}
+.read-more{color:var(--cyan);font-weight:700;font-size:.85rem;display:inline-flex;align-items:center;gap:.35rem;transition:.3s}
+.read-more:hover{gap:.7rem;color:#fff;text-shadow:0 0 18px rgba(0,240,255,.5)}
+.post-date{color:var(--muted2);font-size:.78rem}
+/* featured post */
+.blog-post.featured{grid-column:1/-1;display:grid;grid-template-columns:1.12fr 1fr;min-height:300px}
+.blog-post.featured .post-image{height:100%;min-height:280px}
+.blog-post.featured .post-content{padding:2.2rem 2.2rem 1.9rem;justify-content:center}
+.blog-post.featured h2{font-size:clamp(1.5rem,2.6vw,2rem)}
+.blog-post.featured .post-excerpt{font-size:1rem;-webkit-line-clamp:4}
+.feat-badge{display:inline-flex;align-items:center;gap:.4rem;background:var(--grad-accent);color:#0b0f1a;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:.35rem .85rem;border-radius:99px;margin-bottom:1rem;align-self:flex-start}
+.empty-state{display:none;text-align:center;padding:3rem 1.5rem;background:rgba(20,27,43,.5);border:1.5px dashed rgba(0,240,255,.35);border-radius:28px;color:var(--muted);font-size:1.02rem}
+.empty-state.show{display:block}
+.empty-state b{display:block;font-size:1.3rem;color:var(--text-light);margin-bottom:.4rem}
+
+/* CTA strip */
+.cta-strip{max-width:1100px;margin:3.5rem auto 0;text-align:center;background:linear-gradient(150deg,rgba(0,240,255,.1),rgba(184,41,230,.08) 60%,rgba(20,27,43,.6));border:1.5px solid rgba(0,240,255,.35);border-radius:36px;padding:2.8rem 2rem;position:relative;overflow:hidden}
+.cta-strip h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:.6rem}
+.cta-strip p{color:var(--muted);max-width:620px;margin:0 auto 1.6rem}
+.cta-row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn{padding:.8rem 2rem;border-radius:40px;font-weight:700;font-size:1rem;display:inline-flex;align-items:center;gap:.5rem;border:none;transition:.3s var(--ease)}
+.btn-primary{background:var(--grad-accent);color:#0b0f1a;box-shadow:0 0 18px rgba(0,240,255,.45)}
+.btn-primary:hover{transform:scale(1.05);box-shadow:0 0 34px var(--cyan)}
+.btn-wa{background:#25D366;color:#fff;box-shadow:0 0 18px rgba(37,211,102,.45)}
+.btn-wa:hover{transform:scale(1.05);box-shadow:0 0 34px rgba(37,211,102,.8)}
+
+/* footer */
+footer{background:#0a0e17;padding:3.5rem 5% 1.2rem;border-top:1px solid #1f2a40;width:100%}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:3rem;max-width:1300px;margin:0 auto}
+.footer-col h4{margin-bottom:1rem;font-size:1.05rem}
+.footer-col p{color:var(--muted);font-size:.9rem;line-height:1.6;max-width:36ch}
+.footer-col ul{list-style:none}
+.footer-col li{margin:.5rem 0;color:var(--muted);font-size:.9rem;display:flex;gap:.55rem;align-items:flex-start}
+.footer-col li .ic{color:var(--cyan);margin-top:.2rem}
+.footer-col li a{color:var(--muted);transition:.2s}
+.footer-col li a:hover{color:var(--cyan);padding-left:4px}
+.copyright{text-align:center;color:var(--muted2);margin-top:3rem;padding-top:2rem;border-top:1px solid #1f2a40;font-size:.9rem}
+
+/* ================= YS BOT + WHATSAPP (same as other pages) ================= */
+.floating-buttons-container{position:fixed;bottom:28px;right:28px;z-index:1400;display:flex;align-items:center;background:rgba(11,15,26,.7);backdrop-filter:blur(16px);padding:8px 10px;border-radius:60px;border:1px solid rgba(0,240,255,.25);box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.whatsapp-float-btn{width:56px;height:56px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(37,211,102,.5);transition:.3s;animation:pulseWa 2s infinite;color:#fff}
+.whatsapp-float-btn:hover{transform:scale(1.1) rotate(5deg);animation:none}
+.whatsapp-float-btn svg{width:28px;height:28px}
+@keyframes pulseWa{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 15px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.ys-mascot{position:fixed;right:130px;bottom:14px;z-index:1300;display:flex;flex-direction:column;align-items:flex-end;gap:.35rem;pointer-events:none}
+.mascot-body{pointer-events:auto;background:none;border:none;padding:0;cursor:pointer;width:94px;line-height:0;filter:drop-shadow(0 14px 26px rgba(0,0,0,.55)) drop-shadow(0 0 16px rgba(0,240,255,.28));animation:mascotBob 2.2s ease-in-out infinite}
+@keyframes mascotBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.mascot-body svg{width:100%;height:auto;display:block}
+.bot-eye{transform-box:fill-box;transform-origin:center;animation:botBlink 4.6s infinite}
+@keyframes botBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+.antenna-orb{transform-box:fill-box;transform-origin:center;animation:orbPulse 1.8s ease-in-out infinite}
+@keyframes orbPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.3);opacity:.65}}
+.scarf-tail{transform-box:fill-box;transform-origin:0% 20%;animation:scarfWave 1.9s ease-in-out infinite}
+@keyframes scarfWave{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(7deg)}}
+.mascot-bubble{pointer-events:auto;background:rgba(9,16,30,.92);border:1px solid rgba(0,240,255,.45);color:var(--text-light);font-size:.8rem;font-weight:700;padding:.55rem .95rem;border-radius:16px 16px 4px 16px;text-decoration:none;box-shadow:0 12px 30px rgba(0,0,0,.5);max-width:200px;transition:opacity .3s,transform .3s;backdrop-filter:blur(8px)}
+.mascot-bubble.swap{opacity:0;transform:translateY(5px)}
+.mascot-bubble:hover{border-color:var(--purple)}
+
+/* AI chat window */
+.ai-chat-window{position:fixed;bottom:152px;right:28px;width:400px;max-width:calc(100vw - 40px);height:580px;max-height:calc(100dvh - 185px);background:#141b2b;border-radius:28px;border:1px solid rgba(0,240,255,.5);box-shadow:0 20px 40px rgba(0,0,0,.6);display:flex;flex-direction:column;overflow:hidden;z-index:1450;transition:.25s var(--ease);transform:scale(.6) translateY(30px);opacity:0;visibility:hidden;transform-origin:bottom right}
+.ai-chat-window.open{transform:scale(1) translateY(0);opacity:1;visibility:visible}
+.ai-chat-header{padding:16px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #00f0ff;flex-shrink:0}
+.ai-chat-header h3{font-size:1.1rem;display:flex;gap:.5rem;align-items:center}
+.ai-chat-header .ic-close{cursor:pointer;color:var(--muted);font-size:1.3rem;display:inline-flex}
+.ai-chat-header .ic-close:hover{color:#fff}
+.ai-chat-messages{flex:1;padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.message{max-width:85%;padding:10px 14px;border-radius:20px;font-size:.9rem;word-wrap:break-word;animation:fadeSlideUp .25s ease}
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(10px)}}
+.user-msg{background:#00f0ff;color:#0b0f1a;align-self:flex-end;border-bottom-right-radius:6px}
+.ai-msg{background:#2a3440;color:var(--text-light);align-self:flex-start;border-bottom-left-radius:6px}
+.typing{background:#2a3440;padding:12px 16px;border-radius:20px;display:flex;gap:4px;align-self:flex-start}
+.typing span{width:8px;height:8px;border-radius:50%;background:var(--cyan);animation:typingBounce 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes typingBounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.quick-replies{display:flex;flex-wrap:wrap;gap:10px;padding:12px;border-top:1px solid #2a3440;background:#0f172a;flex-shrink:0;justify-content:center}
+.qr-btn{background:rgba(0,240,255,.1);border:1px solid #00f0ff;border-radius:40px;padding:8px 16px;color:#00f0ff;font-size:.8rem;transition:.2s;white-space:nowrap}
+.qr-btn:hover{background:#00f0ff;color:#0b0f1a}
+.ai-chat-input{display:flex;padding:12px;border-top:1px solid #2a3440;background:#0f172a;flex-shrink:0;gap:8px}
+.ai-chat-input input{flex:1;background:#1c2538;border:1px solid #334155;border-radius:30px;padding:12px 18px;color:#fff;font-size:.9rem;outline:none;min-width:0;font-family:inherit}
+.ai-chat-input input:focus{border-color:#00f0ff}
+.ai-chat-input button{background:#00f0ff;border:none;border-radius:50%;width:44px;height:44px;flex-shrink:0;color:#0b0f1a;display:flex;align-items:center;justify-content:center}
+.ai-chat-input button:hover{background:#b829e6;color:#fff}
+.ai-chat-input button svg{width:18px;height:18px}
+.forward-options{display:flex;justify-content:center;padding:10px;font-size:.75rem;background:#0f172a;border-top:1px solid #2a3440;flex-shrink:0;gap:1.5rem;flex-wrap:wrap}
+.forward-options a{color:var(--muted);display:inline-flex;align-items:center;gap:.4rem}
+.forward-options a:hover{color:var(--cyan)}
+.forward-options svg{width:14px;height:14px}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:1100px){.desktop-nav nav ul{gap:1.1rem}.desktop-nav nav a{font-size:.85rem}}
+@media(max-width:992px){.posts-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:2.4rem}
+  .blog-post.featured{grid-template-columns:1fr}
+  .blog-post.featured .post-image{min-height:220px;height:240px}
+}
+@media(max-width:860px){
+  .desktop-nav{display:none}
+  .mobile-menu-btn{display:flex}
+  #main-header{height:68px;padding:.3rem 1.2rem}
+  .logo img{height:52px}
+  .cursor-glow{display:none}
+}
+@media(max-width:600px){
+  .blog-hero{padding-top:7.5rem}
+  .posts-grid{grid-template-columns:1fr}
+  .floating-buttons-container{bottom:16px;right:16px;padding:6px 8px}
+  .whatsapp-float-btn{width:46px;height:46px}
+  .ai-chat-window{right:12px;bottom:128px}
+  .mascot-body{width:70px}
+  .mascot-bubble{font-size:.72rem;max-width:160px}
+  .ys-mascot{right:96px;bottom:10px}
+  .blog-post.featured .post-content{padding:1.6rem 1.3rem;line-height:1.4}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+  .mascot-body,.bot-eye,.antenna-orb,.scarf-tail,.hero-watermark{animation:none!important}
+}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<div id="progress"></div>
+
+<!-- BACKGROUND -->
+<div class="ambient-orb orb-1"></div><div class="ambient-orb orb-2"></div><div class="ambient-orb orb-3"></div>
+<div class="bg-grid"></div>
+<canvas id="particle-canvas" aria-hidden="true"></canvas>
+<canvas id="burst-canvas" aria-hidden="true"></canvas>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- HEADER -->
+<header id="main-header">
+  <a class="logo" href="index.html" aria-label="YS Digital Services - Home">
+    <span class="logo-mono" id="headerMono">YS</span>
+    <img src="logo.png" alt="YS Digital Services Logo" onload="document.getElementById('headerMono').style.display='none'" onerror="this.remove()">
+  </a>
+  <div class="desktop-nav">
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contactus.html">Contact</a></li>
+        <li><a class="active" href="blog.html">Blogs</a></li>
+        <li><a href="inquiry.html">Inquiry Form</a></li>
+        <li><a href="privacy policy.html">Privacy Policy</a></li>
+      </ul>
+    </nav>
+    <a class="cta-button" href="inquiry.html">🚀 Get Free Quote</a>
+  </div>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu"><span class="ic" data-icon="menu"></span></button>
+</header>
+<div class="mobile-nav" id="mobileNav">
+  <button class="close-menu" id="closeMenuBtn" aria-label="Close menu">&times;</button>
+  <ul>
+    <li><a href="index.html" onclick="closeMobileMenu()">Home</a></li>
+    <li><a href="services.html" onclick="closeMobileMenu()">Services</a></li>
+    <li><a href="contactus.html" onclick="closeMobileMenu()">Contact</a></li>
+    <li><a class="active" href="blog.html" onclick="closeMobileMenu()">Blog</a></li>
+    <li><a href="inquiry.html" onclick="closeMobileMenu()">Inquiry Form</a></li>
+    <li><a href="privacy policy.html" onclick="closeMobileMenu()">Privacy Policy</a></li>
+  </ul>
+  <a class="cta-button" href="inquiry.html" onclick="closeMobileMenu()">🚀 Get Free Quote</a>
+</div>
+
+<main>
+<!-- BLOG HERO -->
+<section class="blog-hero" id="top">
+  <div class="hero-watermark" aria-hidden="true">BLOG</div>
+  <div class="hero-grid">
+    <div class="hero-copy reveal in">
+      <span class="badge">✦ Insights • Tips • Growth</span>
+      <h1><span class="static-line">YS Digital Blog</span><span class="grad-text">Grow Smarter, Every Week</span></h1>
+      <p class="hero-sub">Latest insights on digital marketing, social media, video editing, web design, and more — practical guides jo asal mein kaam karte hain.</p>
+      <div class="blog-search">
+        <span class="ic" data-icon="search"></span>
+        <input type="search" id="blogSearch" placeholder="Search articles… e.g. SEO, AI, website" aria-label="Search blog articles">
+        <span class="search-count" id="searchCount">13 posts</span>
+      </div>
+      <p class="hero-note">Search karo ya neeche category filter use karo — article par kahin bhi click karo, poora article khulega.</p>
+    </div>
+    <div class="trending-panel reveal">
+      <h3><span class="ic" data-icon="chart"></span> Trending Now</h3>
+      <div class="trend-item"><span class="trend-num">1</span><div><b><a href="blog/how-to-rank-in-gemini-claude-chatgpt-google-ai-overviews.html">How to Rank in Gemini, Claude, ChatGPT &amp; Google AI Overviews (2026)</a></b><span>📅 July 4, 2026 • AI</span></div></div>
+      <div class="trend-item"><span class="trend-num">2</span><div><b><a href="blog/how-to-rank-your-google-business-profile-gmb.html">How to Rank Your Google Business Profile (GMB) in Australia</a></b><span>📅 July 4, 2026 • SEO</span></div></div>
+      <div class="trend-item"><span class="trend-num">3</span><div><b><a href="blog/organic-seo-vs-paid-ads.html">Organic SEO vs. Paid Ads: Which One Is Right for Your Business?</a></b><span>📅 July 4, 2026 • SEO</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- POSTS -->
+<section class="blog-section" id="posts">
+  <div class="filter-bar" role="tablist" aria-label="Filter articles by category">
+    <button type="button" class="filter-btn active" data-filter="all">All Articles <span class="cnt">13</span></button>
+    <button type="button" class="filter-btn" data-filter="seo">🔍 SEO <span class="cnt">6</span></button>
+    <button type="button" class="filter-btn" data-filter="ai">🤖 AI <span class="cnt">2</span></button>
+    <button type="button" class="filter-btn" data-filter="web">🌐 Web Design <span class="cnt">3</span></button>
+    <button type="button" class="filter-btn" data-filter="marketing">💰 Marketing <span class="cnt">2</span></button>
+  </div>
+  <p class="filter-note" id="filterNote">Showing <b>13</b> of 13 articles</p>
+  <div class="posts-grid" id="postsGrid">
+          <article class="blog-post featured tilt-card reveal" data-cat="seo" data-url="blog/business-isn't-ranking-on-google.html">
+            <div class="post-image"><span class="img-fallback">🔍</span><img src="Blog-2pic.jpg" alt="Why Your Business Isn't Ranking on Google (And How to Fix It)" loading="lazy" onerror="this.remove()"><span class="post-cat">SEO</span></div>
+            <div class="post-content">
+              <h2><a href="blog/business-isn't-ranking-on-google.html">Why Your Business Isn't Ranking on Google (And How to Fix It)</a></h2>
+              <p class="post-excerpt">Discover why your business isn't ranking on Google and learn actionable strategies to fix it — from technical SEO to content that converts.</p>
+              <div class="post-footer">
+                <a href="blog/business-isn't-ranking-on-google.html" class="read-more">Read More <span aria-hidden="true">→</span></a>
+                <span class="post-date">📅 June 14, 2026</span>
+              </div>
+            </div>
+          </article>
+          <article class="blog-post tilt-card reveal" data-cat="seo" data-url="blog/ultimate-guide-to-local-seo.html">
+            <div class="post-image"><span class="img-fallback">📍</span><img src="Blog-4pic.jpg" alt="The Ultimate Guide to Local SEO: How to Dominate Your Local Market" loading="lazy" onerror="this.remove()"><span class="post-cat">SEO</span></div>
+            <div class="post-content">
+              <h2><a href="blog/ultimate-guide-to-local-seo.html">The Ultimate Guide to Local SEO: How to Dominate Your Local Market</a></h2>
+              <p class="post-excerpt">Master local SEO with this complete guide — from Google Business Profile optimization to local citations and customer reviews.</p>
+              <div class="post-footer">
+                <a href="blog/ultimate-guide-to-local-seo.html" class="read-more">Read More <span aria-hidden="true">→</span></a>
+                <span class="post-date">📅 June 16, 2026</span>
+              </div>
+            </div>
+          </article>
+          <article class="blog-post tilt-card reveal" data-cat="ai" data-url="blog/ai-content-bad-for-seo.html">
+            <div class="post-image"><span class="img-fallback">🤖</span><img src="Blog-5pic.jpg" alt="Is AI Content Bad for SEO? What Small Businesses Need to Know" loading="lazy" onerror="this.remove()"><span class="post-cat">AI</span></div>
+            <div class="post-content">
+              <h2><a href="blog/ai-content-bad-for-seo.html">Is AI Content Bad for SEO? What Small Businesses Need to Know</a></h2>
+              <p class="post-excerpt">Is AI content bad for SEO? Find out how small businesses can safely use AI tools to boost rankings, avoid Google penalties, and maintain a human touch.</p>
+              <div class="post-footer">
+                <a href="blog/ai-content-bad-for-seo.html" class="read-more">Read More <span aria-hidden="true">→</span></a>
+                <span class="post-date">📅 June 22, 2026</span>
+              </div>
+            </div>
+          </article>
+          <article class="blog-post tilt-card reveal" data-cat="seo" data-url="blog/how-long-does-seo-actually-take-to-see-results.html">
+            <div class="post-image"><span class="img-fallback">⏳</span><img src="Blog-6pic.jpg" alt="How Long Does SEO Actually Take to See Results?" loading="lazy" onerror="this.remove()"><span class="post-cat">SEO</span></div>
+            <div class="post-content">
+              <h2><a href="blog/how-long-does-seo-actually-take-to-see-results.html">How Long Does SEO Actually Take to See Results?</a></h2>
+              <p class="post-excerpt">You start SEO. You wait. Nothing happens. You wait more. Still nothing. Sound familiar? Here's the honest answer about SEO timelines.</p>
+              <div class="post-footer">
+                <a href="blog/how-long-does-seo-actually-take-to-see-results.html" class="read-more">Read More <span aria-hidden="true">→</span></a>
+                <span class="post-date">📅 June 28, 2026</span>
+              </div>
+            </div>
+          </article>
+          <article class="blog-post tilt-card reveal" data-cat="web" data-url="blog/best-salesperson.html">
+            <div class="post-image"><span class="img-fallback">⚡</span><img src="Blog-7pic.jpg" alt="Why a Fast Website Is Your Best Salesperson (And How to Speed Yours Up)" loading="lazy" onerror="this.remove()"><span class="post-cat">Web Design</span></div>
+            <div class="post-content">
+              <h2><a href="blog/best-salesperson.html">Why a Fast Website Is Your Best Salesperson (And How to Speed Yours Up)</a></h2>
+              <p class="post-excerpt">A fast website is your hardest-working, most consistent, and most scalable salesperson. Learn how to speed yours up and convert more visitors.</p>
+              <div class="post-footer">
+                <a href="blog/best-salesperson.html" class="read-more">Read More <span aria-hidden="true">→</span></a>
+                <span class="post-date">📅 June 28, 2026</span>
+              </div>
+            </div>
+          </article>
+          <article class="blog-post tilt-card reveal" data-cat="web" data-url="blog/psychology-of-web-design.html">
+            <div class="post-image"><span class="img-fallback">🎨</span><img src="Blog-8pic.jpg" alt="The Psychology of Web Design: How Colors and Layouts Drive Sales" loading="lazy" onerror="this.remove()"><span class="post-cat">Web Design</span></div>
+            <div class="post-content">
+              <h2><a href="blog/psychology-of-web-design.html">The Psychology of Web Design: How Colors and Layouts Drive Sales</a></h2>
+              <p class="post-excerpt">Discover how color psychology and smart web layouts influence buyer decisions, build trust, and drive more sales — explained simply and practically.</p>
+              <div class="post-footer">
+                <a href="blog/psychology-of-web-design.html" class="read-more">Read More <span aria-hidden="true">→</span></a>
+                <span class="post-date">📅 March 28, 2026</span>
+              </div>
+            </div>
+          </article>
+          <article class="blog-post tilt-card reveal" data-cat="web" data-url="blog/website-checklist.html">
+            <div class="post-image"><span class="img-fallback">✅</span><img src="Blog-9pic.jpg" alt="Website Checklist: Is Your Site Actually Ready to Handle New Leads?" loading="lazy" onerror="this.remove()"><span class="post-cat">Web Design</span></div>
+            <div class="post-content">
+              <h2><a href="blog/website-checklist.html">Website Checklist: Is Your Site Actually Ready to Handle New Leads?</a></h2>
+              <p class="post-excerpt">Is your website losing customers? Use this 10-step checklist to optimize your site speed, fix your messaging, and turn casual visitors into valuable leads.</p>
+              <div class="post-footer">
+                <a href="blog/website-checklist.html" class="read-more">Read More <span aria-hidden="true">→</span></a>
+                <span class="post-date">📅 June 29, 2026</span>
+              </div>
+            </div>
+          </article>
+          <article class="blog-post tilt-card reveal" data-cat="marketing" data-url="blog/digital-marketing-budget-that-generates-actual-roi.html">
+            <div class="post-image"><span class="img-fallback">💰</span><img src="Blog-10pic.jpg" alt="How to Build a Digital Marketing Budget That Generates Actual ROI" loading="lazy" onerror="this.remove()"><span class="post-cat">Marketing</span></div>
+            <div class="post-content">
+              <h2><a href="blog/digital-marketing-budget-that-generates-actual-roi.html">How to Build a Digital Marketing Budget That Generates Actual ROI</a></h2>
+              <p class="post-excerpt">Most businesses spend money on digital marketing — but very few actually track whether that money comes back. Here's how to build a budget that generates real ROI.</p>
+              <div class="post-footer">
+                <a href="blog/digital-marketing-budget-that-generates-actual-roi.html" class="read-more">Read More <span aria-hidden="true">→</span></a>
+                <span class="post-date">📅 June 29, 2026</span>
+              </div>
+            </div>
+          </article>
+          <article class="blog-post tilt-card reveal" data-cat="seo" data-url="blog/organic-seo-vs-paid-ads.html">
+            <div class="post-image"><span class="img-fallback">⚖️</span><img src="Blog-11pic.jpg" alt="Organic SEO vs. Paid Ads: Which One Is Right for Your Business?" loading="lazy" onerror="this.remove()"><span class="post-cat">SEO</span></div>
+            <div class="post-content">
+              <h2><a href="blog/organic-seo-vs-paid-ads.html">Organic SEO vs. Paid Ads: Which One Is Right for Your Business?</a></h2>
+              <p class="post-excerpt">Every business owner trying to grow online asks the same question — Should I invest in SEO or just run paid ads? Here's what you need to know.</p>
+              <div class="post-footer">
+                <a href="blog/organic-seo-vs-paid-ads.html" class="read-more">Read More <span aria-hidden="true">→</span></a>
+                <span class="post-date">📅 July 4, 2026</span>
+              </div>
+            </div>
+          </article>
+          <article class="blog-post tilt-card reveal" data-cat="marketing" data-url="blog/marketing-funnels.html">
+            <div class="post-image"><span class="img-fallback">🎯</span><img src="Blog-12pic.jpg" alt="How Marketing Funnels Turn SEO Traffic Into Leads, Sales, and Growth" loading="lazy" onerror="this.remove()"><span class="post-cat">Marketing</span></div>
+            <div class="post-content">
+              <h2><a href="blog/marketing-funnels.html">How Marketing Funnels Turn SEO Traffic Into Leads, Sales, and Growth</a></h2>
+              <p class="post-excerpt">Getting traffic to your website feels great. But here's the truth — traffic alone means nothing if visitors leave without doing anything.</p>
+              <div class="post-footer">
+                <a href="blog/marketing-funnels.html" class="read-more">Read More <span aria-hidden="true">→</span></a>
+                <span class="post-date">📅 July 4, 2026</span>
+              </div>
+            </div>
+          </article>
+          <article class="blog-post tilt-card reveal" data-cat="seo" data-url="blog/seo-kpis.html">
+            <div class="post-image"><span class="img-fallback">📊</span><img src="Blog-13pic.jpg" alt="Top SEO KPIs Every Marketer Should Track to Boost Rankings and Traffic" loading="lazy" onerror="this.remove()"><span class="post-cat">SEO</span></div>
+            <div class="post-content">
+              <h2><a href="blog/seo-kpis.html">Top SEO KPIs Every Marketer Should Track to Boost Rankings and Traffic</a></h2>
+              <p class="post-excerpt">In this guide, you will learn what SEO KPIs are, why they matter, and which ones you should be watching closely right now.</p>
+              <div class="post-footer">
+                <a href="blog/seo-kpis.html" class="read-more">Read More <span aria-hidden="true">→</span></a>
+                <span class="post-date">📅 July 4, 2026</span>
+              </div>
+            </div>
+          </article>
+          <article class="blog-post tilt-card reveal" data-cat="ai" data-url="blog/how-to-rank-in-gemini-claude-chatgpt-google-ai-overviews.html">
+            <div class="post-image"><span class="img-fallback">✨</span><img src="Blog-14pic.jpg" alt="How to Rank in Gemini, Claude, ChatGPT &amp; Google AI Overviews (2026)" loading="lazy" onerror="this.remove()"><span class="post-cat">AI</span></div>
+            <div class="post-content">
+              <h2><a href="blog/how-to-rank-in-gemini-claude-chatgpt-google-ai-overviews.html">How to Rank in Gemini, Claude, ChatGPT &amp; Google AI Overviews (2026)</a></h2>
+              <p class="post-excerpt">Think about how you searched for something last week. Chances are, you didn't scroll through ten blue links. You asked a question, and an AI answered it.</p>
+              <div class="post-footer">
+                <a href="blog/how-to-rank-in-gemini-claude-chatgpt-google-ai-overviews.html" class="read-more">Read More <span aria-hidden="true">→</span></a>
+                <span class="post-date">📅 July 4, 2026</span>
+              </div>
+            </div>
+          </article>
+          <article class="blog-post tilt-card reveal" data-cat="seo" data-url="blog/how-to-rank-your-google-business-profile-gmb.html">
+            <div class="post-image"><span class="img-fallback">🗺️</span><img src="Blog-15pic.jpg" alt="How to Rank Your Google Business Profile (GMB) in Australia: A Complete Local SEO Guide" loading="lazy" onerror="this.remove()"><span class="post-cat">SEO</span></div>
+            <div class="post-content">
+              <h2><a href="blog/how-to-rank-your-google-business-profile-gmb.html">How to Rank Your Google Business Profile (GMB) in Australia: A Complete Local SEO Guide</a></h2>
+              <p class="post-excerpt">If you run a business in Melbourne, you already know how much locals rely on Google to find nearby shops, cafes, clinics, and tradies.</p>
+              <div class="post-footer">
+                <a href="blog/how-to-rank-your-google-business-profile-gmb.html" class="read-more">Read More <span aria-hidden="true">→</span></a>
+                <span class="post-date">📅 July 4, 2026</span>
+              </div>
+            </div>
+          </article>
+  </div>
+  <div class="empty-state" id="emptyState"><b>No articles found</b>Try another keyword ya category — ya poochho YS Bot se, wo topic bata dega.</div>
+
+  <div class="cta-strip reveal">
+    <h2>Want a <span class="grad-text">Free Growth Plan</span> for Your Business?</h2>
+    <p>Blog parhne se aage badho — free consultation book karo, hum 24 hours mein reply karenge with a transparent quote. No hidden fees.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="inquiry.html">🚀 Get Free Quote</a>
+      <a class="btn btn-wa" href="https://wa.me/61469060862" target="_blank" rel="noopener"><span class="ic" data-icon="whatsapp"></span> Chat on WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col"><h4>YS Digital Services</h4><p>We handle everything so you can focus on your business. Affordable, creative, and performance-focused digital marketing.</p></div>
+    <div class="footer-col"><h4>Our Services</h4><ul><li>Social Media Marketing</li><li>Video Editing</li><li>Graphic Design</li><li>Website Development</li></ul></div>
+    <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="#top">Who We Are</a></li><li><a href="services.html">Pricing</a></li><li><a href="blog.html">Blog</a></li><li><a href="inquiry.html">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Contact Us</h4><ul>
+      <li><span class="ic" data-icon="mail"></span> info@ysdigitalservices.com</li>
+      <li><span class="ic" data-icon="phone"></span> +61 469 060 862</li>
+      <li><span class="ic" data-icon="instagram"></span> @ysdigitalservices</li>
+      <li><span class="ic" data-icon="globe"></span> ysdigitalservices.com</li>
+    </ul></div>
+  </div>
+  <div class="copyright">&copy; 2026 YS Digital Services. All rights reserved.</div>
+</footer>
+
+<!-- YS BOT MASCOT (fixed beside WhatsApp — click opens chat) -->
+<div class="ys-mascot" id="ysMascot">
+  <a class="mascot-bubble" id="mascotBubble" href="#aiChatWindow"><span id="mascotBubbleText">👋 Hi! I'm YS Bot</span></a>
+  <div class="mascot-runner" id="mascotRunner">
+    <button class="mascot-body" id="aiChatBtn" aria-label="Chat with YS Bot" title="Chat with YS Bot">
+      <svg viewBox="0 0 120 132" aria-hidden="true">
+        <defs>
+          <linearGradient id="ysBotGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#00e5ff"/><stop offset="55%" stop-color="#6a4bff"/><stop offset="100%" stop-color="#b829e6"/>
+          </linearGradient>
+          <linearGradient id="ysScarfGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#b829e6"/><stop offset="100%" stop-color="#00cfff"/>
+          </linearGradient>
+        </defs>
+        <line x1="60" y1="10" x2="60" y2="24" stroke="#00e5ff" stroke-width="4" stroke-linecap="round"/>
+        <circle class="antenna-orb" cx="60" cy="8" r="5.5" fill="#00f5ff"/>
+        <rect x="9" y="46" width="9" height="24" rx="4.5" fill="#8b3fd9"/>
+        <rect x="102" y="46" width="9" height="24" rx="4.5" fill="#8b3fd9"/>
+        <rect x="17" y="22" width="86" height="64" rx="21" fill="url(#ysBotGrad)"/>
+        <rect x="27" y="33" width="66" height="42" rx="14" fill="#07101f"/>
+        <circle class="bot-eye" cx="47" cy="52" r="5" fill="#00f5ff"/>
+        <circle class="bot-eye" cx="73" cy="52" r="5" fill="#00f5ff"/>
+        <path d="M52 63 Q60 70 68 63" fill="none" stroke="#00f5ff" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="36" cy="62" r="3.4" fill="#e879f9" opacity=".75"/>
+        <circle cx="84" cy="62" r="3.4" fill="#e879f9" opacity=".75"/>
+        <text x="60" y="95" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff" font-family="Arial,sans-serif" letter-spacing="1">YS</text>
+        <path d="M36 84 Q60 95 84 84 L81 97 Q60 105 39 97 Z" fill="url(#ysScarfGrad)"/>
+        <path class="scarf-tail" d="M82 88 Q106 94 102 112 Q93 105 83 102 Z" fill="#00cfff"/>
+        <rect x="43" y="100" width="34" height="16" rx="8" fill="#101a30" stroke="rgba(0,240,255,.5)" stroke-width="1.5"/>
+        <circle cx="60" cy="108" r="3" fill="#00f5ff"/>
+        <g class="bot-leg leg-l"><rect x="48" y="114" width="7" height="11" rx="3.5" fill="#2b3f66"/><ellipse cx="51" cy="127" rx="6" ry="3" fill="#00e5ff"/></g>
+        <g class="bot-leg leg-r"><rect x="65" y="114" width="7" height="11" rx="3.5" fill="#2b3f66"/><ellipse cx="68" cy="127" rx="6" ry="3" fill="#b829e6"/></g>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- WHATSAPP FLOAT -->
+<div class="floating-buttons-container">
+  <a href="https://wa.me/61469060862" target="_blank" rel="noopener" class="whatsapp-float-btn" aria-label="Chat on WhatsApp"><span class="ic" data-icon="whatsapp"></span></a>
+</div>
+
+<!-- AI CHAT WINDOW -->
+<div class="ai-chat-window" id="aiChatWindow" role="dialog" aria-label="YS AI Assistant">
+  <div class="ai-chat-header">
+    <h3><span class="ic" data-icon="robot"></span> YS AI Assistant</h3>
+    <span class="ic-close" id="closeChat" aria-label="Close chat"><span class="ic" data-icon="x"></span></span>
+  </div>
+  <div class="ai-chat-messages" id="chatMessages">
+    <div class="message ai-msg">👋 Hello! I'm YS Digital's AI assistant.<br>How can I help you today?</div>
+    <div class="message ai-msg">↪ Social Media plans<br>↪ Website development<br>↪ Google / Meta Ads<br>↪ SEO packages<br>↪ Video production</div>
+  </div>
+  <div class="quick-replies" id="quickReplies">
+    <button class="qr-btn" data-msg="Social Media plans">📱 Social Media</button>
+    <button class="qr-btn" data-msg="Website development">🌐 Web Dev</button>
+    <button class="qr-btn" data-msg="Google / Meta Ads">💰 Paid Ads</button>
+    <button class="qr-btn" data-msg="SEO packages">🔍 SEO</button>
+    <button class="qr-btn" data-msg="Video production">🎬 Bundles</button>
+  </div>
+  <div class="ai-chat-input">
+    <input type="text" id="userInput" placeholder="Ask me anything...">
+    <button id="sendMsg" aria-label="Send message"><span class="ic" data-icon="send"></span></button>
+  </div>
+  <div class="forward-options">
+    <a href="https://wa.me/61469060862" target="_blank" rel="noopener" id="forwardWhatsApp"><span class="ic" data-icon="whatsapp"></span> Send to WhatsApp</a>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var finePointer = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+/* ================= ICONS (inline SVG) ================= */
+var ICONS = {
+  phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1-2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  mail:'<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/>',
+  globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+  pin:'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+  checkcircle:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+  instagram:'<rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>',
+  facebook:'<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+  whatsapp:'<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+  robot:'<rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><circle cx="9.5" cy="13" r=".6" fill="currentColor"/><circle cx="14.5" cy="13" r=".6" fill="currentColor"/><path d="M9.5 17h5"/>',
+  send:'<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',
+  x:'<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+  menu:'<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>',
+  chart:'<polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/>',
+  search:'<circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/>'
+};
+function svgIcon(name){
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name]||'') + '</svg>';
+}
+document.querySelectorAll('[data-icon]').forEach(function(el){ el.innerHTML = svgIcon(el.getAttribute('data-icon')); });
+
+/* ================= HEADER / PROGRESS / MOBILE MENU ================= */
+var header=document.getElementById('main-header'), progressEl=document.getElementById('progress');
+var ticking=false;
+function onScroll(){
+  if(ticking) return; ticking=true;
+  requestAnimationFrame(function(){
+    ticking=false;
+    var y=window.scrollY, max=document.documentElement.scrollHeight-window.innerHeight;
+    progressEl.style.width=(max>0?(y/max*100):0)+'%';
+    header.classList.toggle('scrolled', y>10);
+  });
+}
+window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+var mobileNav=document.getElementById('mobileNav');
+function openMobileMenu(){ mobileNav.classList.add('open'); document.body.style.overflow='hidden'; }
+function closeMobileMenu(){ mobileNav.classList.remove('open'); document.body.style.overflow=''; }
+window.closeMobileMenu = closeMobileMenu;
+var mbBtn=document.getElementById('mobileMenuBtn'), mcBtn=document.getElementById('closeMenuBtn');
+if(mbBtn) mbBtn.addEventListener('click',openMobileMenu);
+if(mcBtn) mcBtn.addEventListener('click',closeMobileMenu);
+
+/* ================= REVEALS (staggered by index) ================= */
+if('IntersectionObserver' in window){
+  var revealIO=new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('in'); revealIO.unobserve(en.target); }
+    });
+  },{threshold:.08});
+  document.querySelectorAll('.reveal').forEach(function(el, idx){
+    el.style.transitionDelay = ((idx % 3) * 0.09) + 's';
+    revealIO.observe(el);
+  });
+}else{
+  document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+}
+
+/* ================= SEARCH + CATEGORY FILTER ================= */
+(function(){
+  var cards=document.querySelectorAll('.blog-post'), btns=document.querySelectorAll('.filter-btn'),
+      note=document.getElementById('filterNote'), empty=document.getElementById('emptyState'),
+      searchEl=document.getElementById('blogSearch'), searchCount=document.getElementById('searchCount');
+  if(!cards.length) return;
+  var cat='all', q='';
+  function apply(){
+    var shown=0;
+    cards.forEach(function(card){
+      var matchCat = (cat==='all' || card.getAttribute('data-cat')===cat);
+      var matchQ = (!q || card.textContent.toLowerCase().indexOf(q)!==-1);
+      card.classList.remove('pop'); void card.offsetWidth;
+      if(matchCat && matchQ){ card.classList.remove('hide'); card.classList.add('in','pop'); shown++; }
+      else{ card.classList.add('hide'); }
+    });
+    if(note) note.innerHTML='Showing <b>'+shown+'</b> of '+cards.length+' articles';
+    if(searchCount) searchCount.textContent=shown+' post'+(shown===1?'':'s');
+    if(empty) empty.classList.toggle('show', shown===0);
+  }
+  btns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      btns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      cat=btn.getAttribute('data-filter');
+      apply();
+    });
+  });
+  if(searchEl) searchEl.addEventListener('input',function(){
+    q=searchEl.value.trim().toLowerCase();
+    apply();
+  });
+  apply();
+})();
+
+/* ================= WHOLE CARD CLICKABLE ================= */
+document.querySelectorAll('.blog-post').forEach(function(post){
+  post.addEventListener('click',function(e){
+    if(e.target.closest('a')) return;
+    var url=post.getAttribute('data-url');
+    if(url) window.location.href=url;
+  });
+});
+
+/* ================= PARTICLE NETWORK + BURST + CURSOR GLOW ================= */
+(function(){
+  var canvas=document.getElementById('particle-canvas'); if(!canvas||!canvas.getContext) return;
+  var ctx=canvas.getContext('2d'), W=0,H=0, parts=[], mouse={x:-500,y:-500};
+  function size(){
+    W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight;
+    var count=Math.min(90, Math.floor(W*H/18000));
+    parts=[];
+    for(var i=0;i<count;i++) parts.push({
+      x:Math.random()*W, y:Math.random()*H,
+      vx:(Math.random()-.5)*.7, vy:(Math.random()-.5)*.7,
+      r:Math.random()*1.8+.7, purple:Math.random()<.45, ph:Math.random()*7
+    });
+  }
+  size(); window.addEventListener('resize',size);
+  document.addEventListener('mousemove',function(e){ mouse.x=e.clientX; mouse.y=e.clientY;
+    var g=document.getElementById('cursorGlow'); if(g){ g.style.left=e.clientX+'px'; g.style.top=e.clientY+'px'; }
+  },{passive:true});
+  document.addEventListener('mouseleave',function(){ mouse.x=-500; mouse.y=-500; });
+  var t=0;
+  (function loop(){
+    t+=.016; ctx.clearRect(0,0,W,H);
+    var maxD=130;
+    for(var i=0;i<parts.length;i++){
+      var p=parts[i];
+      var dx=mouse.x-p.x, dy=mouse.y-p.y, d=Math.hypot(dx,dy);
+      if(d<170 && d>0){ var f=(1-d/170)*.03; p.vx+=(dx/d)*f; p.vy+=(dy/d)*f; }
+      var sp=Math.hypot(p.vx,p.vy);
+      if(sp>1.4){ p.vx*=1.4/sp; p.vy*=1.4/sp; } else if(sp<.12 && sp>0){ p.vx*=.12/sp; p.vy*=.12/sp; }
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<-20)p.x=W+20; if(p.x>W+20)p.x=-20; if(p.y<-20)p.y=H+20; if(p.y>H+20)p.y=-20;
+      var a=.45+.35*Math.sin(t*2+p.ph);
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7);
+      ctx.fillStyle=p.purple?('rgba(184,41,230,'+a+')'):('rgba(0,240,255,'+a+')');
+      ctx.fill();
+      for(var j=i+1;j<parts.length;j++){
+        var q=parts[j], ddx=p.x-q.x, ddy=p.y-q.y, dd=ddx*ddx+ddy*ddy;
+        if(dd<maxD*maxD){
+          ctx.strokeStyle='rgba(0,229,255,'+((1-dd/(maxD*maxD))*.35)+')';
+          ctx.lineWidth=.6; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke();
+        }
+      }
+    }
+    if(!reduced) requestAnimationFrame(loop);
+  })();
+  var bc=document.getElementById('burst-canvas'), bctx=bc&&bc.getContext('2d'), bursts=[];
+  if(bc&&bctx){
+    function bsize(){ bc.width=window.innerWidth; bc.height=window.innerHeight; }
+    bsize(); window.addEventListener('resize',bsize);
+    document.addEventListener('click',function(e){
+      if(reduced) return;
+      var cols=['#00e5ff','#9b51e0','#00f0ff','#ffffff'];
+      for(var i=0;i<22;i++){
+        var a=Math.random()*Math.PI*2, s=Math.random()*5+2;
+        bursts.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,r:Math.random()*2.5+1,c:cols[i%4]});
+      }
+    });
+    (function bloop(){
+      bctx.clearRect(0,0,bc.width,bc.height);
+      bursts=bursts.filter(function(b){
+        b.x+=b.vx; b.y+=b.vy; b.vy+=.06; b.vx*=.99; b.life-=.03;
+        if(b.life<=0) return false;
+        bctx.globalAlpha=Math.max(b.life,0); bctx.beginPath(); bctx.arc(b.x,b.y,b.r,0,7);
+        bctx.fillStyle=b.c; bctx.fill(); bctx.globalAlpha=1; return true;
+      });
+      if(!reduced) requestAnimationFrame(bloop);
+    })();
+  }
+})();
+
+/* ================= 3D TILT CARDS ================= */
+if(finePointer && !reduced){
+  document.querySelectorAll('.tilt-card').forEach(function(card){
+    card.addEventListener('mousemove',function(e){
+      var r=card.getBoundingClientRect();
+      var px=(e.clientX-r.left)/r.width, py=(e.clientY-r.top)/r.height;
+      card.style.transform='perspective(950px) rotateY('+((px-.5)*8)+'deg) rotateX('+((.5-py)*7)+'deg) translateY(-4px)';
+    });
+    card.addEventListener('mouseleave',function(){ card.style.transform=''; });
+  });
+}
+
+/* ================= YS BOT (fixed beside WhatsApp — click opens chat) ================= */
+(function(){
+  var mascot=document.getElementById('ysMascot'); if(!mascot) return;
+  var btn=document.getElementById('aiChatBtn'),
+      bubble=document.getElementById('mascotBubble'), bubbleText=document.getElementById('mascotBubbleText');
+  if(bubble && btn) bubble.addEventListener('click',function(e){ e.preventDefault(); btn.click(); });
+  var msgs=["👋 Hi! I'm YS Bot","📚 13 growth articles inside","💡 SEO, AI, Web Design tips","🚀 Free quote — Book a Meeting"];
+  var mi=0;
+  setInterval(function(){
+    if(!bubble || !bubbleText || document.hidden || reduced) return;
+    bubble.classList.add('swap');
+    setTimeout(function(){ mi=(mi+1)%msgs.length; bubbleText.textContent=msgs[mi]; bubble.classList.remove('swap'); },320);
+  },4600);
+})();
+
+/* ================= AI CHAT (built-in replies — no API key in public code) ================= */
+(function(){
+  var chatBtn=document.getElementById('aiChatBtn'), chatWindow=document.getElementById('aiChatWindow'),
+      closeChat=document.getElementById('closeChat'), chatMessages=document.getElementById('chatMessages'),
+      userInput=document.getElementById('userInput'), sendBtn=document.getElementById('sendMsg'),
+      forwardWA=document.getElementById('forwardWhatsApp');
+  if(!chatBtn||!chatWindow) return;
+
+  var INFO = {
+    blog:'Blog par 13 articles hain. Categories: 🔍 SEO (6), 🤖 AI (2), 🌐 Web Design (3), 💰 Marketing (2).\nTrending: "How to Rank in Gemini, ChatGPT & AI Overviews" aur "GMB Australia Guide".\nKisi topic ka naam likho — jaise "SEO" ya "AI" — main articles ke links de dunga.',
+    seo:'SEO articles:\n• Why Your Business Isn\'t Ranking on Google — blog/business-isn\'t-ranking-on-google.html\n• Ultimate Guide to Local SEO — blog/ultimate-guide-to-local-seo.html\n• How Long Does SEO Take? — blog/how-long-does-seo-actually-take-to-see-results.html\n• SEO vs Paid Ads — blog/organic-seo-vs-paid-ads.html\n• Top SEO KPIs — blog/seo-kpis.html\n• GMB Ranking in Australia — blog/how-to-rank-your-google-business-profile-gmb.html\n\nSEO service $499/mo hai — detail ke liye "pricing" likho.',
+    ai:'AI articles:\n• Is AI Content Bad for SEO? — blog/ai-content-bad-for-seo.html\n• How to Rank in Gemini, Claude, ChatGPT & AI Overviews — blog/how-to-rank-in-gemini-claude-chatgpt-google-ai-overviews.html\n\nAI Automation services bhi hain ($199–$499/mo) — "automation" likho.',
+    web:'Web Design articles:\n• Fast Website = Best Salesperson — blog/best-salesperson.html\n• Psychology of Web Design — blog/psychology-of-web-design.html\n• Website Checklist: Ready for Leads? — blog/website-checklist.html',
+    marketing:'Marketing articles:\n• Digital Marketing Budget That Generates ROI — blog/digital-marketing-budget-that-generates-actual-roi.html\n• Marketing Funnels: Traffic to Leads & Sales — blog/marketing-funnels.html',
+    pricing:'Services page par saari prices hain. Highlights:\n• Social Media $299/mo • SEO $499/mo • Google Ads $149/mo\n• AI Automation $199–$499/mo\n📦 Bundle: ALL 22 services sirf $2,499/month.\nLanding page par social daily plans bhi hain — Launch $9.99/day se.',
+    social:'Social Media Management — $299/mo (services page) ya daily plans landing page par (Launch $9.99/day se). Daily posts, stories, reels, engagement — detail "pricing" likho.',
+    automation:'AI Automation services:\n• AI Workflow $499/mo • AI Agents $499/mo\n• CRM Automation $449/mo • Lead Capture $299/mo\n• WhatsApp Automation $199/mo • Booking Automation $199/mo',
+    contact:'Sampark karo:\n📞 +61 469 060 862\n📧 info@ysdigitalservices.com\n🌐 ysdigitalservices.com\n📍 Melbourne, Australia • Mon–Sat 9–6\n📱 WhatsApp: wa.me/61469060862',
+    booking:'Free consultation ke liye Inquiry Form bhar do (inquiry.html) ya WhatsApp karo +61 469 060 862 — 24 hours mein reply milega.'
+  };
+
+  function localReply(msg){
+    var m=msg.toLowerCase();
+    if(/blog|article|post|guide|read/.test(m)) return INFO.blog;
+    if(/book|meeting|consult|inquiry|quote/.test(m)) return INFO.booking;
+    if(/price|pricing|cost|charge|fee|plan/.test(m)) return INFO.pricing;
+    if(/gemini|chatgpt|claude|ai overview|ai content/.test(m)) return INFO.ai;
+    if(/\.ai\b|artificial|automation|crm|ai agent|lead capture|whatsapp automation/.test(m)) return INFO.automation;
+    if(/seo|ranking|rank|google.*profile|gmb|local seo|kpi|traffic.*seo/.test(m)) return INFO.seo;
+    if(/website|web design|speed|psychology|checklist|salesperson/.test(m)) return INFO.web;
+    if(/funnel|budget|roi|marketing/.test(m)) return INFO.marketing;
+    if(/social|instagram|facebook|content|post|reel/.test(m)) return INFO.social;
+    if(/contact|phone|call|email|whatsapp|location|address|hours/.test(m)) return INFO.contact;
+    if(/website dev|landing page|wordpress/.test(m)) return 'Website services:\n• Website Design from $499 one-time\n• WordPress $499 one-time\n• Landing Page $349 one-time\n• Speed Optimization $199 one-time\nDetail Services page par hai.';
+    return '👋 Main YS Bot hoon. Blog topics poochho (SEO, AI, Web Design, Marketing), ya services/pricing ke baare mein likho.';
+  }
+
+  function addMessage(text,isUser){
+    var m=document.createElement('div');
+    m.className='message '+(isUser?'user-msg':'ai-msg');
+    m.innerHTML=text.replace(/\n/g,'<br>');
+    chatMessages.appendChild(m);
+    chatMessages.scrollTop=chatMessages.scrollHeight;
+  }
+  var typingDiv=null;
+  function showTyping(){
+    if(typingDiv) typingDiv.remove();
+    typingDiv=document.createElement('div'); typingDiv.className='typing';
+    typingDiv.innerHTML='<span></span><span></span><span></span>';
+    chatMessages.appendChild(typingDiv);
+    chatMessages.scrollTop=chatMessages.scrollHeight;
+  }
+  function removeTyping(){ if(typingDiv) typingDiv.remove(); typingDiv=null; }
+
+  function sendMessage(text){
+    if(!text||!text.trim()) return;
+    addMessage(text,true);
+    userInput.value='';
+    showTyping();
+    setTimeout(function(){ removeTyping(); addMessage(localReply(text)); }, reduced?50:750);
+  }
+
+  function forwardToWhatsApp(){
+    var msgs=Array.prototype.map.call(chatMessages.querySelectorAll('.message'),function(mm){ return mm.innerText; }).slice(-8).join('\n\n');
+    window.open('https://wa.me/61469060862?text='+encodeURIComponent('*YS Digital Chat*\n\n'+msgs+'\n\n— Sent from website'),'_blank');
+  }
+
+  chatBtn.addEventListener('click',function(){ chatWindow.classList.toggle('open'); var b=document.getElementById('mascotBubble'); if(b) b.style.visibility=chatWindow.classList.contains('open')?'hidden':'visible'; });
+  if(closeChat) closeChat.addEventListener('click',function(){ chatWindow.classList.remove('open'); var b=document.getElementById('mascotBubble'); if(b) b.style.visibility='visible'; });
+  if(sendBtn) sendBtn.addEventListener('click',function(){ sendMessage(userInput.value); });
+  if(userInput) userInput.addEventListener('keypress',function(e){ if(e.key==='Enter') sendMessage(userInput.value); });
+  document.querySelectorAll('.qr-btn').forEach(function(b){
+    b.addEventListener('click',function(){ sendMessage(b.getAttribute('data-msg')); });
+  });
+  if(forwardWA) forwardWA.addEventListener('click',function(e){ e.preventDefault(); forwardToWhatsApp(); });
+})();
+})();
+</script>
+</body>
+</html>
+
