@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<!--
+  SERVICES & PRICING PAGE — YS Digital Services (premium redesign, distinct layout)
+  Chatbot: built-in replies (no API key in public code).
+  NOTE: Purane code mein Groq API key khule mein thi — use rotate/revoke kar lena.
+-->
+<html lang="en">
+<head>
+    <link rel="canonical" href="https://ysdigitalservices.com/services.html">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Services & Pricing | YS Digital Services</title>
+    <meta name="description" content="Explore our complete range of digital services with transparent monthly pricing. Social Media, SEO, AI Automation, and more.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="YS Digital Services">
+    <meta property="og:type" content="business.business">
+    <meta property="og:title" content="Services & Pricing | YS Digital Services">
+    <meta property="og:description" content="Explore our complete range of digital services with transparent monthly pricing. Social Media, SEO, AI Automation, and more.">
+    <meta property="og:url" content="https://ysdigitalservices.com/services.html">
+    <meta property="og:image" content="https://ysdigitalservices.com/assets/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Services & Pricing | YS Digital Services">
+    <meta name="twitter:description" content="Explore our complete range of digital services with transparent monthly pricing. Social Media, SEO, AI Automation, and more.">
+    <meta name="twitter:image" content="https://ysdigitalservices.com/assets/og-image.jpg">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="shortcut icon" href="logo.png">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YDJ1PLCKHM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-YDJ1PLCKHM');
+    </script>
+<style>
+/* ================= TOKENS / RESET (same brand) ================= */
+:root{
+  --bg:#0b0f1a; --bg-dark:#0a0f1c; --bg-card:#141b2b;
+  --cyan:#00f0ff; --purple:#b829e6; --white:#fff;
+  --text-light:#f0f4ff; --muted:#a3b3d9; --muted2:#7787ab;
+  --line:rgba(0,240,255,.16); --line2:rgba(255,255,255,.09);
+  --grad:linear-gradient(92deg,var(--cyan),var(--purple));
+  --grad-accent:linear-gradient(135deg,#00f0ff,#b829e6);
+  --glow:0 0 20px rgba(0,240,255,.5);
+  --font-main:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --card-radius:28px;
+  --ease:cubic-bezier(.22,.9,.28,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg-dark);scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text-light);font-family:var(--font-main);line-height:1.6;overflow-x:hidden;position:relative;-webkit-font-smoothing:antialiased}
+::selection{background:var(--purple);color:#fff}
+::-webkit-scrollbar{width:9px}::-webkit-scrollbar-track{background:#070b13}::-webkit-scrollbar-thumb{background:var(--grad);border-radius:99px}
+img{display:block} a{color:inherit;text-decoration:none} button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+section{scroll-margin-top:110px}
+.ic{display:inline-flex;flex:none;align-items:center;justify-content:center;color:var(--cyan)}
+.ic svg{width:1.1em;height:1.1em}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.grad-text{background:var(--grad-accent);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:1200;box-shadow:0 0 14px rgba(0,240,255,.8)}
+#particle-canvas,#burst-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#particle-canvas{z-index:0}
+#burst-canvas{z-index:9997}
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(0,240,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,.035) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 75%)}
+.ambient-orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(80px);opacity:.32;animation:floatOrb 18s infinite}
+.ambient-orb.orb-1{width:500px;height:500px;background:radial-gradient(circle,#00e5ff 0%,transparent 70%);top:-15%;left:-10%}
+.ambient-orb.orb-2{width:400px;height:400px;background:radial-gradient(circle,#9b51e0 0%,transparent 70%);bottom:-12%;right:-8%;animation-delay:-5s}
+.ambient-orb.orb-3{width:350px;height:350px;background:radial-gradient(circle,#6c3ce0 0%,transparent 70%);top:50%;left:60%;animation-delay:-10s}
+@keyframes floatOrb{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(60px,-80px) scale(1.15)}50%{transform:translate(-30px,50px) scale(.9)}75%{transform:translate(-70px,-40px) scale(1.1)}}
+.cursor-glow{position:fixed;pointer-events:none;z-index:1;width:350px;height:350px;background:radial-gradient(circle,rgba(0,229,255,.06) 0%,rgba(155,81,224,.04) 30%,transparent 70%);border-radius:50%;transform:translate(-50%,-50%);opacity:.7}
+main,footer{position:relative;z-index:2}
+
+/* ================= HEADER (same pill) ================= */
+#main-header{display:flex;justify-content:space-between;align-items:center;padding:.4rem 2rem;max-width:96%;margin:.8rem auto 0;background:rgba(11,15,26,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:80px;border:2px solid rgba(0,240,255,.4);box-shadow:0 4px 30px rgba(0,0,0,.5),0 0 20px rgba(0,240,255,.1);transition:.3s;position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:1000;width:96%;height:76px}
+#main-header.scrolled{background:rgba(11,15,26,.95);border-color:var(--cyan);box-shadow:0 4px 40px rgba(0,240,255,.2)}
+.logo{display:flex;align-items:center;flex-shrink:0;position:relative}
+.logo .logo-mono{width:48px;height:48px;border-radius:13px;background:var(--grad-accent);display:grid;place-items:center;font-weight:900;font-size:1.05rem;color:#071018;box-shadow:0 0 22px rgba(0,240,255,.35)}
+.logo img{height:64px;width:auto;display:block;position:absolute;left:0;top:50%;transform:translateY(-50%)}
+.desktop-nav{display:flex;align-items:center;gap:1.6rem}
+.desktop-nav nav ul{display:flex;gap:1.7rem;list-style:none;align-items:center}
+.desktop-nav nav a{color:var(--text-light);text-decoration:none;font-weight:600;font-size:.93rem;letter-spacing:.3px;transition:.3s;position:relative;padding:.5rem 0;display:inline-block}
+.desktop-nav nav a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2.5px;background:var(--grad-accent);transition:width .35s;border-radius:2px;box-shadow:0 0 6px var(--cyan)}
+.desktop-nav nav a:hover::after,.desktop-nav nav a.active::after{width:100%}
+.desktop-nav nav a:hover,.desktop-nav nav a.active{color:var(--cyan);text-shadow:0 0 8px rgba(0,240,255,.6)}
+.cta-button{padding:.6rem 1.4rem;border-radius:40px;font-weight:700;border:none;font-size:.9rem;background:var(--grad-accent);color:#0b0f1a;box-shadow:0 0 12px rgba(0,240,255,.6);white-space:nowrap;transition:transform .3s,box-shadow .3s;display:inline-flex;align-items:center;gap:.45rem}
+.cta-button:hover{transform:scale(1.05) translateY(-2px);box-shadow:0 0 28px var(--cyan)}
+.mobile-menu-btn{display:none;background:rgba(0,240,255,.1);border:1px solid rgba(0,240,255,.4);border-radius:50%;width:44px;height:44px;font-size:1.35rem;color:var(--cyan);align-items:center;justify-content:center;flex-shrink:0}
+.mobile-nav{position:fixed;top:0;left:0;width:100%;height:100dvh;background:rgba(11,15,26,.98);backdrop-filter:blur(20px);z-index:1500;transform:translateX(100%);transition:transform .4s ease;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2rem;padding:2rem}
+.mobile-nav.open{transform:translateX(0)}
+.mobile-nav ul{list-style:none;text-align:center}
+.mobile-nav li{margin:1.3rem 0}
+.mobile-nav a{color:var(--text-light);font-size:1.5rem;font-weight:600;display:inline-block}
+.mobile-nav a:hover{color:var(--cyan)}
+.close-menu{position:absolute;top:20px;right:25px;font-size:2.2rem;background:rgba(0,240,255,.1);border:1px solid rgba(0,240,255,.3);color:var(--cyan);width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.3s}
+.close-menu:hover{transform:rotate(90deg)}
+
+/* ================= SERVICES HERO — PRICE STACK VISUAL ================= */
+.services-hero{position:relative;padding:9.5rem 5% 3rem;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3.5rem;align-items:center;width:min(1280px,100%);margin:0 auto}
+.hero-copy{text-align:left;position:relative;z-index:3;min-width:0}
+.hero-copy .badge{display:inline-block;background:rgba(0,240,255,.1);border:1px solid var(--cyan);color:var(--cyan);padding:.5rem 1.5rem;border-radius:60px;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.4rem;backdrop-filter:blur(4px);box-shadow:var(--glow)}
+.hero-copy h1{font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:1.1;font-weight:800;margin-bottom:1rem}
+.rotating-wrapper{position:relative;height:34px;max-width:560px;overflow:hidden;margin-bottom:1.1rem}
+.rotating-line{position:absolute;inset:0 auto auto 0;width:100%;font-size:1.08rem;font-weight:600;color:#fff;text-shadow:0 0 10px rgba(0,240,255,.8),0 0 22px rgba(184,41,230,.55);opacity:0;transform:translateY(16px);transition:opacity .35s ease,transform .35s ease;pointer-events:none}
+.rotating-line.active{opacity:1;transform:translateY(0)}
+.rotating-line.exit{opacity:0;transform:translateY(-16px)}
+.hero-sub{font-size:clamp(1rem,1.4vw,1.15rem);max-width:540px;color:#bccdf0;margin-bottom:1.8rem}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.btn{padding:.75rem 1.9rem;border-radius:40px;font-weight:700;font-size:1rem;display:inline-flex;align-items:center;gap:.5rem;border:none;transition:.3s var(--ease)}
+.btn-primary{background:var(--grad-accent);color:#0b0f1a;box-shadow:0 0 18px rgba(0,240,255,.45)}
+.btn-primary:hover{transform:scale(1.05);box-shadow:0 0 34px var(--cyan)}
+.btn-outline{background:rgba(255,255,255,.03);border:2px solid var(--cyan);color:var(--cyan)}
+.btn-outline:hover{background:var(--cyan);color:#0b0f1a;box-shadow:0 0 25px var(--cyan)}
+.trust-row{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none}
+.trust-row li{display:inline-flex;align-items:center;gap:.45rem;font-size:.84rem;font-weight:600;color:var(--text-light);background:rgba(255,255,255,.045);border:1px solid var(--line2);padding:.48rem .95rem;border-radius:99px}
+.trust-row .ic{color:var(--cyan)}
+
+.stack-visual{position:relative;width:min(480px,100%);aspect-ratio:1/.94;margin:0 auto}
+.stack-card{position:absolute;inset:10% 7%;border-radius:26px;border:1px solid var(--line2);background:linear-gradient(160deg,rgba(32,42,66,.95),rgba(15,21,37,.97));padding:1.7rem;display:flex;flex-direction:column;transition:transform .55s var(--ease)}
+.stack-card.back1{transform:rotate(-7deg) translate(-16px,12px);opacity:.72}
+.stack-card.back2{transform:rotate(6deg) translate(16px,16px);opacity:.55}
+.stack-card.front{z-index:3;border-color:rgba(0,240,255,.45);background:linear-gradient(160deg,rgba(34,45,70,.99),rgba(16,22,38,.995));box-shadow:0 30px 70px -20px rgba(0,0,0,.7),0 0 44px rgba(0,240,255,.18)}
+.stack-visual:hover .stack-card.back1{transform:rotate(-11deg) translate(-36px,18px)}
+.stack-visual:hover .stack-card.back2{transform:rotate(10deg) translate(36px,20px)}
+.stack-visual:hover .stack-card.front{transform:translateY(-6px)}
+.stack-badge{align-self:flex-start;background:var(--grad-accent);color:#0b0f1a;font-size:.62rem;font-weight:800;letter-spacing:.14em;padding:.35rem .9rem;border-radius:99px;margin-bottom:1rem}
+.stack-card h3{font-size:1.45rem;line-height:1.25;margin-bottom:.5rem}
+.stack-price{font-size:2.6rem;font-weight:900;color:var(--cyan);line-height:1.1;text-shadow:0 0 24px rgba(0,240,255,.4)}
+.stack-price small{font-size:1rem;font-weight:600;color:var(--muted)}
+.stack-old{color:var(--muted2);font-size:.9rem;margin:.35rem 0 1rem}
+.stack-old s{color:var(--muted)}
+.stack-list{list-style:none;margin-bottom:1.2rem}
+.stack-list li{display:flex;gap:.55rem;align-items:center;color:var(--muted);font-size:.9rem;margin:.4rem 0}
+.stack-card .btn-primary{margin-top:auto;justify-content:center}
+.stack-ghost-price{font-size:2rem;font-weight:800;color:rgba(255,255,255,.35)}
+.stack-chip{position:absolute;z-index:5;display:flex;align-items:center;gap:.5rem;background:rgba(9,16,30,.9);border:1px solid rgba(0,240,255,.4);border-radius:99px;padding:.55rem 1rem;font-size:.8rem;font-weight:700;box-shadow:0 14px 30px rgba(0,0,0,.5);animation:chipFloat 5s ease-in-out infinite}
+.stack-chip .ic{color:var(--cyan)}
+.stack-chip.chip-tr{top:2%;right:0}
+.stack-chip.chip-bl{bottom:3%;left:0;border-color:rgba(184,41,230,.5);animation-delay:-2.5s}
+.stack-chip.chip-bl .ic{color:#e07bf5}
+@keyframes chipFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* ================= FILTER TABS ================= */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin:0 auto 1rem}
+.filter-btn{background:rgba(255,255,255,.04);border:1.5px solid var(--line2);color:var(--text-light);border-radius:99px;padding:.65rem 1.4rem;font-size:.92rem;font-weight:700;transition:.3s;display:inline-flex;align-items:center;gap:.5rem}
+.filter-btn .cnt{background:rgba(0,240,255,.14);color:var(--cyan);font-size:.72rem;font-weight:800;border-radius:99px;padding:.12rem .55rem}
+.filter-btn:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.filter-btn.active{background:var(--grad-accent);color:#0b0f1a;border-color:transparent;box-shadow:0 0 22px rgba(0,240,255,.4)}
+.filter-btn.active .cnt{background:rgba(11,15,26,.25);color:#0b0f1a}
+.filter-note{text-align:center;color:var(--muted2);font-size:.85rem;margin-bottom:2rem}
+.filter-note b{color:var(--cyan)}
+
+/* ================= SERVICE CARDS ================= */
+.services-pricing-section{padding:2rem 5% 4rem;max-width:1420px;margin:0 auto;width:100%}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(315px,1fr));gap:1.8rem;margin-top:1rem}
+.service-card{background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.015));backdrop-filter:blur(10px);border:1px solid rgba(42,52,64,.7);border-radius:2rem;padding:2rem 1.5rem 1.8rem;display:flex;flex-direction:column;height:100%;position:relative;overflow:hidden;transition:border-color .35s,box-shadow .35s;transform-style:preserve-3d;will-change:transform}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad-accent);opacity:0;transition:.3s}
+.service-card:hover{border-color:var(--cyan);box-shadow:0 20px 44px -12px rgba(0,240,255,.3)}
+.service-card:hover::before{opacity:1}
+.service-card.hide{display:none}
+.service-card.pop{animation:cardPop .5s var(--ease)}
+@keyframes cardPop{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.service-card .icon-wrap{font-size:2.6rem;margin-bottom:.8rem;filter:drop-shadow(0 0 8px rgba(0,240,255,.5));transform:translateZ(26px);line-height:1}
+.service-card h3{font-size:1.22rem;font-weight:700;margin-bottom:.3rem;transform:translateZ(20px)}
+.service-card .price{font-size:1.85rem;font-weight:800;color:var(--cyan);margin:.3rem 0 .55rem;line-height:1.15}
+.service-card .price small{font-size:.9rem;font-weight:500;color:var(--muted)}
+.service-card .price .from-text{font-size:.75rem;font-weight:500;color:var(--muted);margin-right:2px}
+.service-card .desc{color:var(--muted);font-size:.9rem;line-height:1.55;margin-bottom:.8rem;flex-grow:1}
+.service-card .features{list-style:none;margin:.4rem 0 1.1rem}
+.service-card .features li{font-size:.83rem;color:var(--muted);padding:.32rem 0;display:flex;align-items:center;gap:.6rem;border-bottom:1px solid rgba(255,255,255,.04)}
+.service-card .features li .ic{font-size:.8rem}
+.card-btns{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:auto}
+.btn-service{display:inline-block;padding:.62rem 1.4rem;border-radius:40px;font-weight:700;font-size:.85rem;background:var(--grad-accent);color:#0b0f1a;transition:.3s;box-shadow:0 0 18px rgba(0,240,255,.25)}
+.btn-service:hover{transform:scale(1.05);box-shadow:0 0 32px rgba(0,240,255,.55)}
+.btn-details{display:inline-block;padding:.62rem 1.4rem;border-radius:40px;font-weight:600;font-size:.85rem;background:transparent;color:var(--cyan);border:2px solid var(--cyan);transition:.3s}
+.btn-details:hover{background:var(--cyan);color:#0b0f1a;box-shadow:0 0 25px rgba(0,240,255,.5);transform:scale(1.05)}
+.service-card.big-box{grid-column:1/-1;padding:2.5rem;background:linear-gradient(150deg,rgba(0,240,255,.09),rgba(184,41,230,.07) 55%,rgba(20,27,43,.85));border:2px solid rgba(0,240,255,.45);box-shadow:0 0 46px rgba(0,240,255,.12)}
+.service-card.big-box .icon-wrap{font-size:3.4rem}
+.service-card.big-box h3{font-size:1.8rem}
+.service-card.big-box .price{font-size:2.5rem}
+.service-card.big-box .desc{font-size:1.02rem;max-width:820px}
+.service-card.big-box .features{display:grid;grid-template-columns:1fr 1fr;gap:.15rem 1.8rem}
+.service-card.big-box .card-btns{justify-content:flex-start}
+.service-card.big-box .btn-service{font-size:1rem;padding:.8rem 2.2rem}
+
+/* ================= OFFER BLOCK ================= */
+.offer-block{max-width:1200px;margin:3.5rem auto 1rem;padding:3rem 2rem;background:linear-gradient(145deg,#141b2b,#1f2a40);border-radius:40px;border:2px solid var(--cyan);box-shadow:0 0 60px rgba(0,240,255,.15);text-align:center;position:relative;overflow:hidden}
+.offer-block::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 50%,rgba(0,240,255,.06),transparent 70%);pointer-events:none;animation:shimmerGlow 6s ease-in-out infinite}
+@keyframes shimmerGlow{0%,100%{transform:translateX(-15%) scale(1);opacity:.5}50%{transform:translateX(15%) scale(1.15);opacity:1}}
+.offer-content{position:relative;z-index:1}
+.offer-content h2{font-size:clamp(1.9rem,4vw,2.5rem);font-weight:800;margin-bottom:.5rem}
+.offer-tagline{font-size:1.08rem;color:var(--muted);max-width:820px;margin:0 auto .5rem}
+.offer-tagline strong{color:var(--text-light)}
+.offer-price{font-size:clamp(2.8rem,6vw,4rem);font-weight:900;color:var(--cyan);text-shadow:0 0 30px rgba(0,240,255,.4);margin:.5rem 0;line-height:1.1}
+.offer-price span{font-size:1.4rem;font-weight:500;color:var(--muted)}
+.offer-was{color:var(--muted2);font-size:1rem}
+.offer-was s{color:var(--muted)}
+.offer-was b{color:#3dffa2}
+.offer-features{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem 1.8rem;margin:1.4rem 0}
+.offer-features li{font-size:.98rem;color:var(--text-light);display:flex;align-items:center;gap:.5rem}
+.btn-offer{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 3rem;border-radius:60px;font-weight:700;font-size:1.18rem;background:var(--grad-accent);color:#0b0f1a;transition:.3s var(--ease);box-shadow:0 0 40px rgba(0,240,255,.5)}
+.btn-offer:hover{transform:scale(1.05) translateY(-4px);box-shadow:0 0 70px rgba(0,240,255,.8)}
+.offer-note{font-size:.85rem;color:var(--muted);margin-top:1rem}
+
+/* footer */
+footer{background:#0a0e17;padding:3.5rem 5% 1.2rem;border-top:1px solid #1f2a40;width:100%;margin-top:2rem}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:3rem;max-width:1300px;margin:0 auto}
+.footer-col h4{margin-bottom:1rem;font-size:1.05rem}
+.footer-col p{color:var(--muted);font-size:.9rem;line-height:1.6;max-width:36ch}
+.footer-col ul{list-style:none}
+.footer-col li{margin:.5rem 0;color:var(--muted);font-size:.9rem;display:flex;gap:.55rem;align-items:flex-start}
+.footer-col li .ic{color:var(--cyan);margin-top:.2rem}
+.footer-col li a{color:var(--muted);transition:.2s}
+.footer-col li a:hover{color:var(--cyan);padding-left:4px}
+.copyright{text-align:center;color:var(--muted2);margin-top:3rem;padding-top:2rem;border-top:1px solid #1f2a40;font-size:.9rem}
+
+/* ================= YS BOT + WHATSAPP (same as other pages) ================= */
+.floating-buttons-container{position:fixed;bottom:28px;right:28px;z-index:1400;display:flex;align-items:center;background:rgba(11,15,26,.7);backdrop-filter:blur(16px);padding:8px 10px;border-radius:60px;border:1px solid rgba(0,240,255,.25);box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.whatsapp-float-btn{width:56px;height:56px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(37,211,102,.5);transition:.3s;animation:pulseWa 2s infinite;color:#fff}
+.whatsapp-float-btn:hover{transform:scale(1.1) rotate(5deg);animation:none}
+.whatsapp-float-btn svg{width:28px;height:28px}
+@keyframes pulseWa{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 15px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.ys-mascot{position:fixed;right:130px;bottom:14px;z-index:1300;display:flex;flex-direction:column;align-items:flex-end;gap:.35rem;pointer-events:none}
+.mascot-body{pointer-events:auto;background:none;border:none;padding:0;cursor:pointer;width:94px;line-height:0;filter:drop-shadow(0 14px 26px rgba(0,0,0,.55)) drop-shadow(0 0 16px rgba(0,240,255,.28));animation:mascotBob 2.2s ease-in-out infinite}
+@keyframes mascotBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.mascot-body svg{width:100%;height:auto;display:block}
+.bot-eye{transform-box:fill-box;transform-origin:center;animation:botBlink 4.6s infinite}
+@keyframes botBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+.antenna-orb{transform-box:fill-box;transform-origin:center;animation:orbPulse 1.8s ease-in-out infinite}
+@keyframes orbPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.3);opacity:.65}}
+.scarf-tail{transform-box:fill-box;transform-origin:0% 20%;animation:scarfWave 1.9s ease-in-out infinite}
+@keyframes scarfWave{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(7deg)}}
+.mascot-bubble{pointer-events:auto;background:rgba(9,16,30,.92);border:1px solid rgba(0,240,255,.45);color:var(--text-light);font-size:.8rem;font-weight:700;padding:.55rem .95rem;border-radius:16px 16px 4px 16px;text-decoration:none;box-shadow:0 12px 30px rgba(0,0,0,.5);max-width:200px;transition:opacity .3s,transform .3s;backdrop-filter:blur(8px)}
+.mascot-bubble.swap{opacity:0;transform:translateY(5px)}
+.mascot-bubble:hover{border-color:var(--purple)}
+
+/* AI chat window */
+.ai-chat-window{position:fixed;bottom:152px;right:28px;width:400px;max-width:calc(100vw - 40px);height:580px;max-height:calc(100dvh - 185px);background:#141b2b;border-radius:28px;border:1px solid rgba(0,240,255,.5);box-shadow:0 20px 40px rgba(0,0,0,.6);display:flex;flex-direction:column;overflow:hidden;z-index:1450;transition:.25s var(--ease);transform:scale(.6) translateY(30px);opacity:0;visibility:hidden;transform-origin:bottom right}
+.ai-chat-window.open{transform:scale(1) translateY(0);opacity:1;visibility:visible}
+.ai-chat-header{padding:16px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #00f0ff;flex-shrink:0}
+.ai-chat-header h3{font-size:1.1rem;display:flex;gap:.5rem;align-items:center}
+.ai-chat-header .ic-close{cursor:pointer;color:var(--muted);font-size:1.3rem;display:inline-flex}
+.ai-chat-header .ic-close:hover{color:#fff}
+.ai-chat-messages{flex:1;padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.message{max-width:85%;padding:10px 14px;border-radius:20px;font-size:.9rem;word-wrap:break-word;animation:fadeSlideUp .25s ease}
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(10px)}}
+.user-msg{background:#00f0ff;color:#0b0f1a;align-self:flex-end;border-bottom-right-radius:6px}
+.ai-msg{background:#2a3440;color:var(--text-light);align-self:flex-start;border-bottom-left-radius:6px}
+.typing{background:#2a3440;padding:12px 16px;border-radius:20px;display:flex;gap:4px;align-self:flex-start}
+.typing span{width:8px;height:8px;border-radius:50%;background:var(--cyan);animation:typingBounce 1.2s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes typingBounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.quick-replies{display:flex;flex-wrap:wrap;gap:10px;padding:12px;border-top:1px solid #2a3440;background:#0f172a;flex-shrink:0;justify-content:center}
+.qr-btn{background:rgba(0,240,255,.1);border:1px solid #00f0ff;border-radius:40px;padding:8px 16px;color:#00f0ff;font-size:.8rem;transition:.2s;white-space:nowrap}
+.qr-btn:hover{background:#00f0ff;color:#0b0f1a}
+.ai-chat-input{display:flex;padding:12px;border-top:1px solid #2a3440;background:#0f172a;flex-shrink:0;gap:8px}
+.ai-chat-input input{flex:1;background:#1c2538;border:1px solid #334155;border-radius:30px;padding:12px 18px;color:#fff;font-size:.9rem;outline:none;min-width:0;font-family:inherit}
+.ai-chat-input input:focus{border-color:#00f0ff}
+.ai-chat-input button{background:#00f0ff;border:none;border-radius:50%;width:44px;height:44px;flex-shrink:0;color:#0b0f1a;display:flex;align-items:center;justify-content:center}
+.ai-chat-input button:hover{background:#b829e6;color:#fff}
+.ai-chat-input button svg{width:18px;height:18px}
+.forward-options{display:flex;justify-content:center;padding:10px;font-size:.75rem;background:#0f172a;border-top:1px solid #2a3440;flex-shrink:0;gap:1.5rem;flex-wrap:wrap}
+.forward-options a{color:var(--muted);display:inline-flex;align-items:center;gap:.4rem}
+.forward-options a:hover{color:var(--cyan)}
+.forward-options svg{width:14px;height:14px}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:1100px){.desktop-nav nav ul{gap:1.1rem}.desktop-nav nav a{font-size:.85rem}}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:2.6rem}.stack-visual{width:min(440px,100%)}}
+@media(max-width:860px){
+  .desktop-nav{display:none}
+  .mobile-menu-btn{display:flex}
+  #main-header{height:68px;padding:.3rem 1.2rem}
+  .logo img{height:52px}
+  .cursor-glow{display:none}
+}
+@media(max-width:600px){
+  .services-hero{padding-top:7.5rem}
+  .services-grid{grid-template-columns:1fr}
+  .service-card.big-box{padding:1.8rem 1.2rem}
+  .service-card.big-box .features{grid-template-columns:1fr}
+  .offer-block{padding:2rem 1rem}
+  .offer-features{flex-direction:column;align-items:center;gap:.4rem}
+  .floating-buttons-container{bottom:16px;right:16px;padding:6px 8px}
+  .whatsapp-float-btn{width:46px;height:46px}
+  .ai-chat-window{right:12px;bottom:128px}
+  .mascot-body{width:70px}
+  .mascot-bubble{font-size:.72rem;max-width:160px}
+  .ys-mascot{right:96px;bottom:10px}
+  .stack-price{font-size:2.1rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+  .mascot-body,.bot-eye,.antenna-orb,.scarf-tail,.stack-chip{animation:none!important}
+}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<div id="progress"></div>
+
+<!-- BACKGROUND -->
+<div class="ambient-orb orb-1"></div><div class="ambient-orb orb-2"></div><div class="ambient-orb orb-3"></div>
+<div class="bg-grid"></div>
+<canvas id="particle-canvas" aria-hidden="true"></canvas>
+<canvas id="burst-canvas" aria-hidden="true"></canvas>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- HEADER -->
+<header id="main-header">
+  <a class="logo" href="index.html" aria-label="YS Digital Services - Home">
+    <span class="logo-mono" id="headerMono">YS</span>
+    <img src="logo.png" alt="YS Digital Services Logo" onload="document.getElementById('headerMono').style.display='none'" onerror="this.remove()">
+  </a>
+  <div class="desktop-nav">
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="contactus.html">Contact</a></li>
+        <li><a class="active" href="services.html">Services</a></li>
+        <li><a href="portfolio.html">About us</a></li>
+        <li><a href="blog.html">Blogs</a></li>
+        <li><a href="inquiry.html">Inquiry Form</a></li>
+        <li><a href="privacy policy.html">Privacy Policy</a></li>
+      </ul>
+    </nav>
+    <a class="cta-button" href="inquiry.html">🚀 Get Free Quote</a>
+  </div>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu"><span class="ic" data-icon="menu"></span></button>
+</header>
+<div class="mobile-nav" id="mobileNav">
+  <button class="close-menu" id="closeMenuBtn" aria-label="Close menu">&times;</button>
+  <ul>
+    <li><a href="index.html" onclick="closeMobileMenu()">Home</a></li>
+    <li><a href="services.html" onclick="closeMobileMenu()">Services</a></li>
+    <li><a href="portfolio.html" onclick="closeMobileMenu()">About us</a></li>
+    <li><a href="blog.html" onclick="closeMobileMenu()">Blogs</a></li>
+    <li><a href="inquiry.html" onclick="closeMobileMenu()">Inquiry</a></li>
+    <li><a href="privacy policy.html" onclick="closeMobileMenu()">Privacy Policy</a></li>
+  </ul>
+  <a class="cta-button" href="inquiry.html" onclick="closeMobileMenu()">🚀 Get Free Quote</a>
+</div>
+
+<main>
+<!-- SERVICES HERO -->
+<section class="services-hero" id="top">
+  <div class="hero-grid">
+    <div class="hero-copy reveal">
+      <span class="badge">✦ Our Complete Service Suite</span>
+      <h1>Services &amp; <span class="grad-text">Monthly Pricing</span></h1>
+      <div class="rotating-wrapper" id="rotatingWrapper" aria-live="polite">
+        <div class="rotating-line active">🚀 Grow Your Business Faster</div>
+        <div class="rotating-line">🤖 Automate Repetitive Tasks</div>
+        <div class="rotating-line">🎯 Generate High-Quality Leads</div>
+        <div class="rotating-line">📈 Scale With Digital Marketing</div>
+      </div>
+      <p class="hero-sub">Explore our complete range of digital services with transparent monthly pricing. Social Media, SEO, AI Automation, and more — no hidden fees, no markup on ad spend.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#servicesGrid">View All Services</a>
+        <a class="btn btn-outline" href="inquiry.html">Get Free Quote</a>
+      </div>
+      <ul class="trust-row">
+        <li><span class="ic" data-icon="checkcircle"></span> Transparent Pricing</li>
+        <li><span class="ic" data-icon="checkcircle"></span> No Hidden Fees</li>
+        <li><span class="ic" data-icon="checkcircle"></span> Cancel Anytime</li>
+      </ul>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="stack-visual" aria-hidden="true">
+        <div class="stack-card back1"><span class="stack-badge" style="opacity:.6">SEO</span><h3>Search Engine Optimization</h3><div class="stack-ghost-price">$499/mo</div><p class="desc" style="color:var(--muted);font-size:.88rem;margin-top:.5rem">Rank higher on Google with keyword strategy, on-page SEO &amp; backlinks.</p></div>
+        <div class="stack-card back2"><span class="stack-badge" style="opacity:.6">AI AUTOMATION</span><h3>AI Workflow Automation</h3><div class="stack-ghost-price">$499/mo</div><p class="desc" style="color:var(--muted);font-size:.88rem;margin-top:.5rem">Automate repetitive tasks with intelligent AI workflows.</p></div>
+        <div class="stack-card front">
+          <span class="stack-badge">MOST POPULAR</span>
+          <h3>Ultimate Digital Growth Bundle</h3>
+          <div class="stack-price">$2,499<small>/month</small></div>
+          <p class="stack-old">All 22 services separately: <s>$4,984/mo</s></p>
+          <ul class="stack-list">
+            <li><span class="ic" data-icon="checkcircle"></span> Social Media, SEO, Ads &amp; more</li>
+            <li><span class="ic" data-icon="checkcircle"></span> AI Automation &amp; WhatsApp Automation</li>
+            <li><span class="ic" data-icon="checkcircle"></span> No hidden fees • Cancel anytime</li>
+          </ul>
+          <a class="btn btn-primary" href="inquiry.html">Claim This Offer →</a>
+        </div>
+        <div class="stack-chip chip-tr"><span class="ic" data-icon="bolt"></span> No Hidden Fees</div>
+        <div class="stack-chip chip-bl"><span class="ic" data-icon="robot"></span> 22 Services Included</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES + FILTERS -->
+<section class="services-pricing-section" id="servicesGrid">
+  <div class="filter-bar" role="tablist" aria-label="Filter services by category">
+    <button type="button" class="filter-btn active" data-filter="all">All Services <span class="cnt">22</span></button>
+    <button type="button" class="filter-btn" data-filter="marketing">Marketing &amp; Ads <span class="cnt">6</span></button>
+    <button type="button" class="filter-btn" data-filter="creative">Creative &amp; Web <span class="cnt">8</span></button>
+    <button type="button" class="filter-btn" data-filter="automation">Automation &amp; AI <span class="cnt">6</span></button>
+    <button type="button" class="filter-btn" data-filter="calling">Calling <span class="cnt">2</span></button>
+  </div>
+  <p class="filter-note" id="filterNote">Showing <b>22</b> of 22 services</p>
+  <div class="services-grid" id="servicesGridInner">
+            <div class="service-card tilt-card reveal" data-cat="marketing">
+              <div class="icon-wrap">📱</div>
+              <h3>Social Media Marketing</h3>
+              <div class="price">$299<small>/mo</small></div>
+              <p class="desc">Complete social media management to build your brand, engage your audience, and drive real results across all platforms.</p>
+              <ul class="features"><li><span class="ic" data-icon="checkcircle"></span> Daily posts &amp; stories</li><li><span class="ic" data-icon="checkcircle"></span> 20+ custom creatives / month</li><li><span class="ic" data-icon="checkcircle"></span> Hashtag &amp; keyword strategy</li><li><span class="ic" data-icon="checkcircle"></span> Monthly performance report</li></ul>
+              <div class="card-btns">
+                <a href="inquiry.html" class="btn-service">Get Started →</a>
+                <a href="services/social-media-marketing-melbourne.html" class="btn-details">View Details</a>
+              </div>
+            </div>
+            <div class="service-card tilt-card reveal" data-cat="marketing">
+              <div class="icon-wrap">📍</div>
+              <h3>Google My Business Setup</h3>
+              <div class="price">$99<small> one-time</small></div>
+              <p class="desc">Get your business on Google Maps with a fully optimized profile that attracts local customers and builds trust.</p>
+              <ul class="features"><li><span class="ic" data-icon="checkcircle"></span> Complete profile optimization</li><li><span class="ic" data-icon="checkcircle"></span> Category &amp; service selection</li><li><span class="ic" data-icon="checkcircle"></span> Photo &amp; video uploads</li><li><span class="ic" data-icon="checkcircle"></span> Review management setup</li></ul>
+              <div class="card-btns">
+                <a href="inquiry.html" class="btn-service">Get Started →</a>
+                <a href="services/gmb-management-in-melbourne.html" class="btn-details">View Details</a>
+              </div>
+            </div>
+            <div class="service-card tilt-card reveal" data-cat="marketing">
+              <div class="icon-wrap">💰</div>
+              <h3>Facebook &amp; Instagram Ads</h3>
+              <div class="price">$299<small>/mo</small></div>
+              <p class="desc">Data-driven ad campaigns that target the right audience, maximize ROI, and grow your business on Meta platforms.</p>
+              <ul class="features"><li><span class="ic" data-icon="checkcircle"></span> Campaign strategy &amp; setup</li><li><span class="ic" data-icon="checkcircle"></span> A/B testing &amp; optimization</li><li><span class="ic" data-icon="checkcircle"></span> Retargeting &amp; lookalike audiences</li><li><span class="ic" data-icon="checkcircle"></span> Detailed weekly performance reports</li></ul>
+              <div class="card-btns">
+                <a href="inquiry.html" class="btn-service">Get Started →</a>
+                <a href="services/ppc-management-in-melbourne.html" class="btn-details">View Details</a>
+              </div>
+            </div>
+            <div class="service-card tilt-card reveal" data-cat="creative">
+              <div class="icon-wrap">🎨</div>
+              <h3>Website &amp; Creative Design</h3>
+              <div class="price"><span class='from-text'>from</span> $499<small> one-time</small></div>
+              <p class="desc">Custom, responsive websites and stunning creatives that captivate your audience and drive conversions.</p>
+              <ul class="features"><li><span class="ic" data-icon="checkcircle"></span> 3-page custom website design</li><li><span class="ic" data-icon="checkcircle"></span> Mobile-first responsive layout</li><li><span class="ic" data-icon="checkcircle"></span> SEO-optimized structure</li><li><span class="ic" data-icon="checkcircle"></span> 3 rounds of revisions</li></ul>
+              <div class="card-btns">
+                <a href="inquiry.html" class="btn-service">Get Started →</a>
+                <a href="services/website-design-in-melbourne.html" class="btn-details">View Details</a>
+              </div>
+            </div>
+            <div class="service-card tilt-card reveal" data-cat="creative">
+              <div class="icon-wrap">🖌️</div>
+              <h3>Graphic Design</h3>
+              <div class="price">$199<small>/mo</small></div>
+              <p class="desc">Professional graphics that elevate your brand, from social media posts to business cards and banners.</p>
+              <ul class="features"><li><span class="ic" data-icon="checkcircle"></span> 10+ custom graphics / month</li><li><span class="ic" data-icon="checkcircle"></span> Social media &amp; print ready</li><li><span class="ic" data-icon="checkcircle"></span> Unlimited revisions per design</li><li><span class="ic" data-icon="checkcircle"></span> Brand style consistency</li></ul>
+              <div class="card-btns">
+                <a href="inquiry.html" class="btn-service">Get Started →</a>
+                <a href="services/graphic-design-in-melbourne.html" class="btn-details">View Details</a>
+              </div>
+            </div>
+            <div class="service-card tilt-card reveal" data-cat="creative">
+              <div class="icon-wrap">🎬</div>
+              <h3>Video Editing</h3>
+              <div class="price">$299<small>/mo</small></div>
+              <p class="desc">High-quality video editing for Reels, YouTube, social media, and promotional content that grabs attention.</p>
+              <ul class="features"><li><span class="ic" data-icon="checkcircle"></span> 10 short-form videos / month</li><li><span class="ic" data-icon="checkcircle"></span> Custom music &amp; transitions</li><li><span class="ic" data-icon="checkcircle"></span> Color grading &amp; effects</li><li><span class="ic" data-icon="checkcircle"></span> 2 rounds of revisions</li></ul>
+              <div class="card-btns">
+                <a href="inquiry.html" class="btn-service">Get Started →</a>
+                <a href="services/video-editing-in-melbourne.html" class="btn-details">View Details</a>
+              </div>
+            </div>
+            <div class="service-card tilt-card reveal" data-cat="marketing">
+              <div class="icon-wrap">🔍</div>
+              <h3>Search Engine Optimization (SEO)</h3>
+              <div class="price">$499<small>/mo</small></div>
+              <p class="desc">On-page, off-page, and technical SEO to help your website rank higher and attract organic traffic.</p>
+              <ul class="features"><li><span class="ic" data-icon="checkcircle"></span> Keyword research &amp; strategy</li><li><span class="ic" data-icon="checkcircle"></span> On-page optimization</li><li><span class="ic" data-icon="checkcircle"></span> Backlink building</li><li><span class="ic" data-icon="checkcircle"></span> Monthly ranking reports</li></ul>
+              <div class="card-btns">
+                <a href="inquiry.html" class="btn-service">Get Started →</a>
+                <a href="services/seo-in-melbourne.html" class="btn-details">View Details</a>
+              </div>
+            </div>
+            <div class="service-card tilt-card reveal" data-cat="marketing">
+              <div class="icon-wrap">📧</div>
+              <h3>Email Marketing</h3>
+              <div class="price">$349<small>/mo</small></div>
+              <p class="desc">Targeted email campaigns that nurture leads, build relationships, and drive sales for your business.</p>
+              <ul class="features"><li><span class="ic" data-icon="checkcircle"></span> 4 email campaigns / month</li><li><span class="ic" data-icon="checkcircle"></span> Custom email templates</li><li><span class="ic" data-icon="checkcircle"></span> A/B subject line testing</li><li><span class="ic" data-icon="checkcircle"></span> Open &amp; click rate analysis</li></ul>
+              <div class="card-btns">
+                <a href="inquiry.html" class="btn-service">Get Started →</a>
+                <a href="services/email-marketing-melbourne.html" class="btn-details">View Details</a>
+              </div>
+            </div>
+            <div class="service-card tilt-card reveal" data-cat="marketing">
+              <div class="icon-wrap">🎯</div>
+              <h3>Google Ads Management</h3>
+              <div class="price">$149<small>/mo</small></div>
+              <p class="desc">Professional Google Ads management to drive high-intent traffic and maximize your advertising ROI.</p>
+              <ul class="features"><li><span class="ic" data-icon="checkcircle"></span> Campaign setup &amp; strategy</li><li><span class="ic" data-icon="checkcircle"></span> Keyword &amp; bid optimization</li><li><span class="ic" data-icon="checkcircle"></span> Ad copy &amp; extension management</li><li><span class="ic" data-icon="checkcircle"></span> Daily performance monitoring</li></ul>
+              <div class="card-btns">
+                <a href="inquiry.html" class="btn-service">Get Started →</a>
+                <a href="performance-marketing-melbourne.html" class="btn-details">View Details</a>
+              </div>
+            </div>
+            <div class="service-card tilt-card reveal" data-cat="creative">
+              <div class="icon-wrap">🌐</div>
+              <h3>WordPress Website</h3>
+              <div class="price">$499<small> one-time</small></div>
+              <p class="desc">A fully customizable WordPress website with modern design, easy content management, and optimized performance.</p>
+              <ul class="features"><li><span class="ic" data-icon="checkcircle"></span> Custom WordPress theme</li><li><span class="ic" data-icon="checkcircle"></span> Page builder integration</li><li><span class="ic" data-icon="checkcircle"></span> SEO &amp; speed optimization</li><li><span class="ic" data-icon="checkcircle"></span> 1-hour training session</li></ul>
+              <div class="card-btns">
+                <a href="inquiry.html" class="btn-service">Get Started →</a>
+                <a href="services/website-design-in-melbourne.html" class="btn-details">View Details</a>
+              </div>
+            </div>
+            <div class="service-card tilt-card reveal" data-cat="creative">
+              <div class="icon-wrap">📄</div>
+              <h3>Landing Page Design</h3>
+              <div class="price">$349<small> one-time</small></div>
+              <p class="desc">High-converting landing pages designed to capture leads, promote offers, and drive immediate action.</p>
+              <ul class="features"><li><span class="ic" data-icon="checkcircle"></span> Custom mobile-responsive design</li><li><span class="ic" data-icon="checkcircle"></span> Lead capture form integration</li><li><span class="ic" data-icon="checkcircle"></span> A/B ready layout</li><li><span class="ic" data-icon="checkcircle"></span> 2 rounds of revisions</li></ul>
+              <div class="card-btns">
+                <a href="inquiry.html" class="btn-service">Get Started →</a>
+                <a href="services/website-development-in-melbourne.html" class="btn-details">View Details</a>
+              </div>
+            </div>
+            <div class="service-card tilt-card reveal" data-cat="creative">
+              <div class="icon-wrap">⚡</div>
+              <h3>Website Speed Optimization</h3>
+              <div class="price">$199<small> one-time</small></div>
+              <p class="desc">Improve your website's loading speed, user experience, and SEO ranking with expert performance optimization.</p>
+              <ul class="features"><li><span class="ic" data-icon="checkcircle"></span> Image &amp; code compression</li><li><span class="ic" data-icon="checkcircle"></span> Caching &amp; CDN setup</li><li><span class="ic" data-icon="checkcircle"></span> Render-blocking removal</li><li><span class="ic" data-icon="checkcircle"></span> Speed score improvement</li></ul>
+              <div class="card-btns">
+                <a href="inquiry.html" class="btn-service">Get Started →</a>
+                <a href="services/website-speed-optimization-melbourne.html" class="btn-details">View Details</a>
+              </div>
+            </div>
+            <div class="service-card tilt-card reveal" data-cat="automation">
+              <div class="icon-wrap">🤖</div>
+              <h3>AI Workflow Automation</h3>
+              <div class="price">$499<small>/mo</small></div>
+              <p class="desc">Automate repetitive tasks and streamline your business operations with intelligent AI workflows.</p>
+              <ul class="features"><li><span class="ic" data-icon="checkcircle"></span> Custom AI workflow design</li><li><span class="ic" data-icon="checkcircle"></span> Integration with your tools</li><li><span class="ic" data-icon="checkcircle"></span> Automated task routing</li><li><span class="ic" data-icon="checkcircle"></span> Monthly optimization</li></ul>
+              <div class="card-btns">
+                <a href="inquiry.html" class="btn-service">Get Started →</a>
+                <a href="services/ai-automation-in-melbourne.html" class="btn-details">View Details</a>
+              </div>
+            </div>
+            <div class="service-card tilt-card reveal" data-cat="automation">
+              <div class="icon-wrap">🧲</div>
+              <h3>Lead Capture Automation</h3>
+              <div class="price">$299<small>/mo</small></div>
+              <p class="desc">Automatically capture, track, and follow up with leads using intelligent automation that never misses an opportunity.</p>
+              <ul class="features"><li><span class="ic" data-icon="checkcircle"></span> Lead form &amp; popup setup</li><li><span class="ic" data-icon="checkcircle"></span> Automated email follow-ups</li><li><span class="ic" data-icon="checkcircle"></span> Lead scoring &amp; segmentation</li><li><span class="ic" data-icon="checkcircle"></span> Real-time lead notifications</li></ul>
+              <div class="card-btns">
+                <a href="inquiry.html" class="btn-service">Get Started →</a>
+                <a href="services/lead-capture-automation-melbourne.html" class="btn-details">View Details</a>
+              </div>
+            </div>
+            <div class="service-card tilt-card reveal" data-cat="automation">
+              <div class="icon-wrap">👥</div>
+              <h3>CRM Automation</h3>
+              <div class="price">$449<small>/mo</small></div>
+              <p class="desc">Streamline your customer relationship management with automated workflows, pipeline tracking, and smart follow-ups.</p>
+              <ul class="features"><li><span class="ic" data-icon="checkcircle"></span> CRM system setup &amp; configuration</li><li><span class="ic" data-icon="checkcircle"></span> Automated contact management</li><li><span class="ic" data-icon="checkcircle"></span> Pipeline &amp; deal tracking</li><li><span class="ic" data-icon="checkcircle"></span> Integration with email &amp; calendar</li></ul>
+              <div class="card-btns">
+                <a href="inquiry.html" class="btn-service">Get Started →</a>
+                <a href="services/ai-crm-integration-and-automation-melbourne.html" class="btn-details">View Details</a>
+              </div>
+            </div>
+            <div class="service-card tilt-card reveal" data-cat="automation">
+              <div class="icon-wrap">📅</div>
+              <h3>Appointment Booking Automation</h3>
+              <div class="price">$199<small>/mo</small></div>
+              <p class="desc">Let customers book appointments 24/7 with automated scheduling, reminders, and calendar integration.</p>
+              <ul class="features"><li><span class="ic" data-icon="checkcircle"></span> Custom booking page setup</li><li><span class="ic" data-icon="checkcircle"></span> Automated email &amp; SMS reminders</li><li><span class="ic" data-icon="checkcircle"></span> Calendar sync (Google, Outlook)</li><li><span class="ic" data-icon="checkcircle"></span> Reschedule &amp; cancellation management</li></ul>
+              <div class="card-btns">
+                <a href="inquiry.html" class="btn-service">Get Started →</a>
+                <a href="services/appointment-booking-automation-melbourne.html" class="btn-details">View Details</a>
+              </div>
+            </div>
+            <div class="service-card tilt-card reveal" data-cat="automation">
+              <div class="icon-wrap">🧠</div>
+              <h3>AI Agents</h3>
+              <div class="price">$499<small>/mo</small></div>
+              <p class="desc">Deploy intelligent AI agents that handle customer queries, qualify leads, and assist your team 24/7.</p>
+              <ul class="features"><li><span class="ic" data-icon="checkcircle"></span> Custom AI agent training</li><li><span class="ic" data-icon="checkcircle"></span> Live chat &amp; email integration</li><li><span class="ic" data-icon="checkcircle"></span> Lead qualification &amp; routing</li><li><span class="ic" data-icon="checkcircle"></span> Continuous learning &amp; improvement</li></ul>
+              <div class="card-btns">
+                <a href="inquiry.html" class="btn-service">Get Started →</a>
+                <a href="services/ai-automation-in-melbourne.html" class="btn-details">View Details</a>
+              </div>
+            </div>
+            <div class="service-card tilt-card reveal" data-cat="automation">
+              <div class="icon-wrap">💬</div>
+              <h3>WhatsApp Automation</h3>
+              <div class="price">$199<small>/mo</small></div>
+              <p class="desc">Automate your WhatsApp communication with chatbots, auto-replies, broadcast messages, and lead nurturing.</p>
+              <ul class="features"><li><span class="ic" data-icon="checkcircle"></span> Smart chatbot for instant replies</li><li><span class="ic" data-icon="checkcircle"></span> Broadcast &amp; drip campaigns</li><li><span class="ic" data-icon="checkcircle"></span> Lead capture &amp; segmentation</li><li><span class="ic" data-icon="checkcircle"></span> Integration with CRM &amp; analytics</li></ul>
+              <div class="card-btns">
+                <a href="inquiry.html" class="btn-service">Get Started →</a>
+                <a href="services/whatsapp-automation-melbourne.html" class="btn-details">View Details</a>
+              </div>
+            </div>
+            <div class="service-card tilt-card reveal" data-cat="calling">
+              <div class="icon-wrap">🎧</div>
+              <h3>24/7 Receptionist</h3>
+              <div class="price">$199<small>/mo</small></div>
+              <p class="desc">Never miss a call again. Our virtual receptionist answers your business calls 24/7, schedules appointments, and captures leads.</p>
+              <ul class="features"><li><span class="ic" data-icon="checkcircle"></span> 24/7 call answering service</li><li><span class="ic" data-icon="checkcircle"></span> Appointment scheduling &amp; reminders</li><li><span class="ic" data-icon="checkcircle"></span> Lead capture &amp; qualification</li><li><span class="ic" data-icon="checkcircle"></span> Custom call scripts &amp; follow-ups</li></ul>
+              <div class="card-btns">
+                <a href="inquiry.html" class="btn-service">Get Started →</a>
+                <a href="services/ai-automation-in-melbourne.html" class="btn-details">View Details</a>
+              </div>
+            </div>
+            <div class="service-card tilt-card reveal" data-cat="calling">
+              <div class="icon-wrap">☁️</div>
+              <h3>Cloud Calling</h3>
+              <div class="price">$249<small>/mo</small></div>
+              <p class="desc">Enterprise-grade cloud phone system for your business. Make and receive calls from anywhere with crystal-clear quality.</p>
+              <ul class="features"><li><span class="ic" data-icon="checkcircle"></span> Virtual business phone number</li><li><span class="ic" data-icon="checkcircle"></span> Mobile &amp; desktop app access</li><li><span class="ic" data-icon="checkcircle"></span> Call forwarding &amp; routing</li><li><span class="ic" data-icon="checkcircle"></span> Voicemail-to-email &amp; call recording</li></ul>
+              <div class="card-btns">
+                <a href="inquiry.html" class="btn-service">Get Started →</a>
+                <a href="services/cloud-calling-melbourne.html" class="btn-details">View Details</a>
+              </div>
+            </div>
+            <div class="service-card tilt-card reveal" data-cat="creative">
+              <div class="icon-wrap">🎞️</div>
+              <h3>Video Animations</h3>
+              <div class="price">$299<small>/mo</small></div>
+              <p class="desc">Professional animated videos, motion graphics, and explainer videos that bring your brand story to life.</p>
+              <ul class="features"><li><span class="ic" data-icon="checkcircle"></span> 2 animated videos / month</li><li><span class="ic" data-icon="checkcircle"></span> Custom motion graphics &amp; effects</li><li><span class="ic" data-icon="checkcircle"></span> Brand style integration</li><li><span class="ic" data-icon="checkcircle"></span> Voice-over &amp; music production</li></ul>
+              <div class="card-btns">
+                <a href="inquiry.html" class="btn-service">Get Started →</a>
+                <a href="services/animation-video-production-melbourne.html" class="btn-details">View Details</a>
+              </div>
+            </div>
+            <div class="service-card big-box tilt-card reveal" data-cat="creative">
+              <div class="icon-wrap">🎥</div>
+              <h3>Professional Video Shooting</h3>
+              <div class="price">$299<small>/session</small></div>
+              <p class="desc">High-end video production for commercials, brand stories, social media, and corporate content. We bring your vision to life with cinematic quality.</p>
+              <ul class="features"><li><span class="ic" data-icon="checkcircle"></span> Dedicated Creative Partner &amp; equipment</li><li><span class="ic" data-icon="checkcircle"></span> Pre-production planning &amp; scripting</li><li><span class="ic" data-icon="checkcircle"></span> Professional lighting &amp; sound</li><li><span class="ic" data-icon="checkcircle"></span> Multi-camera setup &amp; direction</li><li><span class="ic" data-icon="checkcircle"></span> Post-production editing &amp; color grading</li><li><span class="ic" data-icon="checkcircle"></span> Deliver in multiple formats (social, web, broadcast)</li></ul>
+              <div class="card-btns">
+                <a href="inquiry.html" class="btn-service">Book a Shoot →</a>
+                <a href="services/professional-video-production-melbourne.html" class="btn-details">View Details</a>
+              </div>
+            </div>
+  </div>
+
+  <!-- BIG OFFER BLOCK -->
+  <div class="offer-block reveal">
+    <div class="offer-content">
+      <h2>🚀 Ultimate Digital Growth Bundle</h2>
+      <p class="offer-tagline">Get <strong>ALL 22 Services</strong> – Social Media, SEO, Ads, AI Automation, WhatsApp Automation, Video Animations, Cloud Calling, 24/7 Receptionist, Professional Video Shooting, and More – for Just</p>
+      <div class="offer-price">$2499 <span>/ month</span></div>
+      <p class="offer-was">Buying these monthly services separately adds up to <s>$4,984/mo</s> — bundle mein hai <b>$2,499/mo</b></p>
+      <ul class="offer-features">
+        <li><span class="ic" data-icon="checkcircle"></span> Social Media Marketing</li>
+        <li><span class="ic" data-icon="checkcircle"></span> Facebook &amp; Instagram Ads</li>
+        <li><span class="ic" data-icon="checkcircle"></span> SEO &amp; Google Ads</li>
+        <li><span class="ic" data-icon="checkcircle"></span> Video Animations</li>
+        <li><span class="ic" data-icon="checkcircle"></span> Video Editing &amp; Graphic Design</li>
+        <li><span class="ic" data-icon="checkcircle"></span> AI Workflow &amp; Automation</li>
+        <li><span class="ic" data-icon="checkcircle"></span> Email Marketing &amp; CRM</li>
+        <li><span class="ic" data-icon="checkcircle"></span> WhatsApp Automation</li>
+        <li><span class="ic" data-icon="checkcircle"></span> 24/7 Receptionist</li>
+        <li><span class="ic" data-icon="checkcircle"></span> Cloud Calling</li>
+        <li><span class="ic" data-icon="checkcircle"></span> Professional Video Shooting</li>
+        <li><span class="ic" data-icon="checkcircle"></span> And More…</li>
+      </ul>
+      <a href="inquiry.html" class="btn-offer">Claim This Offer Now →</a>
+      <p class="offer-note">*Limited-time offer. No hidden fees. Cancel anytime. Website services are available at an additional cost and billed separately.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col"><h4>YS Digital Services</h4><p>We handle everything so you can focus on your business. Affordable, creative, and performance-focused digital marketing.</p></div>
+    <div class="footer-col"><h4>Our Services</h4><ul><li>Social Media Marketing</li><li>Video Editing</li><li>Graphic Design</li><li>Website Development</li></ul></div>
+    <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="services.html">Services</a></li><li><a href="index.html#pricing">Pricing</a></li><li><a href="blog.html">Blog</a></li><li><a href="inquiry.html">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Contact Us</h4><ul>
+      <li><span class="ic" data-icon="mail"></span> info@ysdigitalservices.com</li>
+      <li><span class="ic" data-icon="phone"></span> +61 469 060 862</li>
+      <li><span class="ic" data-icon="instagram"></span> @ysdigitalservices</li>
+      <li><span class="ic" data-icon="globe"></span> ysdigitalservices.com</li>
+    </ul></div>
+  </div>
+  <div class="copyright">&copy; 2026 YS Digital Services. All rights reserved.</div>
+</footer>
+
+<!-- YS BOT MASCOT (fixed beside WhatsApp — click opens chat) -->
+<div class="ys-mascot" id="ysMascot">
+  <a class="mascot-bubble" id="mascotBubble" href="#aiChatWindow"><span id="mascotBubbleText">👋 Hi! I'm YS Bot</span></a>
+  <div class="mascot-runner" id="mascotRunner">
+    <button class="mascot-body" id="aiChatBtn" aria-label="Chat with YS Bot" title="Chat with YS Bot">
+      <svg viewBox="0 0 120 132" aria-hidden="true">
+        <defs>
+          <linearGradient id="ysBotGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#00e5ff"/><stop offset="55%" stop-color="#6a4bff"/><stop offset="100%" stop-color="#b829e6"/>
+          </linearGradient>
+          <linearGradient id="ysScarfGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#b829e6"/><stop offset="100%" stop-color="#00cfff"/>
+          </linearGradient>
+        </defs>
+        <line x1="60" y1="10" x2="60" y2="24" stroke="#00e5ff" stroke-width="4" stroke-linecap="round"/>
+        <circle class="antenna-orb" cx="60" cy="8" r="5.5" fill="#00f5ff"/>
+        <rect x="9" y="46" width="9" height="24" rx="4.5" fill="#8b3fd9"/>
+        <rect x="102" y="46" width="9" height="24" rx="4.5" fill="#8b3fd9"/>
+        <rect x="17" y="22" width="86" height="64" rx="21" fill="url(#ysBotGrad)"/>
+        <rect x="27" y="33" width="66" height="42" rx="14" fill="#07101f"/>
+        <circle class="bot-eye" cx="47" cy="52" r="5" fill="#00f5ff"/>
+        <circle class="bot-eye" cx="73" cy="52" r="5" fill="#00f5ff"/>
+        <path d="M52 63 Q60 70 68 63" fill="none" stroke="#00f5ff" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="36" cy="62" r="3.4" fill="#e879f9" opacity=".75"/>
+        <circle cx="84" cy="62" r="3.4" fill="#e879f9" opacity=".75"/>
+        <text x="60" y="95" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff" font-family="Arial,sans-serif" letter-spacing="1">YS</text>
+        <path d="M36 84 Q60 95 84 84 L81 97 Q60 105 39 97 Z" fill="url(#ysScarfGrad)"/>
+        <path class="scarf-tail" d="M82 88 Q106 94 102 112 Q93 105 83 102 Z" fill="#00cfff"/>
+        <rect x="43" y="100" width="34" height="16" rx="8" fill="#101a30" stroke="rgba(0,240,255,.5)" stroke-width="1.5"/>
+        <circle cx="60" cy="108" r="3" fill="#00f5ff"/>
+        <g class="bot-leg leg-l"><rect x="48" y="114" width="7" height="11" rx="3.5" fill="#2b3f66"/><ellipse cx="51" cy="127" rx="6" ry="3" fill="#00e5ff"/></g>
+        <g class="bot-leg leg-r"><rect x="65" y="114" width="7" height="11" rx="3.5" fill="#2b3f66"/><ellipse cx="68" cy="127" rx="6" ry="3" fill="#b829e6"/></g>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- WHATSAPP FLOAT -->
+<div class="floating-buttons-container">
+  <a href="https://wa.me/61469060862" target="_blank" rel="noopener" class="whatsapp-float-btn" aria-label="Chat on WhatsApp"><span class="ic" data-icon="whatsapp"></span></a>
+</div>
+
+<!-- AI CHAT WINDOW -->
+<div class="ai-chat-window" id="aiChatWindow" role="dialog" aria-label="YS AI Assistant">
+  <div class="ai-chat-header">
+    <h3><span class="ic" data-icon="robot"></span> YS AI Assistant</h3>
+    <span class="ic-close" id="closeChat" aria-label="Close chat"><span class="ic" data-icon="x"></span></span>
+  </div>
+  <div class="ai-chat-messages" id="chatMessages">
+    <div class="message ai-msg">👋 Hello! I'm YS Digital's AI assistant.<br>How can I help you today?</div>
+    <div class="message ai-msg">↪ Social Media plans<br>↪ Website development<br>↪ Google / Meta Ads<br>↪ SEO packages<br>↪ AI Automation</div>
+  </div>
+  <div class="quick-replies" id="quickReplies">
+    <button class="qr-btn" data-msg="Social Media plans">📱 Social Media</button>
+    <button class="qr-btn" data-msg="SEO packages">🔍 SEO</button>
+    <button class="qr-btn" data-msg="AI Automation">🤖 AI</button>
+    <button class="qr-btn" data-msg="Website development">🌐 Web Dev</button>
+    <button class="qr-btn" data-msg="Google / Meta Ads">💰 Paid Ads</button>
+    <button class="qr-btn" data-msg="Ultimate Bundle $2499 offer">📦 Bundle $2,499</button>
+  </div>
+  <div class="ai-chat-input">
+    <input type="text" id="userInput" placeholder="Ask me anything...">
+    <button id="sendMsg" aria-label="Send message"><span class="ic" data-icon="send"></span></button>
+  </div>
+  <div class="forward-options">
+    <a href="https://wa.me/61469060862" target="_blank" rel="noopener" id="forwardWhatsApp"><span class="ic" data-icon="whatsapp"></span> Send to WhatsApp</a>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var finePointer = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+/* ================= ICONS (inline SVG) ================= */
+var ICONS = {
+  phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1-2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  mail:'<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/>',
+  globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+  pin:'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+  checkcircle:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+  instagram:'<rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>',
+  facebook:'<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+  linkedin:'<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
+  whatsapp:'<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+  robot:'<rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><circle cx="9.5" cy="13" r=".6" fill="currentColor"/><circle cx="14.5" cy="13" r=".6" fill="currentColor"/><path d="M9.5 17h5"/>',
+  send:'<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',
+  x:'<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+  menu:'<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>',
+  bolt:'<polygon points="13 2 4 14 11 14 10 22 20 10 13 10"/>'
+};
+function svgIcon(name){
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name]||'') + '</svg>';
+}
+document.querySelectorAll('[data-icon]').forEach(function(el){ el.innerHTML = svgIcon(el.getAttribute('data-icon')); });
+
+/* ================= HEADER / PROGRESS / MOBILE MENU ================= */
+var header=document.getElementById('main-header'), progressEl=document.getElementById('progress');
+var ticking=false;
+function onScroll(){
+  if(ticking) return; ticking=true;
+  requestAnimationFrame(function(){
+    ticking=false;
+    var y=window.scrollY, max=document.documentElement.scrollHeight-window.innerHeight;
+    progressEl.style.width=(max>0?(y/max*100):0)+'%';
+    header.classList.toggle('scrolled', y>10);
+  });
+}
+window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+var mobileNav=document.getElementById('mobileNav');
+function openMobileMenu(){ mobileNav.classList.add('open'); document.body.style.overflow='hidden'; }
+function closeMobileMenu(){ mobileNav.classList.remove('open'); document.body.style.overflow=''; }
+window.closeMobileMenu = closeMobileMenu;
+var mbBtn=document.getElementById('mobileMenuBtn'), mcBtn=document.getElementById('closeMenuBtn');
+if(mbBtn) mbBtn.addEventListener('click',openMobileMenu);
+if(mcBtn) mcBtn.addEventListener('click',closeMobileMenu);
+
+/* ================= REVEALS ================= */
+if('IntersectionObserver' in window){
+  var revealIO=new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); revealIO.unobserve(en.target); } });
+  },{threshold:.08});
+  document.querySelectorAll('.reveal').forEach(function(el){ revealIO.observe(el); });
+}else{
+  document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+}
+
+/* ================= ROTATING LINES ================= */
+(function(){
+  var lines=document.querySelectorAll('.rotating-line'); if(lines.length<2 || reduced) return;
+  var idx=0;
+  setInterval(function(){
+    if(document.hidden) return;
+    var cur=lines[idx]; idx=(idx+1)%lines.length;
+    cur.classList.remove('active'); cur.classList.add('exit');
+    setTimeout(function(){ cur.classList.remove('exit'); lines[idx].classList.add('active'); },350);
+  },2800);
+})();
+
+/* ================= PARTICLE NETWORK + BURST + CURSOR GLOW ================= */
+(function(){
+  var canvas=document.getElementById('particle-canvas'); if(!canvas||!canvas.getContext) return;
+  var ctx=canvas.getContext('2d'), W=0,H=0, parts=[], mouse={x:-500,y:-500};
+  function size(){
+    W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight;
+    var count=Math.min(100, Math.floor(W*H/17000));
+    parts=[];
+    for(var i=0;i<count;i++) parts.push({
+      x:Math.random()*W, y:Math.random()*H,
+      vx:(Math.random()-.5)*.7, vy:(Math.random()-.5)*.7,
+      r:Math.random()*1.8+.7, purple:Math.random()<.45, ph:Math.random()*7
+    });
+  }
+  size(); window.addEventListener('resize',size);
+  document.addEventListener('mousemove',function(e){ mouse.x=e.clientX; mouse.y=e.clientY;
+    var g=document.getElementById('cursorGlow'); if(g){ g.style.left=e.clientX+'px'; g.style.top=e.clientY+'px'; }
+  },{passive:true});
+  document.addEventListener('mouseleave',function(){ mouse.x=-500; mouse.y=-500; });
+  var t=0;
+  (function loop(){
+    t+=.016; ctx.clearRect(0,0,W,H);
+    var maxD=130;
+    for(var i=0;i<parts.length;i++){
+      var p=parts[i];
+      var dx=mouse.x-p.x, dy=mouse.y-p.y, d=Math.hypot(dx,dy);
+      if(d<170 && d>0){ var f=(1-d/170)*.03; p.vx+=(dx/d)*f; p.vy+=(dy/d)*f; }
+      var sp=Math.hypot(p.vx,p.vy);
+      if(sp>1.4){ p.vx*=1.4/sp; p.vy*=1.4/sp; } else if(sp<.12 && sp>0){ p.vx*=.12/sp; p.vy*=.12/sp; }
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<-20)p.x=W+20; if(p.x>W+20)p.x=-20; if(p.y<-20)p.y=H+20; if(p.y>H+20)p.y=-20;
+      var a=.45+.35*Math.sin(t*2+p.ph);
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7);
+      ctx.fillStyle=p.purple?('rgba(184,41,230,'+a+')'):('rgba(0,240,255,'+a+')');
+      ctx.fill();
+      for(var j=i+1;j<parts.length;j++){
+        var q=parts[j], ddx=p.x-q.x, ddy=p.y-q.y, dd=ddx*ddx+ddy*ddy;
+        if(dd<maxD*maxD){
+          ctx.strokeStyle='rgba(0,229,255,'+((1-dd/(maxD*maxD))*.35)+')';
+          ctx.lineWidth=.6; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke();
+        }
+      }
+    }
+    if(!reduced) requestAnimationFrame(loop);
+  })();
+  var bc=document.getElementById('burst-canvas'), bctx=bc&&bc.getContext('2d'), bursts=[];
+  if(bc&&bctx){
+    function bsize(){ bc.width=window.innerWidth; bc.height=window.innerHeight; }
+    bsize(); window.addEventListener('resize',bsize);
+    document.addEventListener('click',function(e){
+      if(reduced) return;
+      var cols=['#00e5ff','#9b51e0','#00f0ff','#ffffff'];
+      for(var i=0;i<22;i++){
+        var a=Math.random()*Math.PI*2, s=Math.random()*5+2;
+        bursts.push({x:e.clientX,y:e.clientY,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,r:Math.random()*2.5+1,c:cols[i%4]});
+      }
+    });
+    (function bloop(){
+      bctx.clearRect(0,0,bc.width,bc.height);
+      bursts=bursts.filter(function(b){
+        b.x+=b.vx; b.y+=b.vy; b.vy+=.06; b.vx*=.99; b.life-=.03;
+        if(b.life<=0) return false;
+        bctx.globalAlpha=Math.max(b.life,0); bctx.beginPath(); bctx.arc(b.x,b.y,b.r,0,7);
+        bctx.fillStyle=b.c; bctx.fill(); bctx.globalAlpha=1; return true;
+      });
+      if(!reduced) requestAnimationFrame(bloop);
+    })();
+  }
+})();
+
+/* ================= 3D TILT CARDS ================= */
+if(finePointer && !reduced){
+  document.querySelectorAll('.tilt-card').forEach(function(card){
+    card.addEventListener('mousemove',function(e){
+      var r=card.getBoundingClientRect();
+      var px=(e.clientX-r.left)/r.width, py=(e.clientY-r.top)/r.height;
+      card.style.transform='perspective(900px) rotateY('+((px-.5)*10)+'deg) rotateX('+((.5-py)*8)+'deg) translateY(-5px)';
+    });
+    card.addEventListener('mouseleave',function(){ card.style.transform=''; });
+  });
+}
+
+/* ================= CATEGORY FILTER ================= */
+(function(){
+  var btns=document.querySelectorAll('.filter-btn'), cards=document.querySelectorAll('.service-card'), note=document.getElementById('filterNote');
+  if(!btns.length || !cards.length) return;
+  btns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      btns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      var f=btn.getAttribute('data-filter'), shown=0;
+      cards.forEach(function(card){
+        var match = (f==='all' || card.getAttribute('data-cat')===f);
+        card.classList.remove('pop');
+        void card.offsetWidth;
+        if(match){ card.classList.remove('hide'); card.classList.add('in','pop'); shown++; }
+        else{ card.classList.add('hide'); }
+      });
+      if(note) note.innerHTML='Showing <b>'+shown+'</b> of '+cards.length+' services';
+    });
+  });
+})();
+
+/* ================= YS BOT (fixed beside WhatsApp — click opens chat) ================= */
+(function(){
+  var mascot=document.getElementById('ysMascot'); if(!mascot) return;
+  var btn=document.getElementById('aiChatBtn'),
+      bubble=document.getElementById('mascotBubble'), bubbleText=document.getElementById('mascotBubbleText');
+  if(bubble && btn) bubble.addEventListener('click',function(e){ e.preventDefault(); btn.click(); });
+  var msgs=["👋 Hi! I'm YS Bot","📦 Bundle — All 22 for $2,499/mo","💡 No hidden fees, ever","🚀 Free quote — Book a Meeting"];
+  var mi=0;
+  setInterval(function(){
+    if(!bubble || !bubbleText || document.hidden || reduced) return;
+    bubble.classList.add('swap');
+    setTimeout(function(){ mi=(mi+1)%msgs.length; bubbleText.textContent=msgs[mi]; bubble.classList.remove('swap'); },320);
+  },4600);
+})();
+
+/* ================= AI CHAT (built-in replies — no API key in public code) ================= */
+(function(){
+  var chatBtn=document.getElementById('aiChatBtn'), chatWindow=document.getElementById('aiChatWindow'),
+      closeChat=document.getElementById('closeChat'), chatMessages=document.getElementById('chatMessages'),
+      userInput=document.getElementById('userInput'), sendBtn=document.getElementById('sendMsg'),
+      forwardWA=document.getElementById('forwardWhatsApp');
+  if(!chatBtn||!chatWindow) return;
+
+  var INFO = {
+    bundle:'🚀 Ultimate Digital Growth Bundle — $2,499/month mein ALL 22 services:\nSocial Media, SEO, Ads, AI Automation, WhatsApp Automation, Video Animations, Cloud Calling, 24/7 Receptionist, Professional Video Shooting aur zyada.\n\nAlag alag monthly services ka total $4,984/mo banta hai — bundle mein aadhi qeemat.\nNo hidden fees, cancel anytime. Website services additional cost par hain.\n\nClaim karne ke liye Inquiry Form bhar do ya WhatsApp karo: +61 469 060 862',
+    social:'Social Media Marketing — $299/mo\nDaily posts & stories, 20+ custom creatives/month, hashtag & keyword strategy, monthly performance report.\n\n(Note: Landing page par daily plans bhi hain — Launch $9.99/day se shuru.)',
+    ads:'Facebook & Instagram Ads — $299/mo\nGoogle Ads Management — $149/mo\nCampaign setup, A/B testing, retargeting, weekly reports. Ad budget 100% aapka — koi markup nahi.',
+    seo:'SEO — $499/mo\nKeyword research, on-page optimization, backlink building, monthly ranking reports.\nGoogle My Business Setup bhi hai — $99 one-time.',
+    website:'Website & Creative Design — from $499 one-time (3-page custom design)\nWordPress Website — $499 one-time\nLanding Page Design — $349 one-time\nWebsite Speed Optimization — $199 one-time\nExact quote ke liye Inquiry Form bhar do.',
+    creative:'Graphic Design — $199/mo (10+ graphics/month)\nVideo Editing — $299/mo (10 short-form videos/month)\nVideo Animations — $299/mo (2 animated videos/month)\nProfessional Video Shooting — $299/session (big offer, page par neeche dekho)',
+    automation:'AI Workflow Automation — $499/mo\nLead Capture Automation — $299/mo\nCRM Automation — $449/mo\nAppointment Booking Automation — $199/mo\nAI Agents — $499/mo\nWhatsApp Automation — $199/mo',
+    calling:'24/7 Receptionist — $199/mo\nCloud Calling — $249/mo\nVirtual receptionist calls answer karta hai, appointments book karta hai — kabhi call miss nahi hoti.',
+    email:'Email Marketing — $349/mo\n4 campaigns/month, custom templates, A/B subject testing, open/click analysis.',
+    pricing:'Saari prices page par cards mein di hain. Highlights:\n• Social Media $299/mo • SEO $499/mo • Google Ads $149/mo\n• AI Automation $499/mo • CRM $449/mo\n• One-time: GMB $99, Website from $499, Landing Page $349, Speed $199\n• 🎥 Video Shooting $299/session\n📦 Bundle: ALL 22 services sirf $2,499/month!',
+    contact:'Sampark karo:\n📞 +61 469 060 862\n📧 info@ysdigitalservices.com\n📍 Melbourne, Tarneit, Australia\n🕘 Mon–Sat 9:00 AM – 6:00 PM\n📱 WhatsApp: wa.me/61469060862',
+    booking:'Shuru karne ke liye Inquiry Form bhar do (inquiry.html) ya WhatsApp karo +61 469 060 862 — hum 24 hours mein reply karenge with free quote.'
+  };
+
+  function localReply(msg){
+    var m=msg.toLowerCase();
+    if(/book|meeting|appointment|start|get started|order/.test(m) && !/booking automation|appointment booking automation/.test(m)) return INFO.booking;
+    if(/bundle|2499|2,499|offer|package.*all|all.*services/.test(m)) return INFO.bundle;
+    if(/appointment booking/.test(m)) return INFO.automation;
+    if(/price|pricing|cost|quote|charge|fee|kitna|rate/.test(m)) return INFO.pricing;
+    if(/receptionist|cloud calling|calling|phone system/.test(m)) return INFO.calling;
+    if(/crm/.test(m)) return INFO.automation;
+    if(/lead capture/.test(m)) return INFO.automation;
+    if(/whatsapp automation|ai workflow|ai agent|automation/.test(m)) return INFO.automation;
+    if(/email/.test(m)) return INFO.email;
+    if(/seo|ranking|rank on google|google business|gmb/.test(m)) return INFO.seo;
+    if(/facebook ads|instagram ads|google ads|meta ads|ppc|advertis/.test(m)) return INFO.ads;
+    if(/wordpress|landing page|speed optim|website|web dev|domain/.test(m)) return INFO.website;
+    if(/video shoot|shooting|shoot/.test(m)) return INFO.creative;
+    if(/animation/.test(m)) return INFO.creative;
+    if(/video|reel|edit|graphic|design|creative/.test(m)) return INFO.creative;
+    if(/social|instagram|facebook|content/.test(m)) return INFO.social;
+    if(/contact|phone|number|call|email|whatsapp|location|address|hours/.test(m)) return INFO.contact;
+    if(/service|offer|kya karte|what do you/.test(m)) return 'Humari 22 services page par cards mein hain — upar filter tabs se category choose karo (Marketing, Creative/Web, Automation/AI, Calling).\n\nSab se popular: 📦 Ultimate Bundle — ALL 22 sirf $2,499/mo.\nKisi specific service ki price chahiye to uska naam likho, jaise "SEO" ya "CRM".';
+    return '👋 Main YS Bot hoon. Prices, bundle offer ($2,499/mo — all 22 services), ya kisi service ki detail chahiye to naam likho — jaise "SEO", "AI Automation" ya "Bundle".';
+  }
+
+  function addMessage(text,isUser){
+    var m=document.createElement('div');
+    m.className='message '+(isUser?'user-msg':'ai-msg');
+    m.innerHTML=text.replace(/\n/g,'<br>');
+    chatMessages.appendChild(m);
+    chatMessages.scrollTop=chatMessages.scrollHeight;
+  }
+  var typingDiv=null;
+  function showTyping(){
+    if(typingDiv) typingDiv.remove();
+    typingDiv=document.createElement('div'); typingDiv.className='typing';
+    typingDiv.innerHTML='<span></span><span></span><span></span>';
+    chatMessages.appendChild(typingDiv);
+    chatMessages.scrollTop=chatMessages.scrollHeight;
+  }
+  function removeTyping(){ if(typingDiv) typingDiv.remove(); typingDiv=null; }
+
+  function sendMessage(text){
+    if(!text||!text.trim()) return;
+    addMessage(text,true);
+    userInput.value='';
+    showTyping();
+    setTimeout(function(){ removeTyping(); addMessage(localReply(text)); }, reduced?50:750);
+  }
+
+  function forwardToWhatsApp(){
+    var msgs=Array.prototype.map.call(chatMessages.querySelectorAll('.message'),function(mm){ return mm.innerText; }).slice(-8).join('\n\n');
+    window.open('https://wa.me/61469060862?text='+encodeURIComponent('*YS Digital Services - Chat*\n\n'+msgs+'\n\n— Sent from website'),'_blank');
+  }
+
+  chatBtn.addEventListener('click',function(){ chatWindow.classList.toggle('open'); var b=document.getElementById('mascotBubble'); if(b) b.style.visibility=chatWindow.classList.contains('open')?'hidden':'visible'; });
+  if(closeChat) closeChat.addEventListener('click',function(){ chatWindow.classList.remove('open'); var b=document.getElementById('mascotBubble'); if(b) b.style.visibility='visible'; });
+  if(sendBtn) sendBtn.addEventListener('click',function(){ sendMessage(userInput.value); });
+  if(userInput) userInput.addEventListener('keypress',function(e){ if(e.key==='Enter') sendMessage(userInput.value); });
+  document.querySelectorAll('.qr-btn').forEach(function(b){
+    b.addEventListener('click',function(){ sendMessage(b.getAttribute('data-msg')); });
+  });
+  if(forwardWA) forwardWA.addEventListener('click',function(e){ e.preventDefault(); forwardToWhatsApp(); });
+})();
+})();
+</script>
+</body>
+</html>
